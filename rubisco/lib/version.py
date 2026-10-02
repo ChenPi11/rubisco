@@ -220,6 +220,45 @@ class Version:
 
         return False
 
+    def __le__(self, other: Self) -> bool:
+        """Compare two versions for less than or equal.
+
+        Python cannot derive '<=' from '__lt__' and '__eq__', so it
+        must be implemented explicitly.
+
+        Args:
+            other (Version): The other version.
+
+        Returns:
+            bool: True if less than or equal, False otherwise.
+
+        """
+        return self < other or self == other
+
+    def __gt__(self, other: Self) -> bool:
+        """Compare two versions for greater than.
+
+        Args:
+            other (Version): The other version.
+
+        Returns:
+            bool: True if greater than, False otherwise.
+
+        """
+        return other < self
+
+    def __ge__(self, other: Self) -> bool:
+        """Compare two versions for greater than or equal.
+
+        Args:
+            other (Version): The other version.
+
+        Returns:
+            bool: True if greater than or equal, False otherwise.
+
+        """
+        return not self < other
+
     def __hash__(self) -> int:
         """Get the hash of the version.
 

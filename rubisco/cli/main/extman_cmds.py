@@ -25,6 +25,8 @@ import glob
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
+from rubisco.cli.main.ruxr_cmds import install_from_repositories
+from rubisco.config import RUXR_REPOSITORY_AUTO
 from rubisco.envutils.env import (
     GLOBAL_ENV,
     USER_ENV,
@@ -229,11 +231,118 @@ def show_packages(
             call_ktrigger(IKernelTrigger.on_output, message="")
 
 
+# Archive suffixes accepted by the extension installer.
+_ARCHIVE_SUFFIXES = (
+    ".rubp",
+    ".RuBP",
+)
+
+
+def _is_file_spec(spec: str) -> bool:
+    """Check whether an install argument clearly means a file path.
+
+    Args:
+        spec (str): The install argument.
+
+    Returns:
+        bool: True if the argument should be treated as a file path.
+
+    """
+    if any(char in spec for char in "/\\*?["):
+        return True
+    return spec.lower().endswith(_ARCHIVE_SUFFIXES)
+
+
+def _bad_file_error(spec: str, matches: list[Path]) -> RUValueError:
+    """Build the error for an argument that is not an installable file.
+
+    Args:
+        spec (str): The install argument.
+        matches (list[Path]): The paths matched by the argument.
+
+    Returns:
+        RUValueError: The error to raise.
+
+    """
+    if matches:
+        msg = fast_format_str(
+            _("'${{path}}' is not a package file."),
+            fmt={"path": spec},
+        )
+        hint = _(
+            "A package file must be a regular file. Use a package id"
+            " to install from a repository.",
+        )
+    else:
+        msg = fast_format_str(
+            _("No files found matching '${{path}}'."),
+            fmt={"path": spec},
+        )
+        hint = _(
+            "Check the path, or use a package id to install from a repository.",
+        )
+    logger.info("Cannot install '%s'.", spec)
+    return RUValueError(msg, hint=hint)
+
+
+def _classify_specs(specs: list[str]) -> tuple[list[Path], list[str]]:
+    """Split install arguments into package files and package ids.
+
+    The arguments are classified with these rules, in order:
+
+    1. If an argument matches at least one regular file, it is a
+       package file. This keeps the plain glob behavior working.
+    2. If it looks like a path (it contains a path separator, a glob
+       pattern or an archive suffix), but matches nothing installable,
+       it is an error. The user clearly meant a file.
+    3. Otherwise it is a package id, which is searched in the
+       configured RUXR repositories. Note that a bare argument
+       matching a directory is a package id, because installing a
+       directory has never been supported.
+
+    Args:
+        specs (list[str]): The install arguments.
+
+    Returns:
+        tuple[list[Path], list[str]]: The package files and the
+            package ids.
+
+    Raises:
+        RUValueError: If an argument looks like a path but is not an
+            installable file.
+
+    """
+    files_list: list[Path] = []
+    package_ids: list[str] = []
+
+    for spec in specs:
+        matches = [Path(p) for p in glob.glob(spec, recursive=True)]  # noqa: PTH207
+        files = [path for path in matches if path.is_file()]
+        if files:
+            files_list.extend(files)
+        elif _is_file_spec(spec):
+            raise _bad_file_error(spec, matches)
+        else:
+            # Not a file. Try it as a package id in the repositories.
+            package_ids.append(spec)
+
+    if not files_list and not package_ids:
+        logger.info("No files found.")
+        raise RUValueError(_("No files found."))
+
+    return files_list, package_ids
+
+
 def install_packages(
     options: list[Option[Any]],
     args: list[Argument[Any]],
 ) -> None:
-    """For 'rubisco ext install FILES' command.
+    """For 'rubisco ext install FILES|PACKAGES' command.
+
+    An argument matching an existing package file is installed as a
+    file. Otherwise it is looked up in the configured RUXR
+    repositories, downloaded and installed. See _classify_specs() for
+    the exact rules.
 
     Args:
         options (list[Option[Any]]): List of options.
@@ -241,10 +350,10 @@ def install_packages(
 
     """
     opts, args_ = load_callback_args(options, args)
-    files_glob: list[str] = args_
-    files_list: list[Path] = []
+    specs: list[str] = args_
 
     dest = convert_to(opts["install-destination"], str)
+    repository = convert_to(opts["repository"], str)
 
     match dest:
         case "workspace":
@@ -260,15 +369,13 @@ def install_packages(
             )
             raise RUValueError(fast_format_str(msg, fmt={"dest": dest}))
 
-    for file_glob in files_glob:
-        files_list.extend(Path(p) for p in glob.glob(file_glob, recursive=True))  # noqa: PTH207
-
-    if not files_list:
-        logger.info("No files found.")
-        raise RUValueError(_("No files found."))
+    files_list, package_ids = _classify_specs(specs)
 
     for file in files_list:
         install_extension(file, install_dest)
+
+    if package_ids:
+        install_from_repositories(package_ids, install_dest, repository)
 
 
 def uninstall_packages(
@@ -482,8 +589,11 @@ def register_extman_cmds() -> None:
         EventFileData(
             args=DynamicArguments(
                 name="files",
-                title=_("Extension package files glob patterns."),
-                description=_("Extension package files glob patterns."),
+                title=_("Extension package files or package names."),
+                description=_(
+                    "Extension package files glob patterns, or package"
+                    " ids of the repositories.",
+                ),
                 mincount=1,
             ),
             callbacks=[
@@ -495,8 +605,21 @@ def register_extman_cmds() -> None:
                 ),
             ],
         ),
-        description=_("Install extensions with matching patterns."),
+        description=_(
+            "Install extensions from files or from the repositories.",
+        ),
         options=[
+            Option[str](
+                name="repository",
+                aliases=["R"],
+                title=_("Repository to use."),
+                description=_(
+                    "Repository name or URL. Use 'auto' to use all the"
+                    " configured repositories.",
+                ),
+                typecheck=str,
+                default=RUXR_REPOSITORY_AUTO,
+            ),
             Option[str](
                 name="install-destination",
                 aliases=["T"],

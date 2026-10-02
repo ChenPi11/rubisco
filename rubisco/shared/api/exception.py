@@ -32,6 +32,7 @@ from rubisco.lib.exceptions import (
     RUShellExecutionError,
     RUTypeError,
     RUValueError,
+    RUXRError,
 )
 
 __all__ = [
@@ -42,4 +43,5 @@ __all__ = [
     "RUShellExecutionError",
     "RUTypeError",
     "RUValueError",
+    "RUXRError",
 ]

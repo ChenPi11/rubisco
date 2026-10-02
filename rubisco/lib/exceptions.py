@@ -42,6 +42,7 @@ __all__ = [
     "RUShellExecutionError",
     "RUTypeError",
     "RUValueError",
+    "RUXRError",
 ]
 
 
@@ -149,3 +150,11 @@ class RUShellExecutionError(RUError):
             **kwargs,
         )
         self.retcode = retcode
+
+
+class RUXRError(RUError):
+    """RUXR extension repository exception.
+
+    Raised when a repository is unreachable, returns malformed data, or
+    does not contain the requested package.
+    """

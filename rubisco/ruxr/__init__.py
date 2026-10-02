@@ -17,4 +17,40 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-"""Rubisco extension repository client."""
+"""Rubisco extension repository (RUXR) client.
+
+Typical usage::
+
+    from rubisco.ruxr import get_repositories
+
+    for repo in get_repositories():
+        for entry in repo.find(["srcpkg"]):
+            print(entry.id, entry.latest_version)
+
+See rubisco.ruxr.client for the repository configuration and
+rubisco.ruxr.pool for the data model.
+"""
+
+from rubisco.ruxr.client import (
+    RUXRRepository,
+    get_repositories,
+    repository_names,
+)
+from rubisco.ruxr.pool import (
+    Dependence,
+    PackageMetadata,
+    PackageVersion,
+    ReleaseEntry,
+    ReleaseIndex,
+)
+
+__all__ = [
+    "Dependence",
+    "PackageMetadata",
+    "PackageVersion",
+    "RUXRRepository",
+    "ReleaseEntry",
+    "ReleaseIndex",
+    "get_repositories",
+    "repository_names",
+]

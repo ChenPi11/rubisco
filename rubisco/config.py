@@ -83,8 +83,15 @@ VENV_LOCK_FILENAME = "venv.lock"
 DB_FILENAME = f"{APP_NAME}.db"
 
 # RUXR configurations.
+RUXR_REPOSITORIES_CONFIG_KEY = "ruxr-repos"
+RUXR_DEFAULT_REPOSITORY_NAME = "official"
+RUXR_DEFAULT_REPOSITORY = "https://cppp-project.github.io/ruxr"
+# 'auto' means "search all configured repositories".
+RUXR_REPOSITORY_AUTO = "auto"
 RUXR_POOL_RELEASE_FILE_PATH = "/pool/Release.json"
-RUXR_PACKAGE_METADATA_FILE_PATH = f"/pool/${{package}}/{APP_NAME}.json"
+RUXR_PACKAGE_METADATA_FILE_PATH = "/pool/${{package}}/" + f"{APP_NAME}.json"
+# The key of the package pool in the Release.json file.
+RUXR_POOL_KEY = "pool"
 
 # Workspace configurations.
 WORKSPACE_CONFIG_DIR = Path(f".{APP_NAME}")

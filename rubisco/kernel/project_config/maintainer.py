@@ -75,30 +75,26 @@ class Maintainer:
                 homepage = None
                 avatar = None
         else:
+            # NOTE: Don't wrap the results with str(). None is a valid
+            # value here, and str(None) would be the literal "None".
             name = str(get_dict_check(text, "name", valtype=str))
-            email = str(
-                get_dict_check(
-                    text,
-                    "email",
-                    default=None,
-                    valtype=str | None,
-                ),
+            email = get_dict_check(
+                text,
+                "email",
+                default=None,
+                valtype=str | None,
             )
-            homepage = str(
-                get_dict_check(
-                    text,
-                    "homepage",
-                    default=None,
-                    valtype=str | None,
-                ),
+            homepage = get_dict_check(
+                text,
+                "homepage",
+                default=None,
+                valtype=str | None,
             )
-            avatar = str(
-                get_dict_check(
-                    text,
-                    "avatar",
-                    default=None,
-                    valtype=str | None,
-                ),
+            avatar = get_dict_check(
+                text,
+                "avatar",
+                default=None,
+                valtype=str | None,
             )
         return Maintainer(
             name=name,
