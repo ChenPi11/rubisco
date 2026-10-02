@@ -46,8 +46,13 @@ def _get_subparser(
     val = _subparsers.get(name)
     if val:
         return val
+    # Don't use an empty metavar here. argparse names a missing required
+    # argument and an invalid choice with _get_action_name(), which prefers
+    # metavar over dest and choices. With metavar="", both messages would
+    # lose the name: "the following arguments are required: " and
+    # "argument : invalid choice: ...".
     subparser = parent.add_subparsers(
-        metavar="",
+        metavar="command",
         required=True,
     )
     _subparsers[name] = subparser
