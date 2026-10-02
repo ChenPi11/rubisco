@@ -172,9 +172,12 @@ def _replace_url(data: object, base_url: str) -> object:
 class TestRepository:
     """Test for the RUXR repository client."""
 
-    def test_get_index(self, repository: tuple[RUXRRepository, Path]) -> None:
+    def test_get_index(
+        self,
+        repository_shim: tuple[RUXRRepository, Path],
+    ) -> None:
         """Test fetching the package index."""
-        repo, _path = repository
+        repo, _path = repository_shim
         index = repo.get_index()
         if "demo" not in index:
             pytest.fail(f"Expect the 'demo' package, got {index.pool!r}")
@@ -185,9 +188,9 @@ class TestRepository:
         if repo.get_index() is not index:
             pytest.fail("Expect the index to be cached.")
 
-    def test_find(self, repository: tuple[RUXRRepository, Path]) -> None:
+    def test_find(self, repository_shim: tuple[RUXRRepository, Path]) -> None:
         """Test searching packages."""
-        repo, _path = repository
+        repo, _path = repository_shim
         if [entry.id for entry in repo.find(["demo"])] != ["demo"]:
             pytest.fail("Expect the 'demo' package.")
         if repo.find(["no-such-package"]):
@@ -195,10 +198,10 @@ class TestRepository:
 
     def test_get_metadata(
         self,
-        repository: tuple[RUXRRepository, Path],
+        repository_shim: tuple[RUXRRepository, Path],
     ) -> None:
         """Test fetching the package metadata."""
-        repo, _path = repository
+        repo, _path = repository_shim
         metadata = repo.get_metadata("demo")
         if metadata.id != "demo":
             pytest.fail(f"Expect the package id, got {metadata.id}")
@@ -209,25 +212,28 @@ class TestRepository:
 
     def test_get_unknown_metadata(
         self,
-        repository: tuple[RUXRRepository, Path],
+        repository_shim: tuple[RUXRRepository, Path],
     ) -> None:
         """Test fetching the metadata of an unknown package."""
-        repo, _path = repository
+        repo, _path = repository_shim
         with pytest.raises(RUXRError):
             repo.get_metadata("no-such-package")
 
     def test_get_metadata_with_invalid_id(
         self,
-        repository: tuple[RUXRRepository, Path],
+        repository_shim: tuple[RUXRRepository, Path],
     ) -> None:
         """Test that a package id cannot escape the pool directory."""
-        repo, _path = repository
+        repo, _path = repository_shim
         with pytest.raises(RUXRError):
             repo.get_metadata("../../etc/passwd")
 
-    def test_download(self, repository: tuple[RUXRRepository, Path]) -> None:
+    def test_download(
+        self,
+        repository_shim: tuple[RUXRRepository, Path],
+    ) -> None:
         """Test downloading a package archive."""
-        repo, path = repository
+        repo, path = repository_shim
         pkg_file = repo.download("demo", path)
         if pkg_file.name != "demo.rubp":
             pytest.fail(f"Expect 'demo.rubp', got {pkg_file.name}")

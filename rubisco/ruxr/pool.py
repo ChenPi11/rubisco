@@ -304,14 +304,17 @@ class ReleaseIndex:
             RUXRError: If the data is malformed.
 
         """
-        pool = cast(
-            "dict[str, dict[str, object]]",
-            get_dict_check(
-                data,
-                RUXR_POOL_KEY,
-                valtype=dict[str, dict[str, object]],
-            ),
-        )
+        try:
+            pool = cast(
+                "dict[str, dict[str, object]]",
+                get_dict_check(
+                    data,
+                    RUXR_POOL_KEY,
+                    valtype=dict[str, dict[str, object]],
+                ),
+            )
+        except _PARSE_ERRORS as exc:
+            raise _parse_error(source, str(exc)) from exc
 
         entries: dict[str, ReleaseEntry] = {}
         for package_id, item in pool.items():
