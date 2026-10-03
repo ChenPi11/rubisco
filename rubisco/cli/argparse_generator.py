@@ -51,12 +51,47 @@ def _get_subparser(
     # metavar over dest and choices. With metavar="", both messages would
     # lose the name: "the following arguments are required: " and
     # "argument : invalid choice: ...".
+    #
+    # Only the root level accepts a missing command, so that 'rubisco'
+    # alone can run the default command. A
+    # subdirectory such as 'ext' still requires its own command.
     subparser = parent.add_subparsers(
         metavar="command",
-        required=True,
+        required=name != "/",
     )
     _subparsers[name] = subparser
     return subparser
+
+
+def set_default_command(parent: ArgumentParser, command: str) -> None:
+    """Make one of the parent parser's commands the default one.
+
+    It is how 'rubisco' without a command runs 'rubisco info': the root
+    level accepts no command, and the parser falls back to the default
+    callback when none is given.
+
+    Args:
+        parent (ArgumentParser): The parser owning the commands.
+        command (str): The name of the default command.
+
+    Raises:
+        ValueError: If the commands are not registered yet, or the
+            command does not exist or has no callback.
+
+    """
+    subparser = _subparsers.get("/")
+    if subparser is None:
+        msg = "The commands are not registered. Run gen_argparse() first."
+        raise ValueError(msg)
+    parser = subparser.choices.get(command)
+    if parser is None:
+        msg = f"Unknown default command: {command}"
+        raise ValueError(msg)
+    callback = parser.get_default("callback")
+    if callback is None:
+        msg = f"The default command '{command}' has no callback."
+        raise ValueError(msg)
+    parent.set_defaults(callback=callback)
 
 
 def _fill_options(

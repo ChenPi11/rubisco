@@ -22,8 +22,9 @@
 import argparse
 from typing import Any
 
-from rubisco.cli.argparse_generator import gen_argparse
+from rubisco.cli.argparse_generator import gen_argparse, set_default_command
 from rubisco.cli.cefs_dbg.callback import cefs_callback
+from rubisco.cli.main.builtin_cmds import DEFAULT_COMMAND
 from rubisco.cli.main.help_formatter import RUHelpFormatter
 from rubisco.cli.main.version_action import CLIVersionAction, version_callback
 from rubisco.kernel.command_event.args import (
@@ -272,6 +273,9 @@ def get_arg_parser() -> argparse.ArgumentParser:
         version="",
     )
     gen_argparse(EventPath("/"), arg_parser)
+
+    # A command line without a command runs the default command.
+    set_default_command(arg_parser, DEFAULT_COMMAND)
 
     return arg_parser
 

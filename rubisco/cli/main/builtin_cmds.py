@@ -33,7 +33,11 @@ from rubisco.shared.ktrigger import IKernelTrigger, call_ktrigger
 if TYPE_CHECKING:
     from rubisco.kernel.command_event.args import Argument, Option
 
-__all__ = ["register_builtin_cmds"]
+__all__ = ["DEFAULT_COMMAND", "register_builtin_cmds"]
+
+# The command to run when the user gives none: 'rubisco' alone runs
+# 'rubisco info'.
+DEFAULT_COMMAND = "info"
 
 
 def show_project_info(
@@ -57,7 +61,7 @@ def register_builtin_cmds() -> None:
     """Register built-in commands."""
     # If user don't provide any arguments. We should show the project info.
 
-    EventPath("/info").mkfile(
+    EventPath(f"/{DEFAULT_COMMAND}").mkfile(
         EventFileData(
             callbacks=[
                 EventCallback(
