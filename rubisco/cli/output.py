@@ -24,11 +24,13 @@ from __future__ import annotations
 import json
 import os
 import random
+import sys
 from typing import TYPE_CHECKING, Any, cast
 
 import json5
 import rich
 from beartype.roar import BeartypeException
+from rich.errors import MarkupError
 from rich.markdown import Markdown
 from rich.markup import escape
 from rich.padding import Padding
@@ -255,12 +257,20 @@ def format_and_output(
             lines = lines.splitlines()
             for line_ in lines:
                 line = line_.replace("\t", " " * 4)
-                rich.print(
-                    Padding.indent(_format_output(line, method)[1], ident),
-                    end=end,
-                )
+                try:
+                    rich.print(
+                        Padding.indent(_format_output(line, method)[1], ident),
+                        end=end,
+                    )
+                except MarkupError as exc:
+                    logger.warning("Rich markup error: %s", repr(exc))
+                    sys.stderr.write(f"{line}{end}")
         else:
-            rich.print(Padding.indent(out[1], ident), end=end)
+            try:
+                rich.print(Padding.indent(out[1], ident), end=end)
+            except MarkupError as exc:
+                logger.warning("Rich markup error: %s", repr(exc))
+                sys.stderr.write(f"{out[1]}{end}")
 
 
 def output_line(

@@ -359,9 +359,9 @@ def _compress(  # pylint: disable=R0913, R0917 # noqa: PLR0913
     dest: Path,
     start: Path | None = None,
     excludes: list[str] | None = None,
+    *,
     compress_type: str | None = None,
     compress_level: int | None = None,
-    *,
     overwrite: bool = False,
 ) -> None:
     if compress_type in ["gz", "gzip"]:
@@ -431,7 +431,7 @@ def _compress(  # pylint: disable=R0913, R0917 # noqa: PLR0913
         raise UnsupportedArchiveTypeError
 
 
-def compress(  # pylint: disable=R0913, R0917 # noqa: PLR0913
+def compress(  # pylint: disable=R0913, R0917 # noqa: PLR0913, PLR0917
     src: Path,
     dest: Path,
     start: Path | None = None,
@@ -497,8 +497,8 @@ def compress(  # pylint: disable=R0913, R0917 # noqa: PLR0913
             dest,
             start,
             excludes,
-            compress_type,
-            compress_level,
+            compress_type=compress_type,
+            compress_level=compress_level,
             overwrite=overwrite,
         )
     except UnsupportedArchiveTypeError:

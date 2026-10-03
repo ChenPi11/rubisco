@@ -68,7 +68,6 @@ __all__ = [
     "get_orig_variables",
     "get_variable",
     "get_variables",
-    "get_variables",
     "init_builtin_vars",
     "is_instance",
     "make_pretty",

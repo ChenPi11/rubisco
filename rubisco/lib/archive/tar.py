@@ -119,7 +119,7 @@ def extract_tarball(
         call_ktrigger(IKernelTrigger.on_finish_task, task_name=task_name)
 
 
-def compress_tarball(  # pylint: disable=R0913, R0917 # noqa: PLR0913
+def compress_tarball(  # pylint: disable=R0913, R0917 # noqa: PLR0913, PLR0917
     src: Path,
     dest: Path,
     start: Path | None = None,

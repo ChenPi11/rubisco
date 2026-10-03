@@ -115,14 +115,14 @@ def _entry_title(entry: ReleaseEntry, repo: RUXRRepository) -> str:
         str: The rich formatted title.
 
     """
-    # The id is what the user types, so it comes first.
-    title = f"[magenta]{entry.id}[/magenta]"
-    if entry.name.casefold() != entry.id.casefold():
-        title += f" [green]{entry.name}[/green]"
-    return (
-        f"{title}/[bold]{repo.name}[/bold]"
-        f" [cyan]{entry.latest_version}[/cyan]\n\t{entry.description}"
+    title = (
+        f"[magenta]{repo.name}[/magenta]/[bold][green]{entry.id}[/green][/bold]"
+        f" [cyan]{entry.latest_version}[/cyan]"
     )
+    if entry.name.casefold() != entry.id.casefold():
+        title += f" {entry.name}"
+    title += f"\n\t{entry.description}"
+    return title
 
 
 def _search_all(
@@ -215,9 +215,8 @@ def _show_remote_package(
     )
 
     versions = ", ".join(
-        f"[cyan]{item.version}[/cyan]"
-        + (f" ({item.date})" if item.date else "")
-        for item in metadata.versions
+        f"[cyan]{i.version}[/cyan]" + (f" ({i.date})" if i.date else "")
+        for i in metadata.versions
     )
     if not versions:
         versions = f"[cyan]{entry.latest_version}[/cyan]"
@@ -398,13 +397,13 @@ def install_from_repositories(
 
         installed = _installed_version(dest, package_id)
         if installed is not None and installed >= entry.latest_version:
+            msg = _(
+                "The latest version of '${{name}}' is already installed.",
+            )
             call_ktrigger(
                 IKernelTrigger.on_hint,
                 message=fast_format_str(
-                    _(
-                        "The latest version of '${{name}}' is already"
-                        " installed.",
-                    ),
+                    msg,
                     fmt={"name": package_id},
                 ),
             )
