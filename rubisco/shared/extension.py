@@ -146,11 +146,11 @@ def find_extension(name: str) -> Path:
 
     """
     if (WORKSPACE_EXTENSIONS_VENV_DIR / name).is_dir():
-        path = GLOBAL_EXTENSIONS_VENV_DIR / name
+        path = WORKSPACE_EXTENSIONS_VENV_DIR / name
     elif (USER_EXTENSIONS_VENV_DIR / name).is_dir():
         path = USER_EXTENSIONS_VENV_DIR / name
     elif (GLOBAL_EXTENSIONS_VENV_DIR / name).is_dir():
-        path = WORKSPACE_EXTENSIONS_VENV_DIR / name
+        path = GLOBAL_EXTENSIONS_VENV_DIR / name
     else:
         raise RUValueError(
             fast_format_str(
