@@ -61,13 +61,13 @@ if os.name == "nt":
     RUBISCO_GLOBAL_LOCAL_DIR = PROGRAM_DIR
     RUBISCO_GLOBAL_CONFIG_DIR = PROGRAM_DIR / "config"
     GLOBAL_CONFIG_FILE = RUBISCO_GLOBAL_CONFIG_DIR / "config.json"
-    GLOBAL_EXTENSIONS_VENV_DIR = RUBISCO_GLOBAL_LOCAL_DIR / "extensions"
+    GLOBAL_EXTENSIONS_DIR = RUBISCO_GLOBAL_LOCAL_DIR / "extensions"
 else:
     # Global directories on Linux and macOS.
     RUBISCO_GLOBAL_LOCAL_DIR = Path("/usr/local/lib") / APP_NAME
     RUBISCO_GLOBAL_CONFIG_DIR = Path("/etc") / APP_NAME
     GLOBAL_CONFIG_FILE = RUBISCO_GLOBAL_CONFIG_DIR / "config.json"
-    GLOBAL_EXTENSIONS_VENV_DIR = RUBISCO_GLOBAL_LOCAL_DIR / "extensions"
+    GLOBAL_EXTENSIONS_DIR = RUBISCO_GLOBAL_LOCAL_DIR / "extensions"
 
 # I18n configurations.
 TEXT_DOMAIN = APP_NAME
@@ -81,6 +81,11 @@ COPY_BUFSIZE = 1024 * 1024 if os.name == "nt" else 64 * 1024
 VALID_EXTENSION_NAME = r"^[A-Za-z0-9_\-.]+$"
 VENV_LOCK_FILENAME = "venv.lock"
 DB_FILENAME = f"{APP_NAME}.db"
+# Each extension directory stores its venvs under
+# env/<implementation>-<major>.<minor>-<platform>/, so upgrading Python only
+# replaces the venv, not the modules in modules/.
+EXTENSIONS_ENV_DIR_NAME = "env"
+EXTENSIONS_MODULES_DIR_NAME = "modules"
 
 # RUXR configurations.
 RUXR_REPOSITORIES_CONFIG_KEY = "ruxr-repos"
@@ -96,18 +101,10 @@ RUXR_POOL_KEY = "pool"
 # Workspace configurations.
 WORKSPACE_CONFIG_DIR = Path(f".{APP_NAME}")
 WORKSPACE_CONFIG_FILE = WORKSPACE_CONFIG_DIR / "config.json"
-WORKSPACE_EXTENSIONS_VENV_DIR = WORKSPACE_CONFIG_DIR / "extensions"
+WORKSPACE_EXTENSIONS_DIR = WORKSPACE_CONFIG_DIR / "extensions"
 WORKSPACE_WORKFLOWS_DIR = WORKSPACE_CONFIG_DIR / "workflows"
 WORKSPACE_REPO_CONFIG_NAME = "repo.json"
 WORKSPACE_REPO_CONFIG = Path(WORKSPACE_REPO_CONFIG_NAME)
-
-# Extension installation directory. Without venv suffix.
-# Valid directory name is
-# GLOBAL/USER/WORKSPACE_EXTENSIONS_VENV_DIR / EXTENSION_NAME.
-if os.name == "nt":
-    EXTENSIONS_DIR = Path("Lib") / APP_NAME
-else:
-    EXTENSIONS_DIR = Path("lib") / APP_NAME
 
 # User configurations.
 Path(os.getenv("LOCALAPPDATA", Path.home() / "AppData" / "Local"))
@@ -126,7 +123,7 @@ else:
     USER_CONFIG_DIR = Path.home() / ".config"
     RUBISCO_USER_CONFIG_DIR = USER_CONFIG_DIR / APP_NAME
 USER_CONFIG_FILE = RUBISCO_USER_CONFIG_DIR / "config.json"
-USER_EXTENSIONS_VENV_DIR = RUBISCO_USER_LOCAL_DIR / "extensions"
+USER_EXTENSIONS_DIR = RUBISCO_USER_LOCAL_DIR / "extensions"
 
 # Logging configurations.
 # We don't need to absolute the path because rubisco supports '--root'

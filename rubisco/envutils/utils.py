@@ -51,6 +51,12 @@ def is_venv(path: Path) -> bool:
     return (path / "pyvenv.cfg").is_file()
 
 
+def _add_to_syspath(path: Path) -> None:
+    path_str = str(path)
+    if path_str not in sys.path:
+        sys.path.append(path_str)
+
+
 def add_venv_to_syspath(path: Path) -> None:
     """Add a venv to sys.path.
 
@@ -63,15 +69,15 @@ def add_venv_to_syspath(path: Path) -> None:
 
     try:
         if os.name == "nt":
-            sys.path.append(str(path / "Lib"))
-            sys.path.append(str(path / "Lib" / "site-packages"))
+            _add_to_syspath(path / "Lib")
+            _add_to_syspath(path / "Lib" / "site-packages")
         else:
-            sys.path.append(str(path / "lib"))
+            _add_to_syspath(path / "lib")
             libs = (path / "lib").iterdir()
             for lib in libs:
                 if lib.is_dir() and lib.name.startswith("python"):
-                    sys.path.append(str(lib))
-                    sys.path.append(str(lib / "site-packages"))
+                    _add_to_syspath(lib)
+                    _add_to_syspath(lib / "site-packages")
     except OSError as exc:
         call_ktrigger(
             IKernelTrigger.on_warning,

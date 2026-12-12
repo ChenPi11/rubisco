@@ -27,13 +27,7 @@ from typing import TYPE_CHECKING, ClassVar, cast
 
 import beartype
 
-from rubisco.config import (
-    DEFAULT_CHARSET,
-    GLOBAL_EXTENSIONS_VENV_DIR,
-    RUBP_METADATA_FILE_NAME,
-    USER_EXTENSIONS_VENV_DIR,
-    WORKSPACE_EXTENSIONS_VENV_DIR,
-)
+from rubisco.config import DEFAULT_CHARSET, RUBP_METADATA_FILE_NAME
 from rubisco.envutils.env import (
     GLOBAL_ENV,
     USER_ENV,
@@ -41,7 +35,7 @@ from rubisco.envutils.env import (
     RUEnvironment,
 )
 from rubisco.envutils.packages import ExtensionPackageInfo, parse_extension_info
-from rubisco.envutils.utils import canonical_pkg_name
+from rubisco.envutils.utils import canonical_pkg_name, is_venv
 from rubisco.kernel.config_file import config_file
 from rubisco.kernel.ext_name_check import is_valid_extension_name
 from rubisco.kernel.workflow import register_step_type
@@ -145,12 +139,12 @@ def find_extension(name: str) -> Path:
         RUValueError: Raise if the extension is not found.
 
     """
-    if (WORKSPACE_EXTENSIONS_VENV_DIR / name).is_dir():
-        path = WORKSPACE_EXTENSIONS_VENV_DIR / name
-    elif (USER_EXTENSIONS_VENV_DIR / name).is_dir():
-        path = USER_EXTENSIONS_VENV_DIR / name
-    elif (GLOBAL_EXTENSIONS_VENV_DIR / name).is_dir():
-        path = GLOBAL_EXTENSIONS_VENV_DIR / name
+    if (WORKSPACE_ENV.modules_path / name).is_dir():
+        path = WORKSPACE_ENV.modules_path / name
+    elif (USER_ENV.modules_path / name).is_dir():
+        path = USER_ENV.modules_path / name
+    elif (GLOBAL_ENV.modules_path / name).is_dir():
+        path = GLOBAL_ENV.modules_path / name
     else:
         raise RUValueError(
             fast_format_str(
@@ -240,7 +234,7 @@ def _get_ext_info(
 
     ext_info = ext
     return (
-        env.extensions_venv_path / canonical_pkg_name(ext_info.name),
+        env.modules_path / canonical_pkg_name(ext_info.name),
         ext_info,
     )
 
@@ -371,6 +365,17 @@ def _load_exts(env: RUEnvironment, autoruns: list[str]) -> None:
         logger.warning("Failed to load extensions from '%s': %s", env, exc)
 
 
+def _prepare_env(env: RUEnvironment) -> None:
+    try:
+        env.create()
+    except Exception as exc:  # pylint: disable=broad-except # noqa: BLE001
+        logger.warning(
+            "Failed to prepare extension environment '%s': %s",
+            env,
+            exc,
+        )
+
+
 def load_all_extensions() -> None:
     """Load all extensions."""
     autoruns = cast(
@@ -386,12 +391,10 @@ def load_all_extensions() -> None:
 
     logger.info("Trying to load all extensions: %s ...", autoruns)
 
-    if WORKSPACE_ENV.exists():
-        _load_exts(WORKSPACE_ENV, autoruns)
-    if USER_ENV.exists():
-        _load_exts(USER_ENV, autoruns)
-    if GLOBAL_ENV.exists():
-        _load_exts(GLOBAL_ENV, autoruns)
+    for env in (WORKSPACE_ENV, USER_ENV, GLOBAL_ENV):
+        if env.exists():
+            _prepare_env(env)
+            _load_exts(env, autoruns)
 
 
 WorkflowInterfaces.set_load_extension(load_extension)  # Avoid circular import.

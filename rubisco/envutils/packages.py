@@ -33,7 +33,6 @@ import json5
 
 from rubisco.config import (
     DEFAULT_CHARSET,
-    EXTENSIONS_DIR,
     RUBP_LICENSE_FILE_NAME,
     RUBP_METADATA_FILE_NAME,
     RUBP_README_FILE_NAME,
@@ -349,7 +348,7 @@ def _extract_extension(
     """Extract the extension package to the destination directory."""
     with (
         TemporaryObject.register_tempobject(
-            dest.path / EXTENSIONS_DIR / canonical_pkg_name(info.name),
+            dest.modules_path / canonical_pkg_name(info.name),
             TemporaryObject.TYPE_DIRECTORY,
         ) as dest_dir,
         TemporaryObject.new_directory() as temp_dir,
@@ -393,14 +392,15 @@ def _install_extension(
     info: ExtensionPackageInfo,
     dest: RUEnvironment,
 ) -> None:
-    if (dest.path / EXTENSIONS_DIR / info.name).exists():
+    dest_path = dest.modules_path / canonical_pkg_name(info.name)
+    if dest_path.exists():
         raise RUValueError(
             fast_format_str(
                 _(
                     "${{path}} already exists in the filesystem.",
                 ),
                 fmt={
-                    "path": make_pretty(dest.path / EXTENSIONS_DIR / info.name),
+                    "path": make_pretty(dest_path),
                 },
             ),
         )
@@ -480,7 +480,7 @@ def _uninstall_extension(
 ) -> None:
     # Remove it from the database first.
     dest.db_handle.remove_packages([epi])
-    path = dest.path / EXTENSIONS_DIR / canonical_pkg_name(epi.name)
+    path = dest.modules_path / canonical_pkg_name(epi.name)
     try:
         rm_recursive(path)
     except FileNotFoundError:

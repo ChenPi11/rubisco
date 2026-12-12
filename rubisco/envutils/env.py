@@ -22,6 +22,8 @@
 import os
 import sqlite3
 import sys
+import sysconfig
+import tempfile
 import threading
 import time
 import venv
@@ -32,14 +34,16 @@ from typing import Self
 from rubisco.config import (
     DB_FILENAME,
     DEFAULT_CHARSET,
-    EXTENSIONS_DIR,
-    GLOBAL_EXTENSIONS_VENV_DIR,
-    USER_EXTENSIONS_VENV_DIR,
+    EXTENSIONS_ENV_DIR_NAME,
+    EXTENSIONS_MODULES_DIR_NAME,
+    GLOBAL_EXTENSIONS_DIR,
+    USER_EXTENSIONS_DIR,
     VENV_LOCK_FILENAME,
-    WORKSPACE_EXTENSIONS_VENV_DIR,
+    WORKSPACE_EXTENSIONS_DIR,
 )
 from rubisco.envutils.env_db import RUEnvDB
 from rubisco.envutils.env_type import EnvType
+from rubisco.envutils.pip import install_requirements
 from rubisco.envutils.utils import add_venv_to_syspath, is_venv
 from rubisco.lib.exceptions import RUError, RUOSError
 from rubisco.lib.l10n import _
@@ -71,6 +75,24 @@ CREATE TABLE extensions (
 """
 
 
+def _python_env_name() -> str:
+    """Get the venv directory name of the running Python interpreter.
+
+    A venv is only reusable by the same interpreter implementation, the same
+    Python major/minor version and the same platform, so the directory name
+    contains all three parts. For example: ``cpython-3.14-linux-x86_64``.
+
+    Returns:
+        str: The venv directory name.
+
+    """
+    return (
+        f"{sys.implementation.name}"
+        f"-{sys.version_info.major}.{sys.version_info.minor}"
+        f"-{sysconfig.get_platform()}"
+    )
+
+
 def _check_vaild_db(db_file: Path) -> bool:
     try:
         db_connection = sqlite3.connect(db_file)
@@ -84,11 +106,25 @@ def _check_vaild_db(db_file: Path) -> bool:
 
 
 class RUEnvironment:
-    """Extension environment manager."""
+    """Extension environment manager.
+
+    An environment directory is laid out as::
+
+        <path>/
+            env/<impl>-<major>.<minor>-<platform>/   Interpreter venv.
+            modules/               Installed extension modules.
+            rubisco.db             Installation database.
+            venv.lock              Environment lock file.
+
+    The venv is versioned so upgrading Python does not destroy the extension
+    modules, which are shared by all Python versions.
+    """
 
     _path: Path
+    _venv_path: Path
     _type: EnvType
     _lockfile: Path
+    modules_path: Path
     db_file: Path
     db_handle: RUEnvDB
 
@@ -96,6 +132,10 @@ class RUEnvironment:
         """Initialize the environment manager."""
         self._path = path
         self._type = env_type
+        self._venv_path = (
+            self.path / EXTENSIONS_ENV_DIR_NAME / _python_env_name()
+        )
+        self.modules_path = self.path / EXTENSIONS_MODULES_DIR_NAME
         self._lockfile = self.path / VENV_LOCK_FILENAME
         self.db_file = self.path / DB_FILENAME
         self.db_handle = RUEnvDB(self.db_file, env_type)
@@ -103,6 +143,62 @@ class RUEnvironment:
     def __str__(self) -> str:
         """Get the string representation of the environment."""
         return f"RUEnvironment({self.path}, {self.env_type})"
+
+    def _reinstall_requirements(self) -> None:
+        """Reinstall installed extensions' requirements into the new venv."""
+        try:
+            packages = self.db_handle.get_all_packages()
+        except Exception as exc:  # pylint: disable=broad-except # noqa: BLE001
+            logger.warning(
+                "Failed to read the extension database '%s': %s",
+                self.db_file,
+                exc,
+            )
+            return
+
+        requirements = sorted(
+            {
+                pkg.requirements.strip()
+                for pkg in packages
+                if pkg.requirements
+                and pkg.requirements.strip()
+                and pkg.requirements.strip() != "None"
+            },
+        )
+        if not requirements:
+            return
+
+        logger.info(
+            "Reinstalling extension requirements in '%s'.",
+            self.venv_path,
+        )
+        try:
+            with tempfile.TemporaryDirectory() as tmpdir:
+                req_file = Path(tmpdir) / "requirements.txt"
+                req_file.write_text(
+                    "\n".join(requirements) + "\n",
+                    encoding=DEFAULT_CHARSET,
+                )
+                install_requirements(self, req_file)
+        except Exception as exc:  # pylint: disable=broad-except # noqa: BLE001
+            logger.warning(
+                "Failed to reinstall extension requirements in '%s': %s",
+                self.venv_path,
+                exc,
+            )
+            call_ktrigger(
+                IKernelTrigger.on_warning,
+                message=fast_format_str(
+                    _(
+                        "Failed to reinstall extension requirements in "
+                        "${{path}}: ${{exc}}",
+                    ),
+                    fmt={
+                        "path": make_pretty(self.venv_path),
+                        "exc": str(exc),
+                    },
+                ),
+            )
 
     def create(self) -> None:
         """Create the environment if not exists. Check it if exists.
@@ -112,7 +208,7 @@ class RUEnvironment:
             RUOSError: If OS error occurred.
 
         """
-        if self.exists() and not self.db_is_valid():
+        if self.db_file.exists() and not self.db_is_valid():
             call_ktrigger(
                 IKernelTrigger.on_warning,
                 message=fast_format_str(
@@ -120,8 +216,9 @@ class RUEnvironment:
                     fmt={"path": make_pretty(self.db_file)},
                 ),
             )
-        if self.path.exists() and not self.valid():
-            logger.error("The environment '%s' is broken.", self.path)
+
+        if self.venv_path.exists() and not is_venv(self.venv_path):
+            logger.error("The environment '%s' is broken.", self.venv_path)
             raise RUError(
                 _("Failed to check the environment."),
                 hint=fast_format_str(
@@ -129,20 +226,18 @@ class RUEnvironment:
                         "The ${{path}} is not a valid venv but exists."
                         "Please remove it and try again.",
                     ),
-                    fmt={"path": make_pretty(self.path)},
+                    fmt={"path": make_pretty(self.venv_path)},
                 ),
             )
-        if not self.path.exists():
-            logger.info("Setting up a new venv: '%s'", self.path)
-            call_ktrigger(IKernelTrigger.on_create_venv, path=self.path)
+
+        new_venv_created = False
+        if not self.venv_path.exists():
+            logger.info("Setting up a new venv: '%s'", self.venv_path)
+            call_ktrigger(IKernelTrigger.on_create_venv, path=self.venv_path)
             try:
-                venv.create(self.path, with_pip=True, upgrade_deps=True)
-                (self.path / EXTENSIONS_DIR).mkdir(exist_ok=True, parents=True)
-                logger.debug("Creating database %s", self.db_file)
-                with sqlite3.connect(self.db_file) as db_connection:
-                    db_connection.execute(_CREATE_DB_SQL)
-                    db_connection.commit()
-                add_venv_to_syspath(self.path)
+                self.venv_path.parent.mkdir(parents=True, exist_ok=True)
+                venv.create(self.venv_path, with_pip=True, upgrade_deps=True)
+                new_venv_created = True
             except OSError as exc:
                 raise RUOSError(
                     exc,
@@ -151,6 +246,24 @@ class RUEnvironment:
                         "permissions of the path.",
                     ),
                 ) from exc
+
+        try:
+            self.modules_path.mkdir(exist_ok=True, parents=True)
+        except OSError as exc:
+            raise RUOSError(
+                exc,
+                hint=_(
+                    "Failed to create the extension modules directory."
+                    " Consider to check the permissions of the path.",
+                ),
+            ) from exc
+
+        if not self.db_file.exists():
+            logger.debug("Creating database %s", self.db_file)
+            try:
+                with sqlite3.connect(self.db_file) as db_connection:
+                    db_connection.execute(_CREATE_DB_SQL)
+                    db_connection.commit()
             except sqlite3.Error as exc:
                 raise RUError(
                     exc,
@@ -159,15 +272,23 @@ class RUEnvironment:
                     ),
                 ) from exc
 
+        self.add_to_path()
+
+        # The venv of a new Python version is empty. Reinstall the
+        # requirements recorded in the database so the existing extension
+        # modules keep working after a Python upgrade.
+        if new_venv_created:
+            self._reinstall_requirements()
+
     @property
     def path(self) -> Path:
         """Get the path of the environment."""
         return self._path
 
     @property
-    def extensions_venv_path(self) -> Path:
-        """Get the path of the extensions venv."""
-        return self.path / EXTENSIONS_DIR
+    def venv_path(self) -> Path:
+        """Get the venv path of the current Python version."""
+        return self._venv_path
 
     @property
     def env_type(self) -> EnvType:
@@ -417,12 +538,15 @@ class RUEnvironment:
         self.unlock()
 
     def add_to_path(self) -> None:
-        """Add the environment to the system path."""
-        add_venv_to_syspath(self.path)
+        """Add the environment modules and venv to the system path."""
+        add_venv_to_syspath(self.venv_path)
+        modules_path = str(self.modules_path.absolute())
+        if self.modules_path.is_dir() and modules_path not in sys.path:
+            sys.path.append(modules_path)
 
     def exists(self) -> bool:
-        """Check if the database exists."""
-        return is_venv(self.path) and self.db_file.exists()
+        """Check if the environment has installed extension modules."""
+        return self.modules_path.is_dir() and self.db_file.exists()
 
     def db_is_valid(self) -> bool:
         """Check if the database is valid."""
@@ -430,12 +554,12 @@ class RUEnvironment:
 
     def valid(self) -> bool:
         """Check if the environment is valid."""
-        return is_venv(self.path) and self.db_is_valid()
+        return self.modules_path.is_dir() and self.db_is_valid()
 
 
-GLOBAL_ENV = RUEnvironment(GLOBAL_EXTENSIONS_VENV_DIR, EnvType.GLOBAL)
-USER_ENV = RUEnvironment(USER_EXTENSIONS_VENV_DIR, EnvType.USER)
-WORKSPACE_ENV = RUEnvironment(WORKSPACE_EXTENSIONS_VENV_DIR, EnvType.WORKSPACE)
+GLOBAL_ENV = RUEnvironment(GLOBAL_EXTENSIONS_DIR, EnvType.GLOBAL)
+USER_ENV = RUEnvironment(USER_EXTENSIONS_DIR, EnvType.USER)
+WORKSPACE_ENV = RUEnvironment(WORKSPACE_EXTENSIONS_DIR, EnvType.WORKSPACE)
 
 GLOBAL_ENV.add_to_path()
 USER_ENV.add_to_path()
