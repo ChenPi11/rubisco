@@ -346,15 +346,12 @@ if __name__ == "__main__":
     import shutil
     import sys
 
-    import colorama
     import rich
 
     from rubisco.lib.fileutil import (  # pylint: disable=ungrouped-imports
         TemporaryObject,
     )
     from rubisco.shared.ktrigger import bind_ktrigger_interface
-
-    colorama.init()
 
     class _GitTestKTrigger(IKernelTrigger):
         def on_update_git_repo(
@@ -395,8 +392,17 @@ if __name__ == "__main__":
             rich.print(
                 f"[blue]=>[/blue] Executing: [cyan]{proc.origin_cmd}[/cyan]",
             )
-            sys.stdout.write(colorama.Fore.LIGHTBLACK_EX)
-            sys.stdout.flush()
+
+        def on_process_output(
+            self,
+            *,
+            proc: Process,  # noqa: ARG002
+            stream: str,
+            chunk: str,
+        ) -> None:
+            target = sys.stderr if stream == "stderr" else sys.stdout
+            target.write(chunk)
+            target.flush()
 
         def post_exec_process(
             self,
@@ -405,8 +411,6 @@ if __name__ == "__main__":
             retcode: int,
             raise_exc: bool,  # noqa: ARG002
         ) -> None:
-            sys.stdout.write(colorama.Fore.RESET)
-            sys.stdout.flush()
             if retcode != 0:
                 rich.print(f"[red] Process failed with code {retcode}.[/red]")
 

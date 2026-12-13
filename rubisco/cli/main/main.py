@@ -26,7 +26,7 @@ import os
 import sys
 from pathlib import Path
 
-import colorama
+import rich
 
 from rubisco.cli.cefs_dbg.callback import cefs_callback
 from rubisco.cli.main.arg_parser import (
@@ -62,8 +62,12 @@ __all__ = ["main"]
 
 def on_exit() -> None:
     """Reset terminal color."""
-    sys.stdout.write(colorama.Fore.RESET)
-    sys.stdout.flush()
+    rich.get_console().print(
+        "\x1b[0m",
+        end="",
+        markup=False,
+        highlight=False,
+    )
 
 
 atexit.register(on_exit)
@@ -93,7 +97,6 @@ def main() -> None:
         init_builtin_vars()
         clean_logfile()
         logger.info("Rubisco CLI version %s started.", str(APP_VERSION))
-        colorama.init()
         bind_ktrigger_interface(APP_NAME, RubiscoKTrigger())
         init_arg_parser()
         load_all_extensions()

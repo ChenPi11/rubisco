@@ -20,11 +20,10 @@
 """Rubisco Python interpreter wrapper."""
 
 import atexit
-import sys
 from typing import Any
 
-import colorama
 import IPython
+import rich
 
 from rubisco.kernel.command_event.args import (
     Argument,
@@ -35,8 +34,12 @@ from rubisco.kernel.command_event.args import (
 
 def on_exit() -> None:
     """Reset terminal color."""
-    sys.stdout.write(colorama.Fore.RESET)
-    sys.stdout.flush()
+    rich.get_console().print(
+        "\x1b[0m",
+        end="",
+        markup=False,
+        highlight=False,
+    )
 
 
 atexit.register(on_exit)
@@ -49,5 +52,4 @@ def main(
     """Rubisco Python interpreter wrapper main entry point."""
     _, args_ = load_callback_args(options, args)
 
-    colorama.init()
     IPython.start_ipython(argv=args_)  # type: ignore[type-arg]
