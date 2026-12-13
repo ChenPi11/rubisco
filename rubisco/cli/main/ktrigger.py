@@ -24,7 +24,6 @@ from __future__ import annotations
 import sys
 from typing import TYPE_CHECKING, Any
 
-import colorama
 import rich
 import rich.live
 import rich.progress
@@ -33,7 +32,7 @@ from pygments.formatters.terminal256 import Terminal256Formatter
 from pygments.lexers import get_lexer_by_name
 from rich import box
 from rich.table import Table
-from rich.text import Text
+from rich.text import Span, Text
 from rich.tree import Tree
 
 from rubisco.cli.input import ask_yesno
@@ -56,6 +55,7 @@ from rubisco.config import (
 from rubisco.kernel.config_file import config_file
 from rubisco.lib.l10n import _, locale_language, locale_language_name
 from rubisco.lib.log import logger
+from rubisco.lib.process_output import ProcessOutputBuffer
 from rubisco.lib.speedtest import C_INTMAX
 from rubisco.lib.variable.fast_format_str import fast_format_str
 from rubisco.lib.variable.utils import make_pretty
@@ -82,6 +82,9 @@ if TYPE_CHECKING:
 # pylint: disable=missing-function-docstring
 
 __all__ = ["RubiscoKTrigger"]
+
+# Highlight PTY output with a dark gray background.
+_PTY_OUTPUT_STYLE = "on color(235)"
 
 
 class CurrentProgressColumn(rich.progress.ProgressColumn):
@@ -117,6 +120,7 @@ class RubiscoKTrigger(  # pylint: disable=too-many-public-methods
     live: rich.live.Live | None
     _speedtest_hosts: dict[str, str]
     _rich_printer: object
+    _process_buffers: dict[tuple[int, str], ProcessOutputBuffer]
 
     def __init__(self) -> None:
         super().__init__()
@@ -126,6 +130,7 @@ class RubiscoKTrigger(  # pylint: disable=too-many-public-methods
         self.live = None
         self._speedtest_hosts = {}
         self._rich_printer = rich.print
+        self._process_buffers = {}
 
     def _highlight_command(self, shell: Path, cmd: str) -> str:
         shellname = shell.name.lower()
@@ -144,18 +149,53 @@ class RubiscoKTrigger(  # pylint: disable=too-many-public-methods
                 fmt={"cmd": proc.origin_cmd.strip()},
             ),
         )
-        sys.stdout.write(colorama.Fore.LIGHTBLACK_EX)
-        sys.stdout.flush()
+
+    def _print_process_line(self, *, line: str, stream: str) -> None:
+        if stream != "pty":
+            format_and_output(Text(line), method=OutputMethod.RAW)
+            return
+        text = Text.from_ansi(line)
+        # Put the background first so the child's own colors and effects
+        # are kept on top of it.
+        text.spans.insert(0, Span(0, len(text), _PTY_OUTPUT_STYLE))
+        format_and_output(text, method=OutputMethod.RAW)
+
+    def on_process_output(
+        self,
+        *,
+        proc: Process,
+        stream: str,
+        chunk: str,
+    ) -> None:
+        buffer = self._process_buffers.setdefault(
+            (id(proc), stream),
+            ProcessOutputBuffer(keep_sgr=stream == "pty"),
+        )
+        for line in buffer.feed(chunk):
+            self._print_process_line(line=line, stream=stream)
+
+    def on_process_output_end(
+        self,
+        *,
+        proc: Process,
+        stream: str,
+    ) -> None:
+        buffer = self._process_buffers.pop((id(proc), stream), None)
+        if buffer is None:
+            return
+        for line in buffer.flush():
+            self._print_process_line(line=line, stream=stream)
 
     def post_exec_process(
         self,
         *,
-        proc: Process,  # noqa: ARG002
+        proc: Process,
         retcode: int,  # noqa: ARG002
         raise_exc: bool,  # noqa: ARG002
     ) -> None:
-        sys.stdout.write(colorama.Fore.RESET)
-        sys.stdout.flush()
+        for key in list(self._process_buffers):
+            if key[0] == id(proc):
+                self.on_process_output_end(proc=proc, stream=key[1])
 
     def file_exists(self, *, path: Path) -> None:
         if not ask_yesno(

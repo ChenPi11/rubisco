@@ -39,7 +39,7 @@ __all__ = ["install_pip_package", "install_requirements"]
 
 
 def _exec_pip(dest: RUEnvironment, args: list[str]) -> None:
-    pip_path = dest.path / "bin" / "pip"
+    pip_path = dest.venv_path / "bin" / "pip"
     if os.name == "nt":
         pip_path = dest.path / "Scripts" / "pip.exe"
     if not pip_path.exists():

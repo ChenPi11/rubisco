@@ -28,7 +28,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from enum import Enum
 from functools import partial
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, Literal
 
 from rubisco.lib.exceptions import RUValueError
 from rubisco.lib.l10n import _
@@ -51,7 +51,10 @@ __all__ = [
     "OutputMethod",
     "bind_ktrigger_interface",
     "call_ktrigger",
+    "ktrigger_has_handler",
 ]
+
+ProcessStream = Literal["stdout", "stderr", "pty"]
 
 
 def _null_trigger(
@@ -125,6 +128,49 @@ class IKernelTrigger:  # pylint: disable=too-many-public-methods
             proc=proc,
             retcode=retcode,
             raise_exc=raise_exc,
+        )
+
+    def on_process_output(
+        self,
+        *,
+        proc: Process,
+        stream: ProcessStream,
+        chunk: str,
+    ) -> None:
+        """When a subprocess produces output.
+
+        Args:
+            proc (Process): The process instance.
+            stream (ProcessStream): The output stream. ``pty`` means stdout
+                and stderr are merged by a pseudo-terminal.
+            chunk (str): The decoded output chunk. It may not contain a full
+                line.
+
+        """
+        _null_trigger(
+            "on_process_output",
+            proc=proc,
+            stream=stream,
+            chunk=chunk,
+        )
+
+    def on_process_output_end(
+        self,
+        *,
+        proc: Process,
+        stream: ProcessStream,
+    ) -> None:
+        """When a subprocess output stream is closed.
+
+        Args:
+            proc (Process): The process instance.
+            stream (ProcessStream): The output stream.
+
+        """
+        _null_trigger(
+            "on_process_output_end",
+            proc=proc,
+            stream=stream,
         )
 
     def file_exists(self, *, path: Path) -> None:
@@ -746,6 +792,25 @@ class IKernelTrigger:  # pylint: disable=too-many-public-methods
 
 # KTrigger instances.
 ktriggers: dict[str, IKernelTrigger] = {}
+
+
+def ktrigger_has_handler(name: str) -> bool:
+    """Check if any bound ktrigger implements the given handler.
+
+    Args:
+        name (str): The handler name.
+
+    Returns:
+        bool: True if any bound ktrigger overrides the base handler.
+
+    """
+    base = getattr(IKernelTrigger, name, None)
+    if base is None:
+        return False
+    return any(
+        getattr(type(instance), name, None) is not base
+        for instance in ktriggers.values()
+    )
 
 
 def bind_ktrigger_interface(kid: str, instance: IKernelTrigger) -> None:

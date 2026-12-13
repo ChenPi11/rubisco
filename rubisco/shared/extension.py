@@ -35,7 +35,7 @@ from rubisco.envutils.env import (
     RUEnvironment,
 )
 from rubisco.envutils.packages import ExtensionPackageInfo, parse_extension_info
-from rubisco.envutils.utils import canonical_pkg_name, is_venv
+from rubisco.envutils.utils import canonical_pkg_name
 from rubisco.kernel.config_file import config_file
 from rubisco.kernel.ext_name_check import is_valid_extension_name
 from rubisco.kernel.workflow import register_step_type

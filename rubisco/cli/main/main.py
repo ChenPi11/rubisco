@@ -43,6 +43,7 @@ from rubisco.cli.main.ruxr_cmds import register_ruxr_cmds
 from rubisco.cli.output import output_step, set_available_color, show_exception
 from rubisco.cli.python.python_cmds import register_python_cmds
 from rubisco.config import (
+    APP_NAME,
     APP_VERSION,
 )
 from rubisco.lib.exceptions import RUNotRubiscoProjectError
@@ -93,7 +94,7 @@ def main() -> None:
         clean_logfile()
         logger.info("Rubisco CLI version %s started.", str(APP_VERSION))
         colorama.init()
-        bind_ktrigger_interface("rubisco", RubiscoKTrigger())
+        bind_ktrigger_interface(APP_NAME, RubiscoKTrigger())
         init_arg_parser()
         load_all_extensions()
 

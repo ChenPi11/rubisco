@@ -42,6 +42,7 @@ from rubisco.kernel.command_event.event_types import (
 from rubisco.kernel.command_event.register import EventUnit, register_events
 from rubisco.kernel.config_file import config_file
 from rubisco.lib.l10n import _
+from rubisco.lib.process import set_capture_process_output
 
 __all__ = [
     "early_arg_parser",
@@ -61,6 +62,10 @@ def init_options(options: list[Option[Any]], args: list[Argument[Any]]) -> None:
     opts, __ = load_callback_args(options, args)
     verbose = opts.get("enable-verbose")
     config_file.config["verbose"] = verbose
+    capture_process_output = bool(opts.get("capture-process-output"))
+    set_capture_process_output(
+        enabled=capture_process_output,
+    )
 
 
 def init_arg_parser() -> None:
@@ -85,6 +90,27 @@ def init_arg_parser() -> None:
                     ),
                     typecheck=str,
                     default="",
+                ),
+                Option[bool](
+                    name="capture-process-output",
+                    title=_("Capture subprocess output"),
+                    description=_(
+                        "Capture subprocess output for terminal rendering.",
+                    ),
+                    typecheck=bool,
+                    default=True,
+                    ext_attributes={
+                        "cli-advanced-options": [
+                            {
+                                "name": "--no-capture-process-output",
+                                "help": _(
+                                    "Do not capture subprocess output for"
+                                    " terminal rendering.",
+                                ),
+                                "action": "store_false",
+                            },
+                        ],
+                    },
                 ),
                 Option[bool](
                     name="enable-rubisco-log",
