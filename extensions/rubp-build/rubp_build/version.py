@@ -1,7 +1,7 @@
 # -*- mode: python -*-
 # vi: set ft=python :
 
-# Copyright (C) 2024-2025 The C++ Plus Project.
+# Copyright (C) 2024-2026 The C++ Plus Project.
 # This file is part of the Rubisco.
 #
 # Rubisco is free software: you can redistribute it and/or modify
@@ -116,32 +116,29 @@ def load_versions(
         list[VersionMetadata]: Version metadata.
 
     """
-    version_list: set[str] = {
-        format_auto(
-            project_config.config["version"],
-            valtype=str,
-        ),
-    }
+    versions: dict[str, str] = {}
     if repo is not None:
-        version_list: set[str] = set()
-        tags_list = (
-            [
-                ref.split("/")[-1]
-                for ref in repo.references
-                if ref.startswith(
-                    "refs/tags/",
-                )
-            ]
-            if repo
-            else []
-        )
-        tags: dict[str, str] = {}
-        for tag_name in tags_list.copy():
+        tags_list = [
+            ref.split("/")[-1]
+            for ref in repo.references
+            if ref.startswith(
+                "refs/tags/",
+            )
+        ]
+        for tag_name in tags_list:
             with contextlib.suppress(InvalidObjectTypeError):
-                tags[tag_name] = datetime.datetime.fromtimestamp(
+                versions[tag_name] = datetime.datetime.fromtimestamp(
                     get_tag_time(repo, tag_name),
                     tz=get_localzone(),
                 ).strftime(LOG_TIME_FORMAT)
-        version_list.update(tags)
+    else:
+        versions[
+            format_auto(
+                project_config.config["version"],
+                valtype=str,
+            )
+        ] = ""
 
-    return [VersionMetadata(version=v, date=d) for v, d in version_list]
+    return [
+        VersionMetadata(version=v, date=d) for v, d in versions.items()
+    ]
