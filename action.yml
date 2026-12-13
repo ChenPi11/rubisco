@@ -1,125 +1,83 @@
 name: 📁 Setup C++ Plus Repository Utilities (Rubisco).
 
-description: Setup Rubisco and add the command-line tools to the PATH.
+description: >-
+  Install Rubisco with `uv tool install` and add its command-line tools
+  (`rubisco` and `ru`) to the `PATH` of the current job.
+
 author: The C++ Plus Project
 
+branding:
+  icon: terminal
+  color: blue
+
 inputs:
-  host:
-    description: Cross-compile to build programs to run on the host system.
-    required: true
+  python-version:
+    description: >-
+      Python version installed with actions/setup-python. Set it to an empty
+      string to use the Python interpreter that is already available on the
+      runner.
+    required: false
+    default: "3.13"
+  python:
+    description: >-
+      Python interpreter used for the tool environment, for example `python3`
+      or `C:\msys64\usr\bin\python.exe` on MSYS2.
+    required: false
+    default: python
+  extras:
+    description: >-
+      Optional dependency groups to install, for example `dev` or `dev,ruff`.
+      Leave empty to install the runtime dependencies only.
+    required: false
+    default: ""
 
 outputs:
-  tag:
-    description: The tag of the repository for release build, if we are not in a release build, the tag will set to the current branch name.
-    value: ${{ steps.info.outputs.tag }}
-  reponame:
-    description: The name of the repository.
-    value: ${{ steps.info.outputs.reponame }}
-  pkgname:
-    description: The name of the package.
-    value: ${{ steps.info.outputs.pkgname }}
-  srcdir:
-    description: Source directory of the repository.
-    value: ${{ steps.info.outputs.srcdir }}
-  host:
-    description: Cross-compile to build programs to run on the host system.
-    value: ${{ inputs.host }}
+  python:
+    description: The Python interpreter Rubisco was installed for.
+    value: ${{ steps.install.outputs.python }}
+  scripts:
+    description: >-
+      The directory containing the `rubisco` and `ru` executables. It is
+      appended to `PATH` for the following steps.
+    value: ${{ steps.install.outputs.scripts }}
 
 runs:
   using: composite
   steps:
-    # Setup other utilities: curl, wget.
-    - name: 📁 Setup other utilities. (Ubuntu)
-      if: runner.os == 'Linux'
-      run: |
-        sudo apt-get install curl wget -y
-      shell: pwsh
-
-    - name: 📁 Setup other utilities. (Windows)
-      if: runner.os == 'Windows'
-      run: |
-        choco install curl wget --yes
-      shell: pwsh
-
-    - name: 📁 Setup other utilities. (macOS)
-      if: runner.os == 'macOS'
-      run: |
-        brew install curl wget
-      shell: pwsh
-
-    # Setup Python.
-    - name: 📁 Setup Python.
+    - name: 🐍 Setup Python
+      if: inputs.python-version != ''
       uses: actions/setup-python@v5
       with:
-        python-version: "3.13"
+        python-version: ${{ inputs.python-version }}
 
-    # Setup original C/C++ toolchain: llvm, clang, cmake, ninja.
-    - name: 📁 Setup C/C++ toolchain. (Linux)
-      if: runner.os == 'Linux'
-      run: |
-        sudo apt-get install llvm clang cmake ninja-build -y
-      shell: pwsh
-
-    - name: 📁 Setup C/C++ toolchain. (Windows)
-      if: runner.os == 'Windows'
-      run: |
-        choco install llvm ninja cmake --yes
-      shell: pwsh
-
-    - name: 📁 Setup C/C++ toolchain. (macOS)
-      if: runner.os == 'macOS'
-      run: |
-        brew install llvm ninja cmake
-      shell: pwsh
-
-    - name: 🧳 Setup MSVC. (Windows)
-      if: runner.os == 'Windows'
-      uses: microsoft/setup-msbuild@v2
-
-    - name: 🧳 Setup XCode. (macOS)
-      if: runner.os == 'macOS'
-      uses: maxim-lobanov/setup-xcode@v1
-      with:
-        xcode-version: latest-stable
-
-    - name: 🧳 Setup XMake.
-      uses: xmake-io/github-action-setup-xmake@v1
-      with:
-        xmake-version: latest
-
-    - name: 📁 Setup uv.
+    - name: 📁 Setup uv
       uses: astral-sh/setup-uv@v7
       with:
         version: "latest"
 
-    # Get repository infomation.
-    - name: 🏷️ Get repository infomation.
-      id: info
-      run: |
-        $tag="$env:GITHUB_REF_NAME"
-        if (-not $tag) {
-          $tag=$(git rev-parse --abbrev-ref HEAD)
-        }
-        $reponame=$env:GITHUB_REPOSITORY
-        try {
-          $reponame=$reponame.Split("/").Get(1)
-        }
-        catch {
-          Write-Host "Invalid repository name: '$reponame'." -ForegroundColor Red
-        }
-        Write-Output "tag=$tag" >> $env:GITHUB_OUTPUT
-        Write-Output "reponame=$reponame" >> $env:GITHUB_OUTPUT
-        Write-Output "pkgname=$reponame-$tag" >> $env:GITHUB_OUTPUT
-        Write-Output "srcdir=$PWD" >> $env:GITHUB_OUTPUT
+    - name: 📦 Install Rubisco.
+      id: install
       shell: pwsh
+      env:
+        RUBISCO_PYTHON: ${{ inputs.python }}
+        RUBISCO_EXTRAS: ${{ inputs.extras }}
+      run: |
+        $ErrorActionPreference = "Stop"
 
-    # Build Rubisco.
-    - name: 📦 Build Rubisco.
-      run: |
-        $Env:RUBISCO_FRONTEND="nointeractive"
-        Set-Location "$env:GITHUB_ACTION_PATH"
-        pip install .
-        python -m rubisco build
-        pip install --upgrade pip
-        pip install dist/*.whl
-      shell: pwsh
+        $spec = $env:GITHUB_ACTION_PATH
+        if ($env:RUBISCO_EXTRAS) {
+          $spec = "$spec[$($env:RUBISCO_EXTRAS)]"
+        }
+
+        uv tool install --force --python $env:RUBISCO_PYTHON $spec
+        if ($LASTEXITCODE -ne 0) {
+          exit $LASTEXITCODE
+        }
+
+        $scripts = (uv tool dir --bin).Trim()
+        $scripts | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+
+        @(
+          "python=$($env:RUBISCO_PYTHON)"
+          "scripts=$scripts"
+        ) | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
