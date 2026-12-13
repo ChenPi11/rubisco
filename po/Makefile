@@ -4,7 +4,7 @@
 PACKAGE = rubisco
 PKG_NAME = Rubisco
 VERSION = 0.1.0
-PACKAGE_BUGREPORT = cpppteam@email.cn
+PACKAGE_BUGREPORT = wushengwuxi-msctinoulk@outlook.com
 LANGUAGE = python
 CHARSET = UTF-8
 
@@ -14,7 +14,7 @@ srccode_dir = $(top_srcdir)/rubisco
 
 FIND = find
 MSGFMT = msgfmt
-XGETTEXT_ = xgettext
+XGETTEXT = xgettext
 MSGMERGE = msgmerge
 MSGMERGE_UPDATE = $(MSGMERGE) --update
 MSGINIT = msginit
@@ -33,7 +33,7 @@ $(PACKAGE)$(POT_EXT):
 		export files="$$files $$file"; \
 	done && \
 	export files="$$files $$ARGPARSE_MODULE"; \
-	$(XGETTEXT_) --language=$(LANGUAGE) \
+	$(XGETTEXT) --language=$(LANGUAGE) \
 			--default-domain=$(PACKAGE) --package-name=$(PKG_NAME) --package-version=$(VERSION) \
 			--msgid-bugs-address=$(PACKAGE_BUGREPORT) \
 			--directory=$(srccode_dir) \

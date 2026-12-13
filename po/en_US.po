@@ -1,1130 +1,602 @@
 # English translations for Rubisco package.
-# Copyright (C) 2025 The C++ Plus Project.
+# Copyright (C) 2026 The C++ Plus Project
 # This file is distributed under the same license as the Rubisco package.
-# YiFei Chen <wushengwuxi-msctinoulk@outlook.com>, 2025.
+# ChenPi11 <wushengwuxi-msctinoulk@outlook.com>, 2026.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Rubisco 0.1.0\n"
 "Report-Msgid-Bugs-To: wushengwuxi-msctinoulk@outlook.com\n"
-"POT-Creation-Date: 2025-11-02 11:41+0800\n"
-"PO-Revision-Date: 2025-08-11 21:26+0800\n"
-"Last-Translator: YiFei Chen <wushengwuxi-msctinoulk@outlook.com>\n"
+"POT-Creation-Date: 2026-12-13 11:33+0800\n"
+"PO-Revision-Date: 2026-12-13 11:53+0800\n"
+"Last-Translator: ChenPi11 <wushengwuxi-msctinoulk@outlook.com>\n"
 "Language-Team: English\n"
 "Language: en_US\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=ASCII\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: /workspaces/cppp/rubisco/rubisco/kernel/mirrorlist.py:151
-msgid "Recursion detected in mirrorlist: '${{name}}'"
-msgstr "Recursion detected in mirrorlist: '${{name}}'"
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/mirrorlist.py:155
-msgid "Please check your [underline]mirrorlist.json[/underline] file in workspace, user or global config directory."
-msgstr "Please check your [underline]mirrorlist.json[/underline] file in workspace, user or global config directory."
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/mirrorlist.py:203
-msgid "All mirrors are unreachable or canceled. Switching to official [underline][blue]${{url}}[/blue][/underline] ..."
-msgstr "All mirrors are unreachable or canceled. Switching to official [underline][blue]${{url}}[/blue][/underline] ..."
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/mirrorlist.py:213
-#: /workspaces/cppp/rubisco/rubisco/lib/l10n.py:79
-#: /workspaces/cppp/rubisco/rubisco/envutils/env.py:250
-msgid "Unknown"
-msgstr "Unknown"
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/mirrorlist.py:264
-msgid "Mirror '${{p}}/${{site}}/${{mirror}}' not found."
-msgstr "Mirror '${{p}}/${{site}}/${{mirror}}' not found."
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/mirrorlist.py:284
-msgid "Source '${{protocol}}/${{website}}/${{name}}' not found."
-msgstr "Source '${{protocol}}/${{website}}/${{name}}' not found."
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/git.py:53
-msgid "Checking out files"
-msgstr "Checking out files"
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/git.py:55
-msgid "Compressing objects"
-msgstr "Compressing objects"
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/git.py:57
-msgid "Counting objects"
-msgstr "Counting objects"
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/git.py:59
-msgid "Finding sources"
-msgstr "Finding sources"
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/git.py:61
-msgid "Receiving objects"
-msgstr "Receiving objects"
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/git.py:63
-msgid "Resolving deltas"
-msgstr "Resolving deltas"
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/git.py:65
-msgid "Writing objects"
-msgstr "Writing objects"
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/git.py:146
-msgid "Repository ${{path}} not found."
-msgstr "Repository ${{path}} not found."
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/git.py:158
-msgid "Repository ${{path}} is not a git repository."
-msgstr "Repository ${{path}} is not a git repository."
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/git.py:188
-#: /workspaces/cppp/rubisco/rubisco/kernel/git.py:256
-msgid "Git operation failed: ${{exc}}"
-msgstr "Git operation failed: ${{exc}}"
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/git.py:225
-msgid "Repository ${{path}} already exists."
-msgstr "Repository ${{path}} already exists."
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/config_loader.py:89
-msgid "Unknown file type: ${{path}}"
-msgstr "Unknown file type: ${{path}}"
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/project_config/hook.py:101
-msgid "Hook '${{name}}' is invalid."
-msgstr "Hook '${{name}}' is invalid."
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/project_config/hook.py:105
-msgid "A workflow [yellow]must[/yellow] contain at least 'exec', 'run' or 'workflow'."
-msgstr "A workflow [yellow]must[/yellow] contain at least 'exec', 'run' or 'workflow'."
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/project_config/project_config.py:82
-msgid "Project configuration file '${{path}}' is not found."
-msgstr "Project configuration file '${{path}}' is not found."
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/project_config/project_config.py:98
-msgid "The minimum version of rubisco required by the project [underline][link=${{uri}}]${{name}}[/link][/underline]' is '[cyan]${{version}}[/cyan]'."
-msgstr "The minimum version of rubisco required by the project [underline][link=${{uri}}]${{name}}[/link][/underline]' is '[cyan]${{version}}[/cyan]'."
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/project_config/project_config.py:104
-#: /workspaces/cppp/rubisco/rubisco/kernel/workflow/step.py:116
-#: /workspaces/cppp/rubisco/rubisco/kernel/workflow/workflow.py:182
-#: /workspaces/cppp/rubisco/rubisco/kernel/workflow/workflow.py:183
-msgid "<Unnamed>"
-msgstr "<Unnamed>"
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/project_config/project_config.py:108
-msgid "Please upgrade Rubisco to the required version."
-msgstr "Please upgrade Rubisco to the required version."
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/command_event/event_file_data.py:84
-msgid "Invalid args count of EventFileData: ${{ data }}"
-msgstr "Invalid args count of EventFileData: ${{ data }}"
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/command_event/event_types.py:60
-msgid "Directory"
-msgstr "Directory"
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/command_event/event_types.py:62
-msgid "File"
-msgstr "File"
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/command_event/event_types.py:64
-msgid "Alias"
-msgstr "Alias"
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/command_event/event_types.py:66
-msgid "Mount point"
-msgstr "Mount point"
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/command_event/args.py:73
-msgid "Missing required option: ${{name}}."
-msgstr "Missing required option: ${{name}}."
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/command_event/args.py:75
-msgid "Missing required argument: ${{name}}."
-msgstr "Missing required argument: ${{name}}."
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/command_event/args.py:81
-#: /workspaces/cppp/rubisco/rubisco/kernel/command_event/args.py:108
-msgid "The option `${{name}}` is not the type `${{type}}`."
-msgstr "The option `${{name}}` is not the type `${{type}}`."
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/command_event/args.py:83
-#: /workspaces/cppp/rubisco/rubisco/kernel/command_event/args.py:110
-msgid "The argument `${{name}}` is not the type `${{type}}`."
-msgstr "The argument `${{name}}` is not the type `${{type}}`."
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/command_event/args.py:122
-msgid "The option `${{name}}` is readonly now."
-msgstr "The option `${{name}}` is readonly now."
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/command_event/args.py:124
-#: /workspaces/cppp/rubisco/rubisco/kernel/command_event/args.py:283
-msgid "The argument `${{name}}` is readonly now."
-msgstr "The argument `${{name}}` is readonly now."
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/command_event/args.py:249
-msgid "The minimum count of `${{name}}` must be greater than or equal to 0."
-msgstr "The minimum count of `${{name}}` must be greater than or equal to 0."
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/command_event/args.py:259
-msgid "The maximum count of `${{name}}` must be greater than the minimum count of `${{name}}`."
-msgstr "The maximum count of `${{name}}` must be greater than the minimum count of `${{name}}`."
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/command_event/cmd_event.py:223
-#: /workspaces/cppp/rubisco/rubisco/kernel/command_event/cmd_event.py:241
-#: /workspaces/cppp/rubisco/rubisco/kernel/command_event/cmd_event.py:259
-#: /workspaces/cppp/rubisco/rubisco/kernel/command_event/cmd_event.py:277
-#: /workspaces/cppp/rubisco/rubisco/kernel/command_event/cmd_event.py:295
-#: /workspaces/cppp/rubisco/rubisco/kernel/command_event/cmd_event.py:317
-msgid "The node ${{name}} is not a event directory."
-msgstr "The node ${{name}} is not a event directory."
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/command_event/cmd_event.py:379
-msgid "The option ${{name}} does not exist."
-msgstr "The option ${{name}} does not exist."
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/command_event/cmd_event.py:393
-msgid "The node ${{name}} is not a file."
-msgstr "The node ${{name}} is not a file."
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/command_event/cmd_event.py:411
-msgid "The number of arguments is less than ${{mincount}}."
-msgstr "The number of arguments is less than ${{mincount}}."
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/command_event/cmd_event.py:419
-msgid "The number of arguments is more than ${{maxcount}}."
-msgstr "The number of arguments is more than ${{maxcount}}."
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/command_event/cmd_event.py:456
-#: /workspaces/cppp/rubisco/rubisco/kernel/command_event/event_path.py:120
-#: /workspaces/cppp/rubisco/rubisco/kernel/command_event/event_path.py:293
-msgid "Not a directory: ${{path}}."
-msgstr "Not a directory: ${{path}}."
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/command_event/cmd_event.py:498
-msgid "The number of arguments is not correct. Expected ${{expected}}, got ${{got}}."
-msgstr "The number of arguments is not correct. Expected ${{expected}}, got ${{got}}."
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/command_event/cmd_event.py:533
-msgid "The node ${{path}} is not a file."
-msgstr "The node ${{path}} is not a file."
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/command_event/event_path.py:145
-#: /workspaces/cppp/rubisco/rubisco/kernel/command_event/event_path.py:278
-msgid "No such event: ${{path}}."
-msgstr "No such event: ${{path}}."
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/command_event/event_path.py:284
-msgid "Rubisco command event filesystem does not support recursive creation of directories. You must create the parent directory first because you must set the description explicitly."
-msgstr "Rubisco command event filesystem does not support recursive creation of directories. You must create the parent directory first because you must set the description explicitly."
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/command_event/event_path.py:329
-#: /workspaces/cppp/rubisco/rubisco/kernel/command_event/event_path.py:381
-#: /workspaces/cppp/rubisco/rubisco/kernel/command_event/event_path.py:450
-#: /workspaces/cppp/rubisco/rubisco/kernel/command_event/event_path.py:484
-msgid "File exists: ${{path}}"
-msgstr "File exists: ${{path}}"
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/command_event/event_path.py:428
-msgid "Not a file: ${{path}}"
-msgstr "Not a file: ${{path}}"
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/command_event/cefs_fstab.py:79
-msgid "Parsing failed: {{line}}"
-msgstr "Parsing failed: {{line}}"
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/command_event/register.py:57
-msgid "You can only register callbacks to files."
-msgstr "You can only register callbacks to files."
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/command_event/register.py:67
-msgid "You must register callbacks to files."
-msgstr "You must register callbacks to files."
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/workflow/__init__.py:56
-msgid "Step type '${{name}}' registered multiple times. This may cause unexpected behavior. It's unsafe."
-msgstr "Step type '${{name}}' registered multiple times. This may cause unexpected behavior. It's unsafe."
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/workflow/__init__.py:104
-msgid "Workflow running failed: ${{exc}}"
-msgstr "Workflow running failed: ${{exc}}"
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/workflow/step.py:114
-msgid "Step '${{step}}' failed: ${{exc}}"
-msgstr "Step '${{step}}' failed: ${{exc}}"
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/workflow/workflow.py:135
-msgid "Step id '${{step_id}}' is duplicated."
-msgstr "Step id '${{step_id}}' is duplicated."
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/workflow/workflow.py:159
-msgid "Unknown step type: '${{step_type}}' of step '${{step_name}}'. Please check the workflow."
-msgstr "Unknown step type: '${{step_type}}' of step '${{step_name}}'. Please check the workflow."
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/workflow/workflow.py:168
-msgid "Consider use 'type' attribute manually."
-msgstr "Consider use 'type' attribute manually."
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/workflow/workflow.py:176
-msgid "The type of step '${{step}}'[black](${{step_id}})[/black] in workflow '${{workflow}}'[black](${{workflow_id}})[/black] is not provided and could not be inferred."
-msgstr "The type of step '${{step}}'[black](${{step_id}})[/black] in workflow '${{workflow}}'[black](${{workflow_id}})[/black] is not provided and could not be inferred."
-
-#: /workspaces/cppp/rubisco/rubisco/kernel/workflow/steps/copyfile.py:130
-msgid "No file matched the glob pattern: ${{glob}}."
-msgstr "No file matched the glob pattern: ${{glob}}."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/typecheck.py:189
-msgid "The value needs to be ${{type}} instead of ${{value_type}}."
-msgstr "The value needs to be ${{type}} instead of ${{value_type}}."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/convert.py:130
-msgid "Cannot convert value ${{value}} to type ${{type}}"
-msgstr "Cannot convert value ${{value}} to type ${{type}}"
-
-#: /workspaces/cppp/rubisco/rubisco/lib/wget.py:71
-msgid "Downloading ${{url}} ..."
-msgstr "Downloading ${{url}} ..."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/wget.py:74
-msgid "Download"
-msgstr "Download"
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:136
-msgid "Success."
-msgstr "Success."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:138
-msgid "SQL error or missing database."
-msgstr "SQL error or missing database."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:140
-msgid "Internal logic error in SQLite."
-msgstr "Internal logic error in SQLite."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:142
-msgid "Access permission denied."
-msgstr "Access permission denied."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:144
-msgid "Callback routine requested an abort."
-msgstr "Callback routine requested an abort."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:146
-msgid "The database file is locked."
-msgstr "The database file is locked."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:148
-msgid "A table in the database is locked."
-msgstr "A table in the database is locked."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:150
-msgid "Memory allocation/reallocation failed."
-msgstr "Memory allocation/reallocation failed."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:152
-msgid "Attempt to write a readonly database."
-msgstr "Attempt to write a readonly database."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:154
-msgid "Operation terminated by sqlite3_interrupt()."
-msgstr "Operation terminated by sqlite3_interrupt()."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:156
-msgid "I/O error."
-msgstr "I/O error."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:158
-msgid "The database file has been corrupted."
-msgstr "The database file has been corrupted."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:160
-msgid "Insertion failed because database is full."
-msgstr "Insertion failed because database is full."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:162
-msgid "Unable to open the database file."
-msgstr "Unable to open the database file."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:164
-msgid "Database file is malformed."
-msgstr "Database file is malformed."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:169
-msgid "The database schema changed."
-msgstr "The database schema changed."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:171
-msgid "String or BLOB was too large."
-msgstr "String or BLOB was too large."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:173
-msgid "Abort due to constraint violation."
-msgstr "Abort due to constraint violation."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:175
-msgid "Data type mismatch."
-msgstr "Data type mismatch."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:177
-msgid "Library used incorrectly."
-msgstr "Library used incorrectly."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:179
-msgid "No large file support."
-msgstr "No large file support."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:181
-msgid "Illegal authorization request."
-msgstr "Illegal authorization request."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:186
-msgid "2nd parameter to sqlite3_bind out of range."
-msgstr "2nd parameter to sqlite3_bind out of range."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:188
-msgid "File opened that is not a database file."
-msgstr "File opened that is not a database file."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:190
-msgid "Another row of output is available."
-msgstr "Another row of output is available."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:192
-msgid "An operation is completed."
-msgstr "An operation is completed."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:195
-msgid "An SQL statement could not be prepared because a collating sequence named in that SQL statement could not be located."
-msgstr "An SQL statement could not be prepared because a collating sequence named in that SQL statement could not be located."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:200
-msgid "Operation could not continue because another process is busy recovering a WAL mode database file following a crash."
-msgstr "Operation could not continue because another process is busy recovering a WAL mode database file following a crash."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:205
-msgid "Access to an SQLite data record is blocked by another database connection that is using the same record in shared cache mode."
-msgstr "Access to an SQLite data record is blocked by another database connection that is using the same record in shared cache mode."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:211
-msgid "A WAL mode database cannot be opened because the database file needs to be recovered and recovery requires write access but only read access is available."
-msgstr "A WAL mode database cannot be opened because the database file needs to be recovered and recovery requires write access but only read access is available."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:217
-msgid "Hardware malfunction or a filesystem came unmounted while the file was open."
-msgstr "Hardware malfunction or a filesystem came unmounted while the file was open."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:221
-msgid "Content in the virtual table is corrupt."
-msgstr "Content in the virtual table is corrupt."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:226
-msgid "A CHECK constraint failed."
-msgstr "A CHECK constraint failed."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:229
-msgid "An operation was attempted on a database for which the logged in user lacks sufficient authorization."
-msgstr "An operation was attempted on a database for which the logged in user lacks sufficient authorization."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:233
-msgid "A WAL mode database file has been recovered."
-msgstr "A WAL mode database file has been recovered."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:236
-msgid "An SQL statement aborted because the transaction that was active when the SQL statement first started was rolled back."
-msgstr "An SQL statement aborted because the transaction that was active when the SQL statement first started was rolled back."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:241
-msgid "A WAL mode database connection tries to promote a read transaction into a write transaction but finds that another database connection has already written to the database and thus invalidated prior reads."
-msgstr "A WAL mode database connection tries to promote a read transaction into a write transaction but finds that another database connection has already written to the database and thus invalidated prior reads."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:248
-msgid "Virtual table implementations cannot complete the current operation because of locks held by other threads or processes."
-msgstr "Virtual table implementations cannot complete the current operation because of locks held by other threads or processes."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:253
-msgid "SQLite is unable to obtain a read lock on a WAL mode database because the shared-memory file associated with that database is read-only."
-msgstr "SQLite is unable to obtain a read lock on a WAL mode database because the shared-memory file associated with that database is read-only."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:259
-msgid "A read attempt in the VFS layer was unable to obtain as many bytes as was requested."
-msgstr "A read attempt in the VFS layer was unable to obtain as many bytes as was requested."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:263
-msgid "The schema of the sqlite_sequence table is corrupt."
-msgstr "The schema of the sqlite_sequence table is corrupt."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:266
-msgid "A file failed to open because the file is really a directory."
-msgstr "A file failed to open because the file is really a directory."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:270
-msgid "A commit hook callback returned non-zero that thus caused the SQL statement to be rolled back."
-msgstr "A commit hook callback returned non-zero that thus caused the SQL statement to be rolled back."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:274
-msgid "The historical snapshot is no longer available."
-msgstr "The historical snapshot is no longer available."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:277
-msgid "A blocking POSIX advisory file lock request in the VFS layer failed due to a timeout."
-msgstr "A blocking POSIX advisory file lock request in the VFS layer failed due to a timeout."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:282
-msgid "A database cannot be opened because it has a hot journal that needs to be rolled back but cannot because the database is readonly."
-msgstr "A database cannot be opened because it has a hot journal that needs to be rolled back but cannot because the database is readonly."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:288
-msgid "An I/O error occured in the VFS layer while trying to write into a file on disk."
-msgstr "An I/O error occured in the VFS layer while trying to write into a file on disk."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:292
-msgid "SQLite detected an entry is or was missing from an index."
-msgstr "SQLite detected an entry is or was missing from an index."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:295
-msgid "A file open operation failed because the operating system was unable to convert the filename into a full pathname."
-msgstr "A file open operation failed because the operating system was unable to convert the filename into a full pathname."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:299
-msgid "A foreign key constraint failed."
-msgstr "A foreign key constraint failed."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:302
-msgid "A database cannot be modified because the database file has been moved since it was opened."
-msgstr "A database cannot be modified because the database file has been moved since it was opened."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:307
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:315
-msgid "An I/O error occured in the VFS layer while trying to fsync."
-msgstr "An I/O error occured in the VFS layer while trying to fsync."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:310
-msgid "cygwin_conv_path() failed."
-msgstr "cygwin_conv_path() failed."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:312
-msgid "A function constraint failed."
-msgstr "A function constraint failed."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:321
-msgid "A NOT NULL constraint failed."
-msgstr "A NOT NULL constraint failed."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:324
-msgid "The database is read-only because process does not have permission to create a journal file in the same directory as the database and the creation of a journal file is a prerequisite for writing."
-msgstr "The database is read-only because process does not have permission to create a journal file in the same directory as the database and the creation of a journal file is a prerequisite for writing."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:331
-msgid "I/O error in the VFS layer while trying to truncate a file to a smaller size."
-msgstr "I/O error in the VFS layer while trying to truncate a file to a smaller size."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:336
-msgid "SQLITE_OPEN_NOFOLLOW is used but the database file is a symlink."
-msgstr "SQLITE_OPEN_NOFOLLOW is used but the database file is a symlink."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:339
-msgid "A PRIMARY KEY constraint failed."
-msgstr "A PRIMARY KEY constraint failed."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:342
-msgid "An I/O error occured in the VFS layer while trying to invoke fstat() (or the equivalent) on a file in order to determine information such as the file size or access permissions."
-msgstr "An I/O error occured in the VFS layer while trying to invoke fstat() (or the equivalent) on a file in order to determine information such as the file size or access permissions."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:348
-msgid "A RAISE function within a trigger fired, causing the SQL statement to abort."
-msgstr "A RAISE function within a trigger fired, causing the SQL statement to abort."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:353
-msgid "An I/O error within xUnlock method on the sqlite3_io_methods object."
-msgstr "An I/O error within xUnlock method on the sqlite3_io_methods object."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:357
-msgid "A UNIQUE constraint failed."
-msgstr "A UNIQUE constraint failed."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:360
-msgid "I/O error within xLock method on the sqlite3_io_methods object while trying to obtain a read lock."
-msgstr "I/O error within xLock method on the sqlite3_io_methods object while trying to obtain a read lock."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:364
-msgid "I/O error within xDelete method on the sqlite3_vfs object."
-msgstr "I/O error within xDelete method on the sqlite3_vfs object."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:366
-msgid "A rowid is not unique."
-msgstr "A rowid is not unique."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:372
-msgid "An UPDATE trigger attempted do delete the row that was being updated in the middle of the update."
-msgstr "An UPDATE trigger attempted do delete the row that was being updated in the middle of the update."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:377
-msgid "An operation could not be completed due to the inability to allocate sufficient memory."
-msgstr "An operation could not be completed due to the inability to allocate sufficient memory."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:382
-msgid "I/O error occured within the xAccess method on the sqlite3_vfs object."
-msgstr "I/O error occured within the xAccess method on the sqlite3_vfs object."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:387
-msgid "I/O error within the xCheckReservedLock method on the sqlite3_io_methods object."
-msgstr "I/O error within the xCheckReservedLock method on the sqlite3_io_methods object."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:391
-msgid "I/O error in the advisory file locking logic."
-msgstr "I/O error in the advisory file locking logic."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:394
-msgid "I/O error within the xClose method on the sqlite3_io_methods object."
-msgstr "I/O error within the xClose method on the sqlite3_io_methods object."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:402
-msgid "I/O error within the xShmMap method on the sqlite3_io_methods object while trying to open a new shared memory segment."
-msgstr "I/O error within the xShmMap method on the sqlite3_io_methods object while trying to open a new shared memory segment."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:408
-msgid "I/O error within the xShmMap method on the sqlite3_io_methods object while trying to enlarge a \"shm\" file as part of WAL mode transaction processing. This error may indicate that the underlying filesystem volume is out of space."
-msgstr "I/O error within the xShmMap method on the sqlite3_io_methods object while trying to enlarge a \"shm\" file as part of WAL mode transaction processing. This error may indicate that the underlying filesystem volume is out of space."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:418
-msgid "I/O error within the xShmMap method on the sqlite3_io_methods object while trying to map a shared memory segment into the process address space."
-msgstr "I/O error within the xShmMap method on the sqlite3_io_methods object while trying to map a shared memory segment into the process address space."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:424
-msgid "I/O error within the xRead or xWrite methods on the sqlite3_io_methods object while trying to seek a file descriptor to the beginning point of the file where the read or write is to occur."
-msgstr "I/O error within the xRead or xWrite methods on the sqlite3_io_methods object while trying to seek a file descriptor to the beginning point of the file where the read or write is to occur."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:431
-msgid "The xDelete method on the sqlite3_vfs object failed because the file being deleted does not exist."
-msgstr "The xDelete method on the sqlite3_vfs object failed because the file being deleted does not exist."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:436
-msgid "I/O error within the xFetch or xUnfetch methods on the sqlite3_io_methods object while trying to map or unmap part of the database file into the process address space."
-msgstr "I/O error within the xFetch or xUnfetch methods on the sqlite3_io_methods object while trying to map or unmap part of the database file into the process address space."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:442
-msgid "The VFS is unable to determine a suitable directory in which to place temporary files."
-msgstr "The VFS is unable to determine a suitable directory in which to place temporary files."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:446
-msgid "The cygwin_conv_path() system call failed."
-msgstr "The cygwin_conv_path() system call failed."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:449
-msgid "The underlying operating system reported and error on the SQLITE_FCNTL_BEGIN_ATOMIC_WRITE file-control."
-msgstr "The underlying operating system reported and error on the SQLITE_FCNTL_BEGIN_ATOMIC_WRITE file-control."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:454
-msgid "The underlying operating system reported and error on the SQLITE_FCNTL_COMMIT_ATOMIC_WRITE file-control."
-msgstr "The underlying operating system reported and error on the SQLITE_FCNTL_COMMIT_ATOMIC_WRITE file-control."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:459
-msgid "The underlying operating system reported and error on the SQLITE_FCNTL_ROLLBACK_ATOMIC_WRITE file-control."
-msgstr "The underlying operating system reported and error on the SQLITE_FCNTL_ROLLBACK_ATOMIC_WRITE file-control."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:463
-msgid "The checksum on a page of the database file is incorrect."
-msgstr "The checksum on a page of the database file is incorrect."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:466
-msgid "A seek or read failure was due to the request not falling within the file's boundary rather than an ordinary device failure."
-msgstr "A seek or read failure was due to the request not falling within the file's boundary rather than an ordinary device failure."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/sqlite_strerror.py:470
-msgid "Unknown error code."
-msgstr "Unknown error code."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/exceptions.py:132
-msgid "Subprocess return code is ${{retcode}}."
-msgstr "Subprocess return code is ${{retcode}}."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/exceptions.py:138
-msgid "Subprocess return code is ${{retcode}}. It may be caused by command not found."
-msgstr "Subprocess return code is ${{retcode}}. It may be caused by command not found."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/process.py:139
-#: /workspaces/cppp/rubisco/rubisco/lib/process.py:196
-msgid "Shell execution error."
-msgstr "Shell execution error."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/fileutil.py:92
-msgid "Absolute path ${{path}} is not allowed."
-msgstr "Absolute path ${{path}} is not allowed."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/fileutil.py:118
-msgid "Cannot remove root directory."
-msgstr "Cannot remove root directory."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/fileutil.py:132
-msgid "Error while removing ${{path}}: ${{error}}"
-msgstr "Error while removing ${{path}}: ${{error}}"
-
-#: /workspaces/cppp/rubisco/rubisco/lib/fileutil.py:245
-msgid "File ${{path}} already exists."
-msgstr "File ${{path}} already exists."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/fileutil.py:563
-msgid "Invalid type: ${{path}}, expected file."
-msgstr "Invalid type: ${{path}}, expected file."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/fileutil.py:573
-msgid "Invalid type: ${{path}}, expected directory."
-msgstr "Invalid type: ${{path}}, expected directory."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/fileutil.py:680
-msgid "Command '${{cmd}}' not found."
-msgstr "Command '${{cmd}}' not found."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/archive/__init__.py:112
-#: /workspaces/cppp/rubisco/rubisco/lib/archive/sevenzip.py:59
-#: /workspaces/cppp/rubisco/rubisco/lib/archive/tar.py:85
-#: /workspaces/cppp/rubisco/rubisco/lib/archive/zip.py:67
-msgid "Extracting ${{file}} to ${{path}} as '${{type}}' ..."
-msgstr "Extracting ${{file}} to ${{path}} as '${{type}}' ..."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/archive/__init__.py:120
-#: /workspaces/cppp/rubisco/rubisco/lib/archive/sevenzip.py:69
-#: /workspaces/cppp/rubisco/rubisco/lib/archive/tar.py:93
-#: /workspaces/cppp/rubisco/rubisco/lib/archive/zip.py:75
-msgid "Extracting"
-msgstr "Extracting"
-
-#: /workspaces/cppp/rubisco/rubisco/lib/archive/__init__.py:224
-msgid "Unable to guess compression type of ${{path}}."
-msgstr "Unable to guess compression type of ${{path}}."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/archive/__init__.py:229
-#: /workspaces/cppp/rubisco/rubisco/lib/archive/__init__.py:504
-msgid "Please specify the compression type explicitly."
-msgstr "Please specify the compression type explicitly."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/archive/__init__.py:245
-#: /workspaces/cppp/rubisco/rubisco/lib/archive/__init__.py:522
-msgid "Unsupported compression type: ${{type}}"
-msgstr "Unsupported compression type: ${{type}}"
-
-#: /workspaces/cppp/rubisco/rubisco/lib/archive/__init__.py:249
-#: /workspaces/cppp/rubisco/rubisco/lib/archive/__init__.py:526
-msgid "Supported types are 'gz', 'bz2', 'xz', 'zip', 'tar', 'tar.gz', 'tar.bz2', 'tar.xz'. You can also use the 'tgz', 'txz' and 'tbz2'."
-msgstr "Supported types are 'gz', 'bz2', 'xz', 'zip', 'tar', 'tar.gz', 'tar.bz2', 'tar.xz'. You can also use the 'tgz', 'txz' and 'tbz2'."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/archive/__init__.py:269
-msgid "Failed to extract ${{file}} to ${{dest}}: ${{exc}}"
-msgstr "Failed to extract ${{file}} to ${{dest}}: ${{exc}}"
-
-#: /workspaces/cppp/rubisco/rubisco/lib/archive/__init__.py:333
-#: /workspaces/cppp/rubisco/rubisco/lib/archive/sevenzip.py:209
-#: /workspaces/cppp/rubisco/rubisco/lib/archive/tar.py:176
-#: /workspaces/cppp/rubisco/rubisco/lib/archive/zip.py:145
-msgid "Compressing ${{path}} to ${{file}} as '${{type}}' ..."
-msgstr "Compressing ${{path}} to ${{file}} as '${{type}}' ..."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/archive/__init__.py:341
-#: /workspaces/cppp/rubisco/rubisco/lib/archive/utils.py:77
-msgid "Compressing"
-msgstr "Compressing"
-
-#: /workspaces/cppp/rubisco/rubisco/lib/archive/__init__.py:499
-msgid "Unable to determine compression type of ${{path}}."
-msgstr "Unable to determine compression type of ${{path}}."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/archive/__init__.py:546
-msgid "Failed to compress ${{src}} to ${{dest}}: ${{exc}}"
-msgstr "Failed to compress ${{src}} to ${{dest}}: ${{exc}}"
-
-#: /workspaces/cppp/rubisco/rubisco/lib/archive/utils.py:100
-msgid "${{path}} is not in the subpath of ${{start}}"
-msgstr "${{path}} is not in the subpath of ${{start}}"
-
-#: /workspaces/cppp/rubisco/rubisco/lib/variable/fast_format_str.py:78
-msgid "fast_format_str() only supports simple variable expressions."
-msgstr "fast_format_str() only supports simple variable expressions."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/variable/fast_format_str.py:84
-msgid "fast_format_str() does not support default value."
-msgstr "fast_format_str() does not support default value."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/variable/pyexpr_sandbox.py:38
-#: /workspaces/cppp/rubisco/rubisco/lib/variable/pyexpr_sandbox.py:102
-msgid "<rubisco inline python expression>"
-msgstr "<rubisco inline python expression>"
-
-#: /workspaces/cppp/rubisco/rubisco/lib/variable/pyexpr_sandbox.py:60
-msgid "${{func}} is disallowed in Rubisco variable expression."
-msgstr "${{func}} is disallowed in Rubisco variable expression."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/variable/pyexpr_sandbox.py:119
-msgid "Eval python expression failed: ${{expr}}: ${{exc}}"
-msgstr "Eval python expression failed: ${{expr}}: ${{exc}}"
-
-#: /workspaces/cppp/rubisco/rubisco/lib/variable/lexer.py:123
-#: /workspaces/cppp/rubisco/rubisco/lib/variable/lexer.py:162
-#: /workspaces/cppp/rubisco/rubisco/lib/variable/lexer.py:206
-msgid "Invalid variable expression."
-msgstr "Invalid variable expression."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/variable/lexer.py:189
-msgid "Invalid variable decorate expression."
-msgstr "Invalid variable decorate expression."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/variable/lexer.py:213
-msgid "Invalid variable name."
-msgstr "Invalid variable name."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/variable/lexer.py:217
-msgid "Variable name must only contain letters, numbers, and '-', '.', '_'."
-msgstr "Variable name must only contain letters, numbers, and '-', '.', '_'."
-
-#: /workspaces/cppp/rubisco/rubisco/lib/variable/execute.py:47
-msgid "Undefined variable: ${{var}}"
-msgstr "Undefined variable: ${{var}}"
-
-#: /workspaces/cppp/rubisco/rubisco/lib/variable/execute.py:80
-msgid "Permission denied to execute Python expression."
-msgstr "Permission denied to execute Python expression."
-
-#: /workspaces/cppp/rubisco/rubisco/shared/ktrigger.py:733
-msgid "Kernel trigger id '${{name}}' is already exists."
-msgstr "Kernel trigger id '${{name}}' is already exists."
-
-#: /workspaces/cppp/rubisco/rubisco/shared/extension.py:158
-msgid "The extension '${{name}}' does not exist in workspace, user, or global extension directory."
-msgstr "The extension '${{name}}' does not exist in workspace, user, or global extension directory."
-
-#: /workspaces/cppp/rubisco/rubisco/shared/extension.py:163
-msgid "Try to load the extension as a path."
-msgstr "Try to load the extension as a path."
-
-#: /workspaces/cppp/rubisco/rubisco/shared/extension.py:178
-msgid "The extension path ${{path}} does not exist."
-msgstr "The extension path ${{path}} does not exist."
-
-#: /workspaces/cppp/rubisco/rubisco/shared/extension.py:188
-msgid "The extension ${{path}} does not have an instance."
-msgstr "The extension ${{path}} does not have an instance."
-
-#: /workspaces/cppp/rubisco/rubisco/shared/extension.py:194
-msgid "Please make sure this extension is valid."
-msgstr "Please make sure this extension is valid."
-
-#: /workspaces/cppp/rubisco/rubisco/shared/extension.py:290
-msgid "Extension name '${{name}}' invalid."
-msgstr "Extension name '${{name}}' invalid."
-
-#: /workspaces/cppp/rubisco/rubisco/shared/extension.py:295
-msgid "Extension name must be lowercase and only contain 0-9, a-z, A-Z, '_', '.' and '-'."
-msgstr "Extension name must be lowercase and only contain 0-9, a-z, A-Z, '_', '.' and '-'."
-
-#: /workspaces/cppp/rubisco/rubisco/shared/extension.py:355
-msgid "Failed to load extension '${{env}}/${{name}}': ${{exc}}"
-msgstr "Failed to load extension '${{env}}/${{name}}': ${{exc}}"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/input.py:62
-msgid "[yellow]Invalid input. Please enter '[green]Y[/green]' or '[red]N[/red]'."
-msgstr "[yellow]Invalid input. Please enter '[green]Y[/green]' or '[red]N[/red]'."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/input.py:69
-msgid "Invalid input."
-msgstr "Invalid input."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/argparse_generator.py:133
+#: ../rubisco/cli/argparse_generator.py:173
 msgid "The advanced options must be a list."
 msgstr "The advanced options must be a list."
 
-#: /workspaces/cppp/rubisco/rubisco/cli/argparse_generator.py:135
+#: ../rubisco/cli/argparse_generator.py:175
 msgid "Advanced options must be a list of `dict[str, list[str] | int | str | None]`."
 msgstr "Advanced options must be a list of `dict[str, list[str] | int | str | None]`."
 
-#: /workspaces/cppp/rubisco/rubisco/cli/output.py:197
-msgid "[red]Error: ${{msg}}[/red]"
-msgstr "[red]Error: ${{msg}}[/red]"
+#: ../rubisco/cli/cefs_dbg/callback.py:46
+msgid "Rubisco CommandEventFS Debugger CLI exited."
+msgstr "Rubisco CommandEventFS Debugger CLI exited."
 
-#: /workspaces/cppp/rubisco/rubisco/cli/output.py:210
-msgid "[yellow]Warning: ${{msg}}[/yellow]"
-msgstr "[yellow]Warning: ${{msg}}[/yellow]"
+#: ../rubisco/cli/cefs_dbg/cli.py:76
+msgid ""
+"[bold]Welcome to Rubisco Command Event Filesystem Debugger.\n"
+"Type '[green]help[/green]' for help.[/bold]"
+msgstr ""
+"[bold]Welcome to Rubisco Command Event Filesystem Debugger.\n"
+"Type '[green]help[/green]' for help.[/bold]"
 
-#: /workspaces/cppp/rubisco/rubisco/cli/output.py:225
-msgid "[italic][magenta]Hint:[/magenta] ${{msg}}[/italic]"
-msgstr "[italic][magenta]Hint:[/magenta] ${{msg}}[/italic]"
+#: ../rubisco/cli/cefs_dbg/cli.py:142
+msgid "Command not found: ${{cmd}}"
+msgstr "Command not found: ${{cmd}}"
 
-#: /workspaces/cppp/rubisco/rubisco/cli/output.py:255
-msgid "Unknown error."
-msgstr "Unknown error."
+#: ../rubisco/cli/cefs_dbg/cli.py:160 ../rubisco/cli/cefs_dbg/cli.py:273
+#: ../rubisco/cli/cefs_dbg/cli.py:302 ../rubisco/cli/cefs_dbg/cli.py:377
+#: ../rubisco/cli/cefs_dbg/cli.py:450
+msgid "Too many arguments."
+msgstr "Too many arguments."
 
-#: /workspaces/cppp/rubisco/rubisco/cli/output.py:258
-#: /workspaces/cppp/rubisco/rubisco/envutils/packages.py:534
-msgid "Interrupted by user."
-msgstr "Interrupted by user."
+#: ../rubisco/cli/cefs_dbg/cli.py:164
+msgid "No such file or directory."
+msgstr "No such file or directory."
 
-#: /workspaces/cppp/rubisco/rubisco/cli/output.py:262
-msgid "JSON5 decode error."
-msgstr "JSON5 decode error."
+#: ../rubisco/cli/cefs_dbg/cli.py:167
+msgid "Not a directory."
+msgstr "Not a directory."
 
-#: /workspaces/cppp/rubisco/rubisco/cli/output.py:264
-msgid "Is may caused by a invalid JSON5 configuration file."
-msgstr "Is may caused by a invalid JSON5 configuration file."
+#: ../rubisco/cli/cefs_dbg/cli.py:204 ../rubisco/cli/cefs_dbg/helpmsg.py:154
+msgid "Arguments:"
+msgstr "Arguments:"
 
-#: /workspaces/cppp/rubisco/rubisco/cli/output.py:268
-msgid "Missing key: ${{msg}}"
-msgstr "Missing key: ${{msg}}"
+#: ../rubisco/cli/cefs_dbg/cli.py:208 ../rubisco/cli/cefs_dbg/cli.py:260
+msgid "None."
+msgstr "None."
 
-#: /workspaces/cppp/rubisco/rubisco/cli/output.py:272
-msgid "Is may caused by a invalid configuration file."
-msgstr "Is may caused by a invalid configuration file."
+#: ../rubisco/cli/cefs_dbg/cli.py:210
+msgid "Dynamic Arguments:"
+msgstr "Dynamic Arguments:"
 
-#: /workspaces/cppp/rubisco/rubisco/cli/output.py:278
-msgid "Internal error: ${{type}}: ${{msg}}"
-msgstr "Internal error: ${{type}}: ${{msg}}"
+#: ../rubisco/cli/cefs_dbg/cli.py:214
+msgid "From ${{mincount}} to ${{maxcount}}."
+msgstr "From ${{mincount}} to ${{maxcount}}."
 
-#: /workspaces/cppp/rubisco/rubisco/cli/output.py:286
-msgid "See: ${{url}}"
-msgstr "See: ${{url}}"
+#: ../rubisco/cli/cefs_dbg/cli.py:220
+msgid "unlimited"
+msgstr "unlimited"
 
-#: /workspaces/cppp/rubisco/rubisco/cli/main/main.py:79
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:896
-msgid "Entering directory ${{path}} ..."
-msgstr "Entering directory ${{path}} ..."
+#: ../rubisco/cli/cefs_dbg/cli.py:231 ../rubisco/cli/cefs_dbg/cli.py:247
+#: ../rubisco/cli/cefs_dbg/cli.py:249
+msgid "Unknown."
+msgstr "Unknown."
 
-#: /workspaces/cppp/rubisco/rubisco/cli/main/builtin_cmds.py:66
+#: ../rubisco/cli/cefs_dbg/cli.py:234
+msgid "Callbacks:"
+msgstr "Callbacks:"
+
+#: ../rubisco/cli/cefs_dbg/cli.py:240
+msgid "Function: ${{repr}}"
+msgstr "Function: ${{repr}}"
+
+#: ../rubisco/cli/cefs_dbg/cli.py:255
+msgid "Source: ${{src}}"
+msgstr "Source: ${{src}}"
+
+#: ../rubisco/cli/cefs_dbg/cli.py:270 ../rubisco/cli/cefs_dbg/cli.py:374
+msgid "No file specified."
+msgstr "No file specified."
+
+#: ../rubisco/cli/cefs_dbg/cli.py:279 ../rubisco/cli/cefs_dbg/cli.py:383
+msgid "No such file or directory: ${{path}}"
+msgstr "No such file or directory: ${{path}}"
+
+#: ../rubisco/cli/cefs_dbg/cli.py:284
+msgid "Not a file."
+msgstr "Not a file."
+
+#: ../rubisco/cli/cefs_dbg/cli.py:309 ../rubisco/cli/main/help_formatter.py:60
+msgid "Options:"
+msgstr "Options:"
+
+#: ../rubisco/cli/cefs_dbg/cli.py:315 ../rubisco/cli/cefs_dbg/cli.py:408
+msgid "Description: [yellow]${{description}}[/yellow]"
+msgstr "Description: [yellow]${{description}}[/yellow]"
+
+#: ../rubisco/cli/cefs_dbg/cli.py:322
+msgid "Type: [green]${{type}}[/green]"
+msgstr "Type: [green]${{type}}[/green]"
+
+#: ../rubisco/cli/cefs_dbg/cli.py:330
+msgid "Aliases: [blue]${{aliases}}[/blue]"
+msgstr "Aliases: [blue]${{aliases}}[/blue]"
+
+#: ../rubisco/cli/cefs_dbg/cli.py:340
+msgid "Default value: ${{default}}"
+msgstr "Default value: ${{default}}"
+
+#: ../rubisco/cli/cefs_dbg/cli.py:348
+msgid "Extra attributes: ${{ext_attributes}}"
+msgstr "Extra attributes: ${{ext_attributes}}"
+
+#: ../rubisco/cli/cefs_dbg/cli.py:359
+msgid "Current value: ${{value}}"
+msgstr "Current value: ${{value}}"
+
+#: ../rubisco/cli/cefs_dbg/cli.py:396
+msgid "File: ${{path}} ${{alias_to}}"
+msgstr "File: ${{path}} ${{alias_to}}"
+
+#: ../rubisco/cli/cefs_dbg/cli.py:402
+msgid "Type: ${{type}}"
+msgstr "Type: ${{type}}"
+
+#: ../rubisco/cli/cefs_dbg/cli.py:415
+msgid "Mount point: ${{path}}"
+msgstr "Mount point: ${{path}}"
+
+#: ../rubisco/cli/cefs_dbg/cli.py:437
+msgid "Error while executing Python code: ${{error}}"
+msgstr "Error while executing Python code: ${{error}}"
+
+#: ../rubisco/cli/cefs_dbg/helpmsg.py:46
+msgid "Change the debugger's working directory."
+msgstr "Change the debugger's working directory."
+
+#: ../rubisco/cli/cefs_dbg/helpmsg.py:50
+msgid "Change the current directory to [italic]\\[PATH][/italic]. The default [italic]\\[PATH][/italic] is the root directory"
+msgstr "Change the current directory to [italic]\\[PATH][/italic]. The default [italic]\\[PATH][/italic] is the root directory"
+
+#: ../rubisco/cli/cefs_dbg/helpmsg.py:57
+msgid "Display the file's data."
+msgstr "Display the file's data."
+
+#: ../rubisco/cli/cefs_dbg/helpmsg.py:60
+msgid "The file path to display."
+msgstr "The file path to display."
+
+#: ../rubisco/cli/cefs_dbg/helpmsg.py:64
+msgid "Display file or directory status."
+msgstr "Display file or directory status."
+
+#: ../rubisco/cli/cefs_dbg/helpmsg.py:67
+msgid "The file path to display status."
+msgstr "The file path to display status."
+
+#: ../rubisco/cli/cefs_dbg/helpmsg.py:71
+msgid "List directory contents."
+msgstr "List directory contents."
+
+#: ../rubisco/cli/cefs_dbg/helpmsg.py:75
+msgid "List the directory contents of [italic]\\[PATH][/italic]. The default [italic]\\[PATH][/italic] is the current directory"
+msgstr "List the directory contents of [italic]\\[PATH][/italic]. The default [italic]\\[PATH][/italic] is the current directory"
+
+#: ../rubisco/cli/cefs_dbg/helpmsg.py:82
+msgid "Open a embed IPython shell."
+msgstr "Open a embed IPython shell."
+
+#: ../rubisco/cli/cefs_dbg/helpmsg.py:86
+msgid "Exit the debugger."
+msgstr "Exit the debugger."
+
+#: ../rubisco/cli/cefs_dbg/helpmsg.py:90
+msgid "Display information about builtin commands."
+msgstr "Display information about builtin commands."
+
+#: ../rubisco/cli/cefs_dbg/helpmsg.py:94
+msgid "The command to display help information. If not specified, display help information about all builtin commands."
+msgstr "The command to display help information. If not specified, display help information about all builtin commands."
+
+#: ../rubisco/cli/cefs_dbg/helpmsg.py:101
+msgid "Clear the terminal screen and scrollback buffer."
+msgstr "Clear the terminal screen and scrollback buffer."
+
+#: ../rubisco/cli/cefs_dbg/helpmsg.py:113
+msgid "Command"
+msgstr "Command"
+
+#: ../rubisco/cli/cefs_dbg/helpmsg.py:114
+msgid "Description"
+msgstr "Description"
+
+#: ../rubisco/cli/cefs_dbg/helpmsg.py:122
+msgid "Use [green]help[/green] [bold]<COMMAND>[/] to get more help."
+msgstr "Use [green]help[/green] [bold]<COMMAND>[/] to get more help."
+
+#: ../rubisco/cli/cefs_dbg/helpmsg.py:127
+msgid "`help` use \"[italic][COMMAND][/italic]\" for optional arguments. Use \"[bold]<COMMAND>[/bold]\" for required arguments."
+msgstr "`help` use \"[italic][COMMAND][/italic]\" for optional arguments. Use \"[bold]<COMMAND>[/bold]\" for required arguments."
+
+#: ../rubisco/cli/cefs_dbg/helpmsg.py:152
+#: ../rubisco/cli/main/help_formatter.py:54
+msgid "Usage:"
+msgstr "Usage:"
+
+#: ../rubisco/cli/input.py:64
+msgid "[yellow]Invalid input. Please enter '[green]Y[/green]' or '[red]N[/red]'."
+msgstr "[yellow]Invalid input. Please enter '[green]Y[/green]' or '[red]N[/red]'."
+
+#: ../rubisco/cli/input.py:71
+msgid "Invalid input."
+msgstr "Invalid input."
+
+#: ../rubisco/cli/main/arg_parser.py:79
+msgid "Project root"
+msgstr "Project root"
+
+#: ../rubisco/cli/main/arg_parser.py:80
+msgid "The root directory of Rubisco project."
+msgstr "The root directory of Rubisco project."
+
+#: ../rubisco/cli/main/arg_parser.py:87
+msgid "Used prompt colors (for CLI)."
+msgstr "Used prompt colors (for CLI)."
+
+#: ../rubisco/cli/main/arg_parser.py:89 ../rubisco/cli/main/arg_parser.py:330
+msgid "Prompt colors used by rubisco parent process."
+msgstr "Prompt colors used by rubisco parent process."
+
+#: ../rubisco/cli/main/arg_parser.py:96
+msgid "Capture subprocess output"
+msgstr "Capture subprocess output"
+
+#: ../rubisco/cli/main/arg_parser.py:98
+msgid "Capture subprocess output for terminal rendering."
+msgstr "Capture subprocess output for terminal rendering."
+
+#: ../rubisco/cli/main/arg_parser.py:107
+msgid "Do not capture subprocess output for terminal rendering."
+msgstr "Do not capture subprocess output for terminal rendering."
+
+#: ../rubisco/cli/main/arg_parser.py:117
+msgid "Enable Rubisco log"
+msgstr "Enable Rubisco log"
+
+#: ../rubisco/cli/main/arg_parser.py:119
+msgid "Allow Rubisco to save log. Do not use this option directly. Use `--log` to allow Rubisco log. It will be saved to `.rubisco/rubisco.log`."
+msgstr "Allow Rubisco to save log. Do not use this option directly. Use `--log` to allow Rubisco log. It will be saved to `.rubisco/rubisco.log`."
+
+#: ../rubisco/cli/main/arg_parser.py:130
+msgid "Allow Rubisco to save log."
+msgstr "Allow Rubisco to save log."
+
+#: ../rubisco/cli/main/arg_parser.py:138
+msgid "Enable debug mode."
+msgstr "Enable debug mode."
+
+#: ../rubisco/cli/main/arg_parser.py:140
+msgid "Run rubisco in debug mode. Don't use this option directly. Use `--debug` to enable debug mode. It's parsed when Rubisco log system initializing."
+msgstr "Run rubisco in debug mode. Don't use this option directly. Use `--debug` to enable debug mode. It's parsed when Rubisco log system initializing."
+
+#: ../rubisco/cli/main/arg_parser.py:152
+msgid "Run rubisco in debug mode."
+msgstr "Run rubisco in debug mode."
+
+#: ../rubisco/cli/main/arg_parser.py:160
+msgid "Verbose"
+msgstr "Verbose"
+
+#: ../rubisco/cli/main/arg_parser.py:161 ../rubisco/cli/main/arg_parser.py:168
+msgid "Enable verbose output."
+msgstr "Enable verbose output."
+
+#: ../rubisco/cli/main/arg_parser.py:176
+msgid "Run CommandEventFS Debugger"
+msgstr "Run CommandEventFS Debugger"
+
+#: ../rubisco/cli/main/arg_parser.py:178 ../rubisco/cli/main/arg_parser.py:188
+msgid "Launch Rubisco CommandEventFS Debugger CLI after CEFS initialized."
+msgstr "Launch Rubisco CommandEventFS Debugger CLI after CEFS initialized."
+
+#: ../rubisco/cli/main/arg_parser.py:198
+msgid "Use systemd style log format"
+msgstr "Use systemd style log format"
+
+#: ../rubisco/cli/main/arg_parser.py:200
+msgid "Use systemd style log output format just for fun.Don't use this option directly. Use `--debug` to enable debug mode. It's parsed when Rubisco log system initializing."
+msgstr "Use systemd style log output format just for fun.Don't use this option directly. Use `--debug` to enable debug mode. It's parsed when Rubisco log system initializing."
+
+#: ../rubisco/cli/main/arg_parser.py:214
+msgid "Use systemd style log output format just for fun."
+msgstr "Use systemd style log output format just for fun."
+
+#: ../rubisco/cli/main/arg_parser.py:227
+msgid "Parse options in '/' and init Rubisco configs."
+msgstr "Parse options in '/' and init Rubisco configs."
+
+#: ../rubisco/cli/main/arg_parser.py:240
+msgid "Show version."
+msgstr "Show version."
+
+#: ../rubisco/cli/main/arg_parser.py:246
+msgid "Show Rubisco version."
+msgstr "Show Rubisco version."
+
+#: ../rubisco/cli/main/arg_parser.py:255
+msgid "Launch CommandEventFS Debugger."
+msgstr "Launch CommandEventFS Debugger."
+
+#: ../rubisco/cli/main/arg_parser.py:262
+msgid "Launch Rubisco CommandEventFS Debugger CLI."
+msgstr "Launch Rubisco CommandEventFS Debugger CLI."
+
+#: ../rubisco/cli/main/arg_parser.py:272
+msgid "Extension directory."
+msgstr "Extension directory."
+
+#: ../rubisco/cli/main/arg_parser.py:321
+msgid "Project root directory."
+msgstr "Project root directory."
+
+#: ../rubisco/cli/main/builtin_cmds.py:70
 msgid "Default callback for showing Rubisco project infomation."
 msgstr "Default callback for showing Rubisco project infomation."
 
-#: /workspaces/cppp/rubisco/rubisco/cli/main/builtin_cmds.py:71
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:326
+#: ../rubisco/cli/main/builtin_cmds.py:75
+#: ../rubisco/cli/main/extman_cmds.py:433
 msgid "Show project information."
 msgstr "Show project information."
 
-#: /workspaces/cppp/rubisco/rubisco/cli/main/project_config.py:78
-#: /workspaces/cppp/rubisco/rubisco/cli/main/project_config.py:148
-msgid "Working directory ${{path}} is not a Rubisco project."
-msgstr "Working directory ${{path}} is not a Rubisco project."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/project_config.py:128
-msgid "Undefined command or hook ${{name}}."
-msgstr "Undefined command or hook ${{name}}."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/project_config.py:131
-msgid "Perhaps a typo?"
-msgstr "Perhaps a typo?"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/project_config.py:153
-msgid "${{path}} is not found."
-msgstr "${{path}} is not found."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:139
-msgid "Executing: [cyan]${{cmd}}[/cyan] ..."
-msgstr "Executing: [cyan]${{cmd}}[/cyan] ..."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:160
-msgid "${{path}} already exists. [yellow]Overwrite[/yellow]?"
-msgstr "${{path}} already exists. [yellow]Overwrite[/yellow]?"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:268
-msgid "Please install the following packages manually: [bold]${{packages}}[/bold]."
-msgstr "Please install the following packages manually: [bold]${{packages}}[/bold]."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:275
-msgid "Continue anyway?"
-msgstr "Continue anyway?"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:282
-msgid "Updating Git repository ${{path}}(${{branch}}) ..."
-msgstr "Updating Git repository ${{path}}(${{branch}}) ..."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:298
-msgid "Cloning Git repository ${{url}} (${{branch}}) into ${{path}} ..."
-msgstr "Cloning Git repository ${{url}} (${{branch}}) into ${{path}} ..."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:325
-msgid "Testing ${{host}} ... ${{status}}"
-msgstr "Testing ${{host}} ... ${{status}}"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:335
-msgid "Performing websites speed test ..."
-msgstr "Performing websites speed test ..."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:339
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:361
-msgid "[yellow]Testing[/yellow] ..."
-msgstr "[yellow]Testing[/yellow] ..."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:347
-msgid "[red]Canceled[/red]"
-msgstr "[red]Canceled[/red]"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:349
-msgid "[red]Failed[/red]"
-msgstr "[red]Failed[/red]"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:352
-msgid "${{speed}} us"
-msgstr "${{speed}} us"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:377
-msgid "Selected mirror: ${{url}}"
-msgstr "Selected mirror: ${{url}}"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:387
-msgid "Running: [white]${{name}}[/white] [black](${{id}})[/black]"
-msgstr "Running: [white]${{name}}[/white] [black](${{id}})[/black]"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:404
-msgid "Running workflow: [white]${{name}}[/white] [black](${{id}})[/black]"
-msgstr "Running workflow: [white]${{name}}[/white] [black](${{id}})[/black]"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:417
-msgid "Workflow '${{name}}' finished."
-msgstr "Workflow '${{name}}' finished."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:424
-msgid "Running matrix jobs ..."
-msgstr "Running matrix jobs ..."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:428
-msgid "Running jobs with variables:"
-msgstr "Running jobs with variables:"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:443
-msgid "Creating directory: ${{path}} ..."
-msgstr "Creating directory: ${{path}} ..."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:473
-msgid "Moving file ${{src}} to ${{dst}} ..."
-msgstr "Moving file ${{src}} to ${{dst}} ..."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:484
-msgid "Copying ${{src}} to ${{dst}} ..."
-msgstr "Copying ${{src}} to ${{dst}} ..."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:495
-msgid "Removing ${{path}} ..."
-msgstr "Removing ${{path}} ..."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:506
-msgid "Selected: ${{path}}"
-msgstr "Selected: ${{path}}"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:522
-msgid "Extension '${{name}}' loaded."
-msgstr "Extension '${{name}}' loaded."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:531
-msgid "[dark_orange]Rubisco CLI Language:[/dark_orange] '${{locale}}' '${{charset}}' '${{language_name}}'"
-msgstr "[dark_orange]Rubisco CLI Language:[/dark_orange] '${{locale}}' '${{charset}}' '${{language_name}}'"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:543
-msgid "[dark_orange]Project:[/dark_orange] ${{name}}"
-msgstr "[dark_orange]Project:[/dark_orange] ${{name}}"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:549
-msgid "[dark_orange]Configuration:[/dark_orange] ${{path}}"
-msgstr "[dark_orange]Configuration:[/dark_orange] ${{path}}"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:556
-msgid "[dark_orange]Version:[/dark_orange] v[white]${{version}}[/white]"
-msgstr "[dark_orange]Version:[/dark_orange] v[white]${{version}}[/white]"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:569
-msgid "[dark_orange]Maintainers:[/dark_orange] ${{maintainers}}"
-msgstr "[dark_orange]Maintainers:[/dark_orange] ${{maintainers}}"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:573
-msgid "[yellow]Unknown[/yellow]"
-msgstr "[yellow]Unknown[/yellow]"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:576
-msgid "[dark_orange]License:[/dark_orange] ${{license}}"
-msgstr "[dark_orange]License:[/dark_orange] ${{license}}"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:582
-msgid "[dark_orange]Description:[/dark_orange] ${{desc}}"
-msgstr "[dark_orange]Description:[/dark_orange] ${{desc}}"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:587
-msgid "[dark_orange]Hooks:[/dark_orange]"
-msgstr "[dark_orange]Hooks:[/dark_orange]"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:595
-msgid "(${{num}} hooks)"
-msgstr "(${{num}} hooks)"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:612
-msgid "Creating symbolic link: ${{src}} -> ${{dst}} ..."
-msgstr "Creating symbolic link: ${{src}} -> ${{dst}} ..."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:624
-msgid "Creating hard link: ${{src}} -> ${{dst}} ..."
-msgstr "Creating hard link: ${{src}} -> ${{dst}} ..."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:637
-msgid "Creating Rubisco extension environment: ${{path}} ..."
-msgstr "Creating Rubisco extension environment: ${{path}} ..."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:651
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:699
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:747
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:794
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:63
+#: ../rubisco/cli/main/extman_cmds.py:66 ../rubisco/cli/main/ktrigger.py:688
+#: ../rubisco/cli/main/ktrigger.py:736 ../rubisco/cli/main/ktrigger.py:784
+#: ../rubisco/cli/main/ktrigger.py:831
 msgid "global"
 msgstr "global"
 
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:653
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:701
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:749
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:796
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:65
+#: ../rubisco/cli/main/extman_cmds.py:68 ../rubisco/cli/main/ktrigger.py:690
+#: ../rubisco/cli/main/ktrigger.py:738 ../rubisco/cli/main/ktrigger.py:786
+#: ../rubisco/cli/main/ktrigger.py:833
 msgid "user"
 msgstr "user"
 
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:655
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:703
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:751
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:798
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:67
+#: ../rubisco/cli/main/extman_cmds.py:70 ../rubisco/cli/main/ktrigger.py:692
+#: ../rubisco/cli/main/ktrigger.py:740 ../rubisco/cli/main/ktrigger.py:788
+#: ../rubisco/cli/main/ktrigger.py:835
 msgid "workspace"
 msgstr "workspace"
 
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:659
-msgid "Installing extension [green]${{name}}[/green]:[cyan]${{version}}[/cyan] to [yellow]${{dest}}[/yellow] (${{path}}) ..."
-msgstr "Installing extension [green]${{name}}[/green]:[cyan]${{version}}[/cyan] to [yellow]${{dest}}[/yellow] (${{path}}) ..."
+#: ../rubisco/cli/main/extman_cmds.py:72
+msgid "foreign-package"
+msgstr "foreign-package"
 
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:684
-msgid "Extension [green]${{name}}[/green]:[cyan]${{version}}[/cyan] was successfully installed."
-msgstr "Extension [green]${{name}}[/green]:[cyan]${{version}}[/cyan] was successfully installed."
+#: ../rubisco/cli/main/extman_cmds.py:73
+msgid "unknown"
+msgstr "unknown"
 
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:707
-msgid "Uninstalling extension [green]${{name}}[/green]:[cyan]${{version}}[/cyan] from [yellow]${{dest}}[/yellow] (${{path}}) ..."
-msgstr "Uninstalling extension [green]${{name}}[/green]:[cyan]${{version}}[/cyan] from [yellow]${{dest}}[/yellow] (${{path}}) ..."
+#: ../rubisco/cli/main/extman_cmds.py:98
+msgid "No environment exists or selected."
+msgstr "No environment exists or selected."
 
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:732
-msgid "Extension [green]${{name}}[/green]:[cyan]${{version}}[/cyan] was successfully uninstalled."
-msgstr "Extension [green]${{name}}[/green]:[cyan]${{version}}[/cyan] was successfully uninstalled."
+#: ../rubisco/cli/main/extman_cmds.py:146
+msgid "Package: [green]${{name}}[/green]"
+msgstr "Package: [green]${{name}}[/green]"
 
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:755
-msgid "Upgrading extension [green]${{name}}[/green]:[cyan]${{version}}[/cyan] from [yellow]${{dest}}[/yellow] (${{path}}) ..."
-msgstr "Upgrading extension [green]${{name}}[/green]:[cyan]${{version}}[/cyan] from [yellow]${{dest}}[/yellow] (${{path}}) ..."
+#: ../rubisco/cli/main/extman_cmds.py:153
+msgid "Version: [cyan]${{ver}}[/cyan]"
+msgstr "Version: [cyan]${{ver}}[/cyan]"
 
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:780
-msgid "Extension [green]${{name}}[/green]:[cyan]${{version}}[/cyan] was successfully upgraded."
-msgstr "Extension [green]${{name}}[/green]:[cyan]${{version}}[/cyan] was successfully upgraded."
+#: ../rubisco/cli/main/extman_cmds.py:160
+msgid "Installation Location: ${{loc}}"
+msgstr "Installation Location: ${{loc}}"
 
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:801
-msgid "The following extensions will be uninstalled from [yellow]${{dest}}[/yellow] (${{path}}):"
-msgstr "The following extensions will be uninstalled from [yellow]${{dest}}[/yellow] (${{path}}):"
+#: ../rubisco/cli/main/extman_cmds.py:167 ../rubisco/cli/main/ruxr_cmds.py:237
+msgid "Maintainers: ${{maintainers}}"
+msgstr "Maintainers: ${{maintainers}}"
 
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:817
-msgid "Continue?"
-msgstr "Continue?"
+#: ../rubisco/cli/main/extman_cmds.py:174 ../rubisco/cli/main/ruxr_cmds.py:248
+msgid "Homepage: ${{homepage}}"
+msgstr "Homepage: ${{homepage}}"
 
-#: /workspaces/cppp/rubisco/rubisco/cli/main/ktrigger.py:910
-msgid "Leaving directory ${{path}} ..."
-msgstr "Leaving directory ${{path}} ..."
+#: ../rubisco/cli/main/extman_cmds.py:181 ../rubisco/cli/main/ruxr_cmds.py:254
+msgid "License: ${{license}}"
+msgstr "License: ${{license}}"
 
-#: /workspaces/cppp/rubisco/rubisco/cli/main/version_action.py:43
+#: ../rubisco/cli/main/extman_cmds.py:188 ../rubisco/cli/main/ruxr_cmds.py:260
+msgid "Tags: ${{tags}}"
+msgstr "Tags: ${{tags}}"
+
+#: ../rubisco/cli/main/extman_cmds.py:195 ../rubisco/cli/main/ruxr_cmds.py:272
+msgid "Description: ${{desc}}"
+msgstr "Description: ${{desc}}"
+
+#: ../rubisco/cli/main/extman_cmds.py:226 ../rubisco/cli/main/ruxr_cmds.py:172
+msgid "No packages found."
+msgstr "No packages found."
+
+#: ../rubisco/cli/main/extman_cmds.py:269
+msgid "'${{path}}' is not a package file."
+msgstr "'${{path}}' is not a package file."
+
+#: ../rubisco/cli/main/extman_cmds.py:273
+msgid "A package file must be a regular file. Use a package id to install from a repository."
+msgstr "A package file must be a regular file. Use a package id to install from a repository."
+
+#: ../rubisco/cli/main/extman_cmds.py:278
+msgid "No files found matching '${{path}}'."
+msgstr "No files found matching '${{path}}'."
+
+#: ../rubisco/cli/main/extman_cmds.py:282
+msgid "Check the path, or use a package id to install from a repository."
+msgstr "Check the path, or use a package id to install from a repository."
+
+#: ../rubisco/cli/main/extman_cmds.py:331
+msgid "No files found."
+msgstr "No files found."
+
+#: ../rubisco/cli/main/extman_cmds.py:367
+msgid "Invalid install destination: ${{dest}}. Supported destinations are 'workspace', 'user', 'global'."
+msgstr "Invalid install destination: ${{dest}}. Supported destinations are 'workspace', 'user', 'global'."
+
+#: ../rubisco/cli/main/extman_cmds.py:405
+msgid "Invalid uninstall destination: ${{dest}}. Supported destinations are 'workspace', 'user', 'global'."
+msgstr "Invalid uninstall destination: ${{dest}}. Supported destinations are 'workspace', 'user', 'global'."
+
+#: ../rubisco/cli/main/extman_cmds.py:420
+#: ../rubisco/cli/main/extman_cmds.py:421
+#: ../rubisco/cli/main/extman_cmds.py:506
+#: ../rubisco/cli/main/extman_cmds.py:507
+#: ../rubisco/cli/main/extman_cmds.py:664
+#: ../rubisco/cli/main/extman_cmds.py:665 ../rubisco/cli/main/ruxr_cmds.py:424
+msgid "Packages matching patterns."
+msgstr "Packages matching patterns."
+
+#: ../rubisco/cli/main/extman_cmds.py:428
+msgid "Default callback for list Rubisco extensions."
+msgstr "Default callback for list Rubisco extensions."
+
+#: ../rubisco/cli/main/extman_cmds.py:437
+#: ../rubisco/cli/main/extman_cmds.py:438
+#: ../rubisco/cli/main/extman_cmds.py:445
+#: ../rubisco/cli/main/extman_cmds.py:523
+#: ../rubisco/cli/main/extman_cmds.py:524
+#: ../rubisco/cli/main/extman_cmds.py:531
+msgid "Show workspace extensions."
+msgstr "Show workspace extensions."
+
+#: ../rubisco/cli/main/extman_cmds.py:450
+#: ../rubisco/cli/main/extman_cmds.py:536
+msgid "Hide workspace extensions."
+msgstr "Hide workspace extensions."
+
+#: ../rubisco/cli/main/extman_cmds.py:458
+#: ../rubisco/cli/main/extman_cmds.py:459
+#: ../rubisco/cli/main/extman_cmds.py:466
+#: ../rubisco/cli/main/extman_cmds.py:544
+#: ../rubisco/cli/main/extman_cmds.py:545
+#: ../rubisco/cli/main/extman_cmds.py:552
+msgid "Show user extensions."
+msgstr "Show user extensions."
+
+#: ../rubisco/cli/main/extman_cmds.py:471
+#: ../rubisco/cli/main/extman_cmds.py:557
+msgid "Hide user extensions."
+msgstr "Hide user extensions."
+
+#: ../rubisco/cli/main/extman_cmds.py:479
+#: ../rubisco/cli/main/extman_cmds.py:480
+#: ../rubisco/cli/main/extman_cmds.py:487
+#: ../rubisco/cli/main/extman_cmds.py:565
+#: ../rubisco/cli/main/extman_cmds.py:566
+#: ../rubisco/cli/main/extman_cmds.py:573
+msgid "Show global extensions."
+msgstr "Show global extensions."
+
+#: ../rubisco/cli/main/extman_cmds.py:492
+#: ../rubisco/cli/main/extman_cmds.py:578
+msgid "Hide global extensions."
+msgstr "Hide global extensions."
+
+#: ../rubisco/cli/main/extman_cmds.py:514
+msgid "Default callback for show Rubisco extensions."
+msgstr "Default callback for show Rubisco extensions."
+
+#: ../rubisco/cli/main/extman_cmds.py:519
+msgid "Show extensions info with matching patterns."
+msgstr "Show extensions info with matching patterns."
+
+#: ../rubisco/cli/main/extman_cmds.py:592
+msgid "Extension package files or package names."
+msgstr "Extension package files or package names."
+
+#: ../rubisco/cli/main/extman_cmds.py:594
+msgid "Extension package files glob patterns, or package ids of the repositories."
+msgstr "Extension package files glob patterns, or package ids of the repositories."
+
+#: ../rubisco/cli/main/extman_cmds.py:603
+msgid "Default callback for install Rubisco extensions."
+msgstr "Default callback for install Rubisco extensions."
+
+#: ../rubisco/cli/main/extman_cmds.py:609
+msgid "Install extensions from files or from the repositories."
+msgstr "Install extensions from files or from the repositories."
+
+#: ../rubisco/cli/main/extman_cmds.py:615 ../rubisco/cli/main/ruxr_cmds.py:87
+msgid "Repository to use."
+msgstr "Repository to use."
+
+#: ../rubisco/cli/main/extman_cmds.py:617 ../rubisco/cli/main/ruxr_cmds.py:89
+msgid "Repository name or URL. Use 'auto' to use all the configured repositories."
+msgstr "Repository name or URL. Use 'auto' to use all the configured repositories."
+
+#: ../rubisco/cli/main/extman_cmds.py:626
+msgid "Install to destination."
+msgstr "Install to destination."
+
+#: ../rubisco/cli/main/extman_cmds.py:628
+msgid "Install extension packages to destination. support 'workspace', 'user', 'global'."
+msgstr "Install extension packages to destination. support 'workspace', 'user', 'global'."
+
+#: ../rubisco/cli/main/extman_cmds.py:637
+msgid "Install to workspace."
+msgstr "Install to workspace."
+
+#: ../rubisco/cli/main/extman_cmds.py:643
+msgid "Install to user."
+msgstr "Install to user."
+
+#: ../rubisco/cli/main/extman_cmds.py:649
+msgid "Install to global."
+msgstr "Install to global."
+
+#: ../rubisco/cli/main/extman_cmds.py:672
+msgid "Default callback for uninstall Rubisco extensions."
+msgstr "Default callback for uninstall Rubisco extensions."
+
+#: ../rubisco/cli/main/extman_cmds.py:677
+msgid "Uninstall extensions with matching patterns."
+msgstr "Uninstall extensions with matching patterns."
+
+#: ../rubisco/cli/main/extman_cmds.py:681
+msgid "Uninstall to destination."
+msgstr "Uninstall to destination."
+
+#: ../rubisco/cli/main/extman_cmds.py:683
+msgid "Uninstall extension packages to destination. support 'workspace', 'user', 'global'."
+msgstr "Uninstall extension packages to destination. support 'workspace', 'user', 'global'."
+
+#: ../rubisco/cli/main/extman_cmds.py:692
+msgid "Uninstall to workspace."
+msgstr "Uninstall to workspace."
+
+#: ../rubisco/cli/main/extman_cmds.py:698
+msgid "Uninstall to user."
+msgstr "Uninstall to user."
+
+#: ../rubisco/cli/main/extman_cmds.py:704
+msgid "Uninstall to global."
+msgstr "Uninstall to global."
+
+#: ../rubisco/cli/main/help_formatter.py:48
+msgid "Show this help message and exit."
+msgstr "Show this help message and exit."
+
+#: ../rubisco/cli/main/help_formatter.py:57
+msgid "Positional Arguments:"
+msgstr "Positional Arguments:"
+
+#: ../rubisco/cli/main/main.py:87 ../rubisco/cli/main/ktrigger.py:933
+msgid "Entering directory ${{path}} ..."
+msgstr "Entering directory ${{path}} ..."
+
+#: ../rubisco/cli/main/project_config.py:56
+#: ../rubisco/cli/main/project_config.py:74
+msgid "Working directory ${{path}} is not a Rubisco project."
+msgstr "Working directory ${{path}} is not a Rubisco project."
+
+#: ../rubisco/cli/main/project_config.py:79
+msgid "${{path}} is not found."
+msgstr "${{path}} is not found."
+
+#: ../rubisco/cli/main/version_action.py:43
 msgid ""
 "[bold]Copyright (C) 2025 [link=https://github.com/cppp-project]The C++ Plus Project[/link].[/bold]\n"
 "License [bold]GPLv3+[/bold]: GNU GPL version [cyan]3[/cyan] or later <https://www.gnu.org/licenses/gpl.html>.\n"
@@ -1138,615 +610,1508 @@ msgstr ""
 "There is [yellow]NO WARRANTY[/yellow], to the extent permitted by law.\n"
 "Written by [link=https://github.com/ChenPi11]ChenPi11[/link]."
 
-#: /workspaces/cppp/rubisco/rubisco/cli/main/version_action.py:68
+#: ../rubisco/cli/main/version_action.py:68
 msgid "Show program's version number and exit."
 msgstr "Show program's version number and exit."
 
-#: /workspaces/cppp/rubisco/rubisco/cli/main/arg_parser.py:67
-msgid "Rubisco CommandEventFS Debugger CLI exited."
-msgstr "Rubisco CommandEventFS Debugger CLI exited."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/arg_parser.py:91
-msgid "Project root"
-msgstr "Project root"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/arg_parser.py:92
-msgid "The root directory of Rubisco project."
-msgstr "The root directory of Rubisco project."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/arg_parser.py:99
-msgid "Used prompt colors (for CLI)."
-msgstr "Used prompt colors (for CLI)."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/arg_parser.py:101
-#: /workspaces/cppp/rubisco/rubisco/cli/main/arg_parser.py:270
-msgid "Prompt colors used by rubisco parent process."
-msgstr "Prompt colors used by rubisco parent process."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/arg_parser.py:108
-msgid "Enable Rubisco log"
-msgstr "Enable Rubisco log"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/arg_parser.py:110
-msgid "Allow Rubisco to save log. Do not use this option directly. Use `--log` to allow Rubisco log. It will be saved to `.rubisco/rubisco.log`."
-msgstr "Allow Rubisco to save log. Do not use this option directly. Use `--log` to allow Rubisco log. It will be saved to `.rubisco/rubisco.log`."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/arg_parser.py:121
-msgid "Allow Rubisco to save log."
-msgstr "Allow Rubisco to save log."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/arg_parser.py:129
-msgid "Enable debug mode."
-msgstr "Enable debug mode."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/arg_parser.py:131
-msgid "Run rubisco in debug mode. Don't use this option directly. Use `--debug` to enable debug mode. It's parsed when Rubisco log system initializing."
-msgstr "Run rubisco in debug mode. Don't use this option directly. Use `--debug` to enable debug mode. It's parsed when Rubisco log system initializing."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/arg_parser.py:143
-msgid "Run rubisco in debug mode."
-msgstr "Run rubisco in debug mode."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/arg_parser.py:151
-msgid "Verbose"
-msgstr "Verbose"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/arg_parser.py:152
-#: /workspaces/cppp/rubisco/rubisco/cli/main/arg_parser.py:159
-msgid "Enable verbose output."
-msgstr "Enable verbose output."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/arg_parser.py:170
-msgid "Parse options in '/' and init Rubisco configs."
-msgstr "Parse options in '/' and init Rubisco configs."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/arg_parser.py:183
-msgid "Show version."
-msgstr "Show version."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/arg_parser.py:189
-msgid "Show Rubisco version."
-msgstr "Show Rubisco version."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/arg_parser.py:198
-msgid "Launch CommandEventFS Debugger."
-msgstr "Launch CommandEventFS Debugger."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/arg_parser.py:205
-msgid "Launch Rubisco CommandEventFS Debugger CLI."
-msgstr "Launch Rubisco CommandEventFS Debugger CLI."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/arg_parser.py:215
-msgid "Extension directory."
-msgstr "Extension directory."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/arg_parser.py:261
-msgid "Project root directory."
-msgstr "Project root directory."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:69
-msgid "foreign-package"
-msgstr "foreign-package"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:70
-msgid "unknown"
-msgstr "unknown"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:95
-msgid "No environment exists or selected."
-msgstr "No environment exists or selected."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:143
-msgid "Package: [green]${{name}}[/green]"
-msgstr "Package: [green]${{name}}[/green]"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:150
-msgid "Version: [cyan]${{ver}}[/cyan]"
-msgstr "Version: [cyan]${{ver}}[/cyan]"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:157
-msgid "Installation Location: ${{loc}}"
-msgstr "Installation Location: ${{loc}}"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:164
-msgid "Maintainers: ${{maintainers}}"
-msgstr "Maintainers: ${{maintainers}}"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:171
-msgid "Homepage: ${{homepage}}"
-msgstr "Homepage: ${{homepage}}"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:178
-msgid "License: ${{license}}"
-msgstr "License: ${{license}}"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:185
-msgid "Tags: ${{tags}}"
-msgstr "Tags: ${{tags}}"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:192
-msgid "Description: ${{desc}}"
-msgstr "Description: ${{desc}}"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:223
-msgid "No packages found."
-msgstr "No packages found."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:257
-msgid "Invalid install destination: ${{dest}}. Supported destinations are 'workspace', 'user', 'global'."
-msgstr "Invalid install destination: ${{dest}}. Supported destinations are 'workspace', 'user', 'global'."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:267
-msgid "No files found."
-msgstr "No files found."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:298
-msgid "Invalid uninstall destination: ${{dest}}. Supported destinations are 'workspace', 'user', 'global'."
-msgstr "Invalid uninstall destination: ${{dest}}. Supported destinations are 'workspace', 'user', 'global'."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:313
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:314
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:399
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:400
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:541
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:542
-msgid "Packages matching patterns."
-msgstr "Packages matching patterns."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:321
-msgid "Default callback for list Rubisco extensions."
-msgstr "Default callback for list Rubisco extensions."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:330
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:331
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:338
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:416
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:417
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:424
-msgid "Show workspace extensions."
-msgstr "Show workspace extensions."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:343
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:429
-msgid "Hide workspace extensions."
-msgstr "Hide workspace extensions."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:351
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:352
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:359
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:437
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:438
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:445
-msgid "Show user extensions."
-msgstr "Show user extensions."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:364
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:450
-msgid "Hide user extensions."
-msgstr "Hide user extensions."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:372
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:373
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:380
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:458
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:459
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:466
-msgid "Show global extensions."
-msgstr "Show global extensions."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:385
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:471
-msgid "Hide global extensions."
-msgstr "Hide global extensions."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:407
-msgid "Default callback for show Rubisco extensions."
-msgstr "Default callback for show Rubisco extensions."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:412
-msgid "Show extensions info with matching patterns."
-msgstr "Show extensions info with matching patterns."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:485
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:486
-msgid "Extension package files glob patterns."
-msgstr "Extension package files glob patterns."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:493
-msgid "Default callback for install Rubisco extensions."
-msgstr "Default callback for install Rubisco extensions."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:498
-msgid "Install extensions with matching patterns."
-msgstr "Install extensions with matching patterns."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:503
-msgid "Install to destination."
-msgstr "Install to destination."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:505
-msgid "Install extension packages to destination. support 'workspace', 'user', 'global'."
-msgstr "Install extension packages to destination. support 'workspace', 'user', 'global'."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:514
-msgid "Install to workspace."
-msgstr "Install to workspace."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:520
-msgid "Install to user."
-msgstr "Install to user."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:526
-msgid "Install to global."
-msgstr "Install to global."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:549
-msgid "Default callback for uninstall Rubisco extensions."
-msgstr "Default callback for uninstall Rubisco extensions."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:554
-msgid "Uninstall extensions with matching patterns."
-msgstr "Uninstall extensions with matching patterns."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:558
-msgid "Uninstall to destination."
-msgstr "Uninstall to destination."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:560
-msgid "Uninstall extension packages to destination. support 'workspace', 'user', 'global'."
-msgstr "Uninstall extension packages to destination. support 'workspace', 'user', 'global'."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:569
-msgid "Uninstall to workspace."
-msgstr "Uninstall to workspace."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:575
-msgid "Uninstall to user."
-msgstr "Uninstall to user."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/extman_cmds.py:581
-msgid "Uninstall to global."
-msgstr "Uninstall to global."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/help_formatter.py:48
-msgid "Show this help message and exit."
-msgstr "Show this help message and exit."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/help_formatter.py:54
-#: /workspaces/cppp/rubisco/rubisco/cli/cefs_dbg/helpmsg.py:148
-msgid "Usage:"
-msgstr "Usage:"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/help_formatter.py:57
-msgid "Positional Arguments:"
-msgstr "Positional Arguments:"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/main/help_formatter.py:60
-#: /workspaces/cppp/rubisco/rubisco/cli/cefs_dbg/cli.py:299
-msgid "Options:"
-msgstr "Options:"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/cefs_dbg/cli.py:132
-msgid "Command not found: ${{cmd}}"
-msgstr "Command not found: ${{cmd}}"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/cefs_dbg/cli.py:150
-#: /workspaces/cppp/rubisco/rubisco/cli/cefs_dbg/cli.py:263
-#: /workspaces/cppp/rubisco/rubisco/cli/cefs_dbg/cli.py:292
-#: /workspaces/cppp/rubisco/rubisco/cli/cefs_dbg/cli.py:365
-#: /workspaces/cppp/rubisco/rubisco/cli/cefs_dbg/cli.py:419
-msgid "Too many arguments."
-msgstr "Too many arguments."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/cefs_dbg/cli.py:154
-msgid "No such file or directory."
-msgstr "No such file or directory."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/cefs_dbg/cli.py:157
-msgid "Not a directory."
-msgstr "Not a directory."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/cefs_dbg/cli.py:194
-#: /workspaces/cppp/rubisco/rubisco/cli/cefs_dbg/helpmsg.py:150
-msgid "Arguments:"
-msgstr "Arguments:"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/cefs_dbg/cli.py:198
-#: /workspaces/cppp/rubisco/rubisco/cli/cefs_dbg/cli.py:250
-msgid "None."
-msgstr "None."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/cefs_dbg/cli.py:200
-msgid "Dynamic Arguments:"
-msgstr "Dynamic Arguments:"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/cefs_dbg/cli.py:204
-msgid "From ${{mincount}} to ${{maxcount}}."
-msgstr "From ${{mincount}} to ${{maxcount}}."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/cefs_dbg/cli.py:210
-msgid "unlimited"
-msgstr "unlimited"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/cefs_dbg/cli.py:221
-#: /workspaces/cppp/rubisco/rubisco/cli/cefs_dbg/cli.py:237
-#: /workspaces/cppp/rubisco/rubisco/cli/cefs_dbg/cli.py:239
-msgid "Unknown."
-msgstr "Unknown."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/cefs_dbg/cli.py:224
-msgid "Callbacks:"
-msgstr "Callbacks:"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/cefs_dbg/cli.py:230
-msgid "Function: ${{repr}}"
-msgstr "Function: ${{repr}}"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/cefs_dbg/cli.py:245
-msgid "Source: ${{src}}"
-msgstr "Source: ${{src}}"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/cefs_dbg/cli.py:260
-#: /workspaces/cppp/rubisco/rubisco/cli/cefs_dbg/cli.py:362
-msgid "No file specified."
-msgstr "No file specified."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/cefs_dbg/cli.py:269
-#: /workspaces/cppp/rubisco/rubisco/cli/cefs_dbg/cli.py:371
-msgid "No such file or directory: ${{path}}"
-msgstr "No such file or directory: ${{path}}"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/cefs_dbg/cli.py:274
-msgid "Not a file."
-msgstr "Not a file."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/cefs_dbg/cli.py:305
-#: /workspaces/cppp/rubisco/rubisco/cli/cefs_dbg/cli.py:396
-msgid "Description: [yellow]${{description}}[/yellow]"
-msgstr "Description: [yellow]${{description}}[/yellow]"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/cefs_dbg/cli.py:312
-msgid "Type: [green]${{type}}[/green]"
-msgstr "Type: [green]${{type}}[/green]"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/cefs_dbg/cli.py:320
-msgid "Aliases: [blue]${{aliases}}[/blue]"
-msgstr "Aliases: [blue]${{aliases}}[/blue]"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/cefs_dbg/cli.py:328
-msgid "Default value: ${{default}}"
-msgstr "Default value: ${{default}}"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/cefs_dbg/cli.py:336
-msgid "Extra attributes: ${{ext_attributes}}"
-msgstr "Extra attributes: ${{ext_attributes}}"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/cefs_dbg/cli.py:347
-msgid "Current value: ${{value}}"
-msgstr "Current value: ${{value}}"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/cefs_dbg/cli.py:384
-msgid "File: ${{path}} ${{alias_to}}"
-msgstr "File: ${{path}} ${{alias_to}}"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/cefs_dbg/cli.py:390
-msgid "Type: ${{type}}"
-msgstr "Type: ${{type}}"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/cefs_dbg/cli.py:403
-msgid "Mount point: ${{path}}"
-msgstr "Mount point: ${{path}}"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/cefs_dbg/helpmsg.py:46
-msgid "Change the debugger's working directory."
-msgstr "Change the debugger's working directory."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/cefs_dbg/helpmsg.py:50
-msgid "Change the current directory to [italic]\\[PATH][/italic]. The default [italic]\\[PATH][/italic] is the root directory"
-msgstr "Change the current directory to [italic]\\[PATH][/italic]. The default [italic]\\[PATH][/italic] is the root directory"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/cefs_dbg/helpmsg.py:57
-msgid "Display the file's data."
-msgstr "Display the file's data."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/cefs_dbg/helpmsg.py:60
-msgid "The file path to display."
-msgstr "The file path to display."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/cefs_dbg/helpmsg.py:64
-msgid "Display file or directory status."
-msgstr "Display file or directory status."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/cefs_dbg/helpmsg.py:67
-msgid "The file path to display status."
-msgstr "The file path to display status."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/cefs_dbg/helpmsg.py:71
-msgid "List directory contents."
-msgstr "List directory contents."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/cefs_dbg/helpmsg.py:75
-msgid "List the directory contents of [italic]\\[PATH][/italic]. The default [italic]\\[PATH][/italic] is the current directory"
-msgstr "List the directory contents of [italic]\\[PATH][/italic]. The default [italic]\\[PATH][/italic] is the current directory"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/cefs_dbg/helpmsg.py:82
-msgid "Exit the debugger."
-msgstr "Exit the debugger."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/cefs_dbg/helpmsg.py:86
-msgid "Display information about builtin commands."
-msgstr "Display information about builtin commands."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/cefs_dbg/helpmsg.py:90
-msgid "The command to display help information. If not specified, display help information about all builtin commands."
-msgstr "The command to display help information. If not specified, display help information about all builtin commands."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/cefs_dbg/helpmsg.py:97
-msgid "Clear the terminal screen and scrollback buffer."
-msgstr "Clear the terminal screen and scrollback buffer."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/cefs_dbg/helpmsg.py:109
-msgid "Command"
-msgstr "Command"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/cefs_dbg/helpmsg.py:110
-msgid "Description"
-msgstr "Description"
-
-#: /workspaces/cppp/rubisco/rubisco/cli/cefs_dbg/helpmsg.py:118
-msgid "Use [green]help[/green] [bold]<COMMAND>[/] to get more help."
-msgstr "Use [green]help[/green] [bold]<COMMAND>[/] to get more help."
-
-#: /workspaces/cppp/rubisco/rubisco/cli/cefs_dbg/helpmsg.py:123
-msgid "`help` use \"[italic][COMMAND][/italic]\" for optional arguments. Use \"[bold]<COMMAND>[/bold]\" for required arguments."
-msgstr "`help` use \"[italic][COMMAND][/italic]\" for optional arguments. Use \"[bold]<COMMAND>[/bold]\" for required arguments."
-
-#: /workspaces/cppp/rubisco/rubisco/envutils/packages.py:108
-msgid "'${{name}}' package must contain a directory with the same name as the package name and a '${{metafile}}' file."
-msgstr "'${{name}}' package must contain a directory with the same name as the package name and a '${{metafile}}' file."
-
-#: /workspaces/cppp/rubisco/rubisco/envutils/packages.py:127
-msgid "'${{name}}' package contains files that not allowed in the root directory."
-msgstr "'${{name}}' package contains files that not allowed in the root directory."
-
-#: /workspaces/cppp/rubisco/rubisco/envutils/packages.py:170
-msgid "Package name '${{name}}' invalid."
-msgstr "Package name '${{name}}' invalid."
-
-#: /workspaces/cppp/rubisco/rubisco/envutils/packages.py:175
-msgid "Package name must be lowercase and only contain 0-9, a-z, A-Z, '_', '.' and '-'."
-msgstr "Package name must be lowercase and only contain 0-9, a-z, A-Z, '_', '.' and '-'."
-
-#: /workspaces/cppp/rubisco/rubisco/envutils/packages.py:196
-msgid "Tags must be lowercase and only contain 0-9, a-z, A-Z, '_' and '-'."
-msgstr "Tags must be lowercase and only contain 0-9, a-z, A-Z, '_' and '-'."
-
-#: /workspaces/cppp/rubisco/rubisco/envutils/packages.py:217
-msgid "${{path}} package configuration file is not a valid JSON5 file."
-msgstr "${{path}} package configuration file is not a valid JSON5 file."
-
-#: /workspaces/cppp/rubisco/rubisco/envutils/packages.py:227
-msgid "${{path}} package configuration file is missing a required key: ${{key}}."
-msgstr "${{path}} package configuration file is missing a required key: ${{key}}."
-
-#: /workspaces/cppp/rubisco/rubisco/envutils/packages.py:269
-msgid "${{path}} is not a valid Rubisco extension package."
-msgstr "${{path}} is not a valid Rubisco extension package."
-
-#: /workspaces/cppp/rubisco/rubisco/envutils/packages.py:273
-msgid "Rubisco extension package must be a zip file."
-msgstr "Rubisco extension package must be a zip file."
-
-#: /workspaces/cppp/rubisco/rubisco/envutils/packages.py:281
-msgid "Error while opening ${{metafile}} in ${{path}}: '${{msg}}'."
-msgstr "Error while opening ${{metafile}} in ${{path}}: '${{msg}}'."
-
-#: /workspaces/cppp/rubisco/rubisco/envutils/packages.py:294
-msgid "${{path}} package configuration file is missing a required key: '${{key}}'."
-msgstr "${{path}} package configuration file is missing a required key: '${{key}}'."
-
-#: /workspaces/cppp/rubisco/rubisco/envutils/packages.py:325
-msgid "Multiple instances of '${{name}}' extension found in the database. Selecting the last one."
-msgstr "Multiple instances of '${{name}}' extension found in the database. Selecting the last one."
-
-#: /workspaces/cppp/rubisco/rubisco/envutils/packages.py:400
-msgid "${{path}} already exists in the filesystem."
-msgstr "${{path}} already exists in the filesystem."
-
-#: /workspaces/cppp/rubisco/rubisco/envutils/packages.py:451
-msgid "No extension installed."
-msgstr "No extension installed."
-
-#: /workspaces/cppp/rubisco/rubisco/envutils/packages.py:459
-msgid "No extension found matching '${{pattern}}'."
-msgstr "No extension found matching '${{pattern}}'."
-
-#: /workspaces/cppp/rubisco/rubisco/envutils/packages.py:470
-msgid "Selected '${{name}}'."
-msgstr "Selected '${{name}}'."
-
-#: /workspaces/cppp/rubisco/rubisco/envutils/packages.py:491
-msgid "Extension '${{name}}'(${{path}}) is not found in the filesystem."
-msgstr "Extension '${{name}}'(${{path}}) is not found in the filesystem."
-
-#: /workspaces/cppp/rubisco/rubisco/envutils/packages.py:573
-#: /workspaces/cppp/rubisco/rubisco/envutils/packages.py:642
-msgid "The same version of '${{name}}' extension is already installed."
-msgstr "The same version of '${{name}}' extension is already installed."
-
-#: /workspaces/cppp/rubisco/rubisco/envutils/packages.py:585
-#: /workspaces/cppp/rubisco/rubisco/envutils/packages.py:654
-msgid "The higher version of '${{name}}' extension is already installed."
-msgstr "The higher version of '${{name}}' extension is already installed."
-
-#: /workspaces/cppp/rubisco/rubisco/envutils/packages.py:624
-msgid "Rubisco Binary Package (RuBP) '${{path}}' must be a zipfile with '.rubp' suffix."
-msgstr "Rubisco Binary Package (RuBP) '${{path}}' must be a zipfile with '.rubp' suffix."
-
-#: /workspaces/cppp/rubisco/rubisco/envutils/env.py:118
+#: ../rubisco/cli/main/ruxr_cmds.py:98
+msgid "Use all the configured repositories."
+msgstr "Use all the configured repositories."
+
+#: ../rubisco/cli/main/ruxr_cmds.py:194
+msgid "None"
+msgstr "None"
+
+#: ../rubisco/cli/main/ruxr_cmds.py:212
+msgid "Package: [green]${{name}}[/green] ([magenta]${{id}}[/magenta])"
+msgstr "Package: [green]${{name}}[/green] ([magenta]${{id}}[/magenta])"
+
+#: ../rubisco/cli/main/ruxr_cmds.py:225
+msgid "Versions: ${{versions}}"
+msgstr "Versions: ${{versions}}"
+
+#: ../rubisco/cli/main/ruxr_cmds.py:231
+msgid "Repository: [bold]${{repo}}[/bold]"
+msgstr "Repository: [bold]${{repo}}[/bold]"
+
+#: ../rubisco/cli/main/ruxr_cmds.py:266
+msgid "Dependencies: ${{deps}}"
+msgstr "Dependencies: ${{deps}}"
+
+#: ../rubisco/cli/main/ruxr_cmds.py:279
+msgid "Install it with: [bold]rubisco ext install ${{id}}[/bold]"
+msgstr "Install it with: [bold]rubisco ext install ${{id}}[/bold]"
+
+#: ../rubisco/cli/main/ruxr_cmds.py:341
+msgid "Package '${{id}}' was not found in any repository."
+msgstr "Package '${{id}}' was not found in any repository."
+
+#: ../rubisco/cli/main/ruxr_cmds.py:347
+msgid "Searched repositories: ${{names}}."
+msgstr "Searched repositories: ${{names}}."
+
+#: ../rubisco/cli/main/ruxr_cmds.py:401
+msgid "The latest version of '${{name}}' is already installed."
+msgstr "The latest version of '${{name}}' is already installed."
+
+#: ../rubisco/cli/main/ruxr_cmds.py:426
+msgid "Regular expression patterns matched against the package id, name, description, maintainer and tags."
+msgstr "Regular expression patterns matched against the package id, name, description, maintainer and tags."
+
+#: ../rubisco/cli/main/ruxr_cmds.py:435
+msgid "Default callback for search Rubisco extensions."
+msgstr "Default callback for search Rubisco extensions."
+
+#: ../rubisco/cli/main/ruxr_cmds.py:440
+msgid "Search extensions in the repositories."
+msgstr "Search extensions in the repositories."
+
+#: ../rubisco/cli/main/ruxr_cmds.py:449
+msgid "Package ids."
+msgstr "Package ids."
+
+#: ../rubisco/cli/main/ruxr_cmds.py:450
+msgid "Package ids to show."
+msgstr "Package ids to show."
+
+#: ../rubisco/cli/main/ruxr_cmds.py:457
+msgid "Default callback for show remote Rubisco extensions."
+msgstr "Default callback for show remote Rubisco extensions."
+
+#: ../rubisco/cli/main/ruxr_cmds.py:462
+msgid "Show remote extensions info with package ids."
+msgstr "Show remote extensions info with package ids."
+
+#: ../rubisco/cli/main/ktrigger.py:148
+msgid "Executing: [cyan]${{cmd}}[/cyan] ..."
+msgstr "Executing: [cyan]${{cmd}}[/cyan] ..."
+
+#: ../rubisco/cli/main/ktrigger.py:204
+msgid "${{path}} already exists. [yellow]Overwrite[/yellow]?"
+msgstr "${{path}} already exists. [yellow]Overwrite[/yellow]?"
+
+#: ../rubisco/cli/main/ktrigger.py:312
+msgid "Please install the following packages manually: [bold]${{packages}}[/bold]."
+msgstr "Please install the following packages manually: [bold]${{packages}}[/bold]."
+
+#: ../rubisco/cli/main/ktrigger.py:319
+msgid "Continue anyway?"
+msgstr "Continue anyway?"
+
+#: ../rubisco/cli/main/ktrigger.py:326
+msgid "Updating Git repository ${{path}}(${{branch}}) ..."
+msgstr "Updating Git repository ${{path}}(${{branch}}) ..."
+
+#: ../rubisco/cli/main/ktrigger.py:342
+msgid "Cloning Git repository ${{url}} (${{branch}}) into ${{path}} ..."
+msgstr "Cloning Git repository ${{url}} (${{branch}}) into ${{path}} ..."
+
+#: ../rubisco/cli/main/ktrigger.py:370
+msgid "Testing ${{host}} ... ${{status}}"
+msgstr "Testing ${{host}} ... ${{status}}"
+
+#: ../rubisco/cli/main/ktrigger.py:381
+msgid "Performing websites speed test ..."
+msgstr "Performing websites speed test ..."
+
+#: ../rubisco/cli/main/ktrigger.py:385 ../rubisco/cli/main/ktrigger.py:407
+msgid "[yellow]Testing[/yellow] ..."
+msgstr "[yellow]Testing[/yellow] ..."
+
+#: ../rubisco/cli/main/ktrigger.py:393
+msgid "[red]Canceled[/red]"
+msgstr "[red]Canceled[/red]"
+
+#: ../rubisco/cli/main/ktrigger.py:395
+msgid "[red]Failed[/red]"
+msgstr "[red]Failed[/red]"
+
+#: ../rubisco/cli/main/ktrigger.py:398
+msgid "${{speed}} us"
+msgstr "${{speed}} us"
+
+#: ../rubisco/cli/main/ktrigger.py:423
+msgid "Selected mirror: ${{url}}"
+msgstr "Selected mirror: ${{url}}"
+
+#: ../rubisco/cli/main/ktrigger.py:433
+msgid "Running: [white]${{name}}[/white] [black](${{id}})[/black]"
+msgstr "Running: [white]${{name}}[/white] [black](${{id}})[/black]"
+
+#: ../rubisco/cli/main/ktrigger.py:450
+msgid "Running workflow: [white]${{name}}[/white] [black](${{id}})[/black]"
+msgstr "Running workflow: [white]${{name}}[/white] [black](${{id}})[/black]"
+
+#: ../rubisco/cli/main/ktrigger.py:463
+msgid "Workflow '${{name}}' finished."
+msgstr "Workflow '${{name}}' finished."
+
+#: ../rubisco/cli/main/ktrigger.py:470
+msgid "Running matrix jobs ..."
+msgstr "Running matrix jobs ..."
+
+#: ../rubisco/cli/main/ktrigger.py:474
+msgid "Running jobs with variables:"
+msgstr "Running jobs with variables:"
+
+#: ../rubisco/cli/main/ktrigger.py:489
+msgid "Creating directory: ${{path}} ..."
+msgstr "Creating directory: ${{path}} ..."
+
+#: ../rubisco/cli/main/ktrigger.py:518
+msgid "Moving file ${{src}} to ${{dst}} ..."
+msgstr "Moving file ${{src}} to ${{dst}} ..."
+
+#: ../rubisco/cli/main/ktrigger.py:529
+msgid "Copying ${{src}} to ${{dst}} ..."
+msgstr "Copying ${{src}} to ${{dst}} ..."
+
+#: ../rubisco/cli/main/ktrigger.py:540
+msgid "Removing ${{path}} ..."
+msgstr "Removing ${{path}} ..."
+
+#: ../rubisco/cli/main/ktrigger.py:551
+msgid "Selected: ${{path}}"
+msgstr "Selected: ${{path}}"
+
+#: ../rubisco/cli/main/ktrigger.py:567
+msgid "Extension '${{name}}' loaded."
+msgstr "Extension '${{name}}' loaded."
+
+#: ../rubisco/cli/main/ktrigger.py:576
+msgid "[dark_orange]Rubisco CLI Language:[/dark_orange] '${{locale}}' '${{charset}}' '${{language_name}}'"
+msgstr "[dark_orange]Rubisco CLI Language:[/dark_orange] '${{locale}}' '${{charset}}' '${{language_name}}'"
+
+#: ../rubisco/cli/main/ktrigger.py:588
+msgid "[dark_orange]Project:[/dark_orange] ${{name}}"
+msgstr "[dark_orange]Project:[/dark_orange] ${{name}}"
+
+#: ../rubisco/cli/main/ktrigger.py:594
+msgid "[dark_orange]Configuration:[/dark_orange] ${{path}}"
+msgstr "[dark_orange]Configuration:[/dark_orange] ${{path}}"
+
+#: ../rubisco/cli/main/ktrigger.py:601
+msgid "[dark_orange]Version:[/dark_orange] v[white]${{version}}[/white]"
+msgstr "[dark_orange]Version:[/dark_orange] v[white]${{version}}[/white]"
+
+#: ../rubisco/cli/main/ktrigger.py:614
+msgid "[dark_orange]Maintainers:[/dark_orange] ${{maintainers}}"
+msgstr "[dark_orange]Maintainers:[/dark_orange] ${{maintainers}}"
+
+#: ../rubisco/cli/main/ktrigger.py:618
+msgid "[yellow]Unknown[/yellow]"
+msgstr "[yellow]Unknown[/yellow]"
+
+#: ../rubisco/cli/main/ktrigger.py:621
+msgid "[dark_orange]License:[/dark_orange] ${{license}}"
+msgstr "[dark_orange]License:[/dark_orange] ${{license}}"
+
+#: ../rubisco/cli/main/ktrigger.py:627
+msgid "[dark_orange]Description:[/dark_orange] ${{desc}}"
+msgstr "[dark_orange]Description:[/dark_orange] ${{desc}}"
+
+#: ../rubisco/cli/main/ktrigger.py:632
+msgid "[dark_orange]Hooks:[/dark_orange]"
+msgstr "[dark_orange]Hooks:[/dark_orange]"
+
+#: ../rubisco/cli/main/ktrigger.py:649
+msgid "Creating symbolic link: ${{src}} -> ${{dst}} ..."
+msgstr "Creating symbolic link: ${{src}} -> ${{dst}} ..."
+
+#: ../rubisco/cli/main/ktrigger.py:661
+msgid "Creating hard link: ${{src}} -> ${{dst}} ..."
+msgstr "Creating hard link: ${{src}} -> ${{dst}} ..."
+
+#: ../rubisco/cli/main/ktrigger.py:674
+msgid "Creating Rubisco extension environment: ${{path}} ..."
+msgstr "Creating Rubisco extension environment: ${{path}} ..."
+
+#: ../rubisco/cli/main/ktrigger.py:696
+msgid "Installing extension [green]${{name}}[/green]:[cyan]${{version}}[/cyan] to [yellow]${{dest}}[/yellow] (${{path}}) ..."
+msgstr "Installing extension [green]${{name}}[/green]:[cyan]${{version}}[/cyan] to [yellow]${{dest}}[/yellow] (${{path}}) ..."
+
+#: ../rubisco/cli/main/ktrigger.py:721
+msgid "Extension [green]${{name}}[/green]:[cyan]${{version}}[/cyan] was successfully installed."
+msgstr "Extension [green]${{name}}[/green]:[cyan]${{version}}[/cyan] was successfully installed."
+
+#: ../rubisco/cli/main/ktrigger.py:744
+msgid "Uninstalling extension [green]${{name}}[/green]:[cyan]${{version}}[/cyan] from [yellow]${{dest}}[/yellow] (${{path}}) ..."
+msgstr "Uninstalling extension [green]${{name}}[/green]:[cyan]${{version}}[/cyan] from [yellow]${{dest}}[/yellow] (${{path}}) ..."
+
+#: ../rubisco/cli/main/ktrigger.py:769
+msgid "Extension [green]${{name}}[/green]:[cyan]${{version}}[/cyan] was successfully uninstalled."
+msgstr "Extension [green]${{name}}[/green]:[cyan]${{version}}[/cyan] was successfully uninstalled."
+
+#: ../rubisco/cli/main/ktrigger.py:792
+msgid "Upgrading extension [green]${{name}}[/green]:[cyan]${{version}}[/cyan] from [yellow]${{dest}}[/yellow] (${{path}}) ..."
+msgstr "Upgrading extension [green]${{name}}[/green]:[cyan]${{version}}[/cyan] from [yellow]${{dest}}[/yellow] (${{path}}) ..."
+
+#: ../rubisco/cli/main/ktrigger.py:817
+msgid "Extension [green]${{name}}[/green]:[cyan]${{version}}[/cyan] was successfully upgraded."
+msgstr "Extension [green]${{name}}[/green]:[cyan]${{version}}[/cyan] was successfully upgraded."
+
+#: ../rubisco/cli/main/ktrigger.py:838
+msgid "The following extensions will be uninstalled from [yellow]${{dest}}[/yellow] (${{path}}):"
+msgstr "The following extensions will be uninstalled from [yellow]${{dest}}[/yellow] (${{path}}):"
+
+#: ../rubisco/cli/main/ktrigger.py:854
+msgid "Continue?"
+msgstr "Continue?"
+
+#: ../rubisco/cli/main/ktrigger.py:947
+msgid "Leaving directory ${{path}} ..."
+msgstr "Leaving directory ${{path}} ..."
+
+#: ../rubisco/cli/output.py:352
+msgid "[red]Error: ${{msg}}[/red]"
+msgstr "[red]Error: ${{msg}}[/red]"
+
+#: ../rubisco/cli/output.py:366
+msgid "[yellow]Warning: ${{msg}}[/yellow]"
+msgstr "[yellow]Warning: ${{msg}}[/yellow]"
+
+#: ../rubisco/cli/output.py:382
+msgid "[italic][magenta]Hint:[/magenta] ${{msg}}[/italic]"
+msgstr "[italic][magenta]Hint:[/magenta] ${{msg}}[/italic]"
+
+#: ../rubisco/cli/output.py:413
+msgid "Unknown error."
+msgstr "Unknown error."
+
+#: ../rubisco/cli/output.py:416 ../rubisco/envutils/packages.py:534
+msgid "Interrupted by user."
+msgstr "Interrupted by user."
+
+#: ../rubisco/cli/output.py:420
+msgid "JSON5 decode error."
+msgstr "JSON5 decode error."
+
+#: ../rubisco/cli/output.py:422
+msgid "Is may caused by a invalid JSON5 configuration file."
+msgstr "Is may caused by a invalid JSON5 configuration file."
+
+#: ../rubisco/cli/output.py:426
+msgid "Missing key: ${{msg}}"
+msgstr "Missing key: ${{msg}}"
+
+#: ../rubisco/cli/output.py:430
+msgid "Is may caused by a invalid configuration file."
+msgstr "Is may caused by a invalid configuration file."
+
+#: ../rubisco/cli/output.py:436
+msgid "Internal error: ${{type}}: ${{msg}}"
+msgstr "Internal error: ${{type}}: ${{msg}}"
+
+#: ../rubisco/cli/output.py:444
+msgid "See: ${{url}}"
+msgstr "See: ${{url}}"
+
+#: ../rubisco/cli/python/python_cmds.py:41
+#: ../rubisco/cli/python/python_cmds.py:42
+msgid "IPython arguments."
+msgstr "IPython arguments."
+
+#: ../rubisco/cli/python/python_cmds.py:49
+msgid "Launch IPython interpreter."
+msgstr "Launch IPython interpreter."
+
+#: ../rubisco/cli/python/python_cmds.py:55
+msgid "Launch IPython interpreter. Use `/python -- [options] arguments` to pass arguments."
+msgstr "Launch IPython interpreter. Use `/python -- [options] arguments` to pass arguments."
+
+#: ../rubisco/envutils/env.py:193
+msgid "Failed to reinstall extension requirements in ${{path}}: ${{exc}}"
+msgstr "Failed to reinstall extension requirements in ${{path}}: ${{exc}}"
+
+#: ../rubisco/envutils/env.py:215
 msgid "The database ${{path}} is broken."
 msgstr "The database ${{path}} is broken."
 
-#: /workspaces/cppp/rubisco/rubisco/envutils/env.py:125
+#: ../rubisco/envutils/env.py:223
 msgid "Failed to check the environment."
 msgstr "Failed to check the environment."
 
-#: /workspaces/cppp/rubisco/rubisco/envutils/env.py:128
+#: ../rubisco/envutils/env.py:226
 msgid "The ${{path}} is not a valid venv but exists.Please remove it and try again."
 msgstr "The ${{path}} is not a valid venv but exists.Please remove it and try again."
 
-#: /workspaces/cppp/rubisco/rubisco/envutils/env.py:149
+#: ../rubisco/envutils/env.py:245
 msgid "Failed to create venv. Consider to check thepermissions of the path."
 msgstr "Failed to create venv. Consider to check thepermissions of the path."
 
-#: /workspaces/cppp/rubisco/rubisco/envutils/env.py:157
+#: ../rubisco/envutils/env.py:256
+msgid "Failed to create the extension modules directory. Consider to check the permissions of the path."
+msgstr "Failed to create the extension modules directory. Consider to check the permissions of the path."
+
+#: ../rubisco/envutils/env.py:271
 msgid "Failed to create the database for the environment."
 msgstr "Failed to create the database for the environment."
 
-#: /workspaces/cppp/rubisco/rubisco/envutils/env.py:209
+#: ../rubisco/envutils/env.py:331
 msgid "Waiting for the environment to be unlocked (${{path}}): ${{seconds}} seconds."
 msgstr "Waiting for the environment to be unlocked (${{path}}): ${{seconds}} seconds."
 
-#: /workspaces/cppp/rubisco/rubisco/envutils/env.py:255
+#: ../rubisco/envutils/env.py:372 ../rubisco/kernel/mirrorlist.py:213
+#: ../rubisco/lib/l10n.py:79
+msgid "Unknown"
+msgstr "Unknown"
+
+#: ../rubisco/envutils/env.py:377
 msgid "The environment ${{path}} is already locked by PID ${{pid}}. If you want to force unlock it, please remove the lock file ${{lockfile}} manually."
 msgstr "The environment ${{path}} is already locked by PID ${{pid}}. If you want to force unlock it, please remove the lock file ${{lockfile}} manually."
 
-#: /workspaces/cppp/rubisco/rubisco/envutils/env.py:271
+#: ../rubisco/envutils/env.py:393
 msgid "The PID '${{pid}}' is not valid. Maybe the process has already exited. Remove the lock file if you believe the process has already exited."
 msgstr "The PID '${{pid}}' is not valid. Maybe the process has already exited. Remove the lock file if you believe the process has already exited."
 
-#: /workspaces/cppp/rubisco/rubisco/envutils/env.py:303
+#: ../rubisco/envutils/env.py:425
 msgid "The lock file ${{path}} is broken."
 msgstr "The lock file ${{path}} is broken."
 
-#: /workspaces/cppp/rubisco/rubisco/envutils/env.py:317
+#: ../rubisco/envutils/env.py:439
 msgid "Failed to read the lock file ${{path}}: ${{msg}}"
 msgstr "Failed to read the lock file ${{path}}: ${{msg}}"
 
-#: /workspaces/cppp/rubisco/rubisco/envutils/env.py:375
+#: ../rubisco/envutils/env.py:497
 msgid "The environment ${{path}} is locked by another thread (PID ${{pid}}, Thread ${{thread}}). Unlock request is ignored."
 msgstr "The environment ${{path}} is locked by another thread (PID ${{pid}}, Thread ${{thread}}). Unlock request is ignored."
 
-#: /workspaces/cppp/rubisco/rubisco/envutils/env.py:395
+#: ../rubisco/envutils/env.py:517
 msgid "Failed to unlock the extension environment ${{path}}: ${{msg}}"
 msgstr "Failed to unlock the extension environment ${{path}}: ${{msg}}"
 
-#: /workspaces/cppp/rubisco/rubisco/envutils/env_db.py:143
+#: ../rubisco/envutils/env_db.py:143
 msgid "[SQLite3 Errorcode ${{codename}}(${{code}})]: ${{msg}}"
 msgstr "[SQLite3 Errorcode ${{codename}}(${{code}})]: ${{msg}}"
 
-#: /workspaces/cppp/rubisco/rubisco/envutils/env_db.py:156
-msgid "Failed to open or operate on database ${{path}}: ${{exc}}"
-msgstr "Failed to open or operate on database ${{path}}: ${{exc}}"
+#: ../rubisco/envutils/env_db.py:156
+msgid "Failed to open or operate database ${{path}}: ${{exc}}"
+msgstr "Failed to open or operate database ${{path}}: ${{exc}}"
 
-#: /workspaces/cppp/rubisco/rubisco/envutils/env_db.py:291
+#: ../rubisco/envutils/env_db.py:291
 msgid "Invalid regex pattern: '${{pattern}}'."
 msgstr "Invalid regex pattern: '${{pattern}}'."
 
-#: /workspaces/cppp/rubisco/rubisco/envutils/utils.py:79
+#: ../rubisco/envutils/packages.py:107
+msgid "'${{name}}' package must contain a directory with the same name as the package name and a '${{metafile}}' file."
+msgstr "'${{name}}' package must contain a directory with the same name as the package name and a '${{metafile}}' file."
+
+#: ../rubisco/envutils/packages.py:126
+msgid "'${{name}}' package contains files that not allowed in the root directory."
+msgstr "'${{name}}' package contains files that not allowed in the root directory."
+
+#: ../rubisco/envutils/packages.py:169
+msgid "Package name '${{name}}' invalid."
+msgstr "Package name '${{name}}' invalid."
+
+#: ../rubisco/envutils/packages.py:174
+msgid "Package name must be lowercase and only contain 0-9, a-z, A-Z, '_', '.' and '-'."
+msgstr "Package name must be lowercase and only contain 0-9, a-z, A-Z, '_', '.' and '-'."
+
+#: ../rubisco/envutils/packages.py:195
+msgid "Tags must be lowercase and only contain 0-9, a-z, A-Z, '_' and '-'."
+msgstr "Tags must be lowercase and only contain 0-9, a-z, A-Z, '_' and '-'."
+
+#: ../rubisco/envutils/packages.py:216
+msgid "${{path}} package configuration file is not a valid JSON5 file."
+msgstr "${{path}} package configuration file is not a valid JSON5 file."
+
+#: ../rubisco/envutils/packages.py:226
+msgid "${{path}} package configuration file is missing a required key: ${{key}}."
+msgstr "${{path}} package configuration file is missing a required key: ${{key}}."
+
+#: ../rubisco/envutils/packages.py:268
+msgid "${{path}} is not a valid Rubisco extension package."
+msgstr "${{path}} is not a valid Rubisco extension package."
+
+#: ../rubisco/envutils/packages.py:272
+msgid "Rubisco extension package must be a zip file."
+msgstr "Rubisco extension package must be a zip file."
+
+#: ../rubisco/envutils/packages.py:280
+msgid "Error while opening ${{metafile}} in ${{path}}: '${{msg}}'."
+msgstr "Error while opening ${{metafile}} in ${{path}}: '${{msg}}'."
+
+#: ../rubisco/envutils/packages.py:293
+msgid "${{path}} package configuration file is missing a required key: '${{key}}'."
+msgstr "${{path}} package configuration file is missing a required key: '${{key}}'."
+
+#: ../rubisco/envutils/packages.py:324
+msgid "Multiple instances of '${{name}}' extension found in the database. Selecting the last one."
+msgstr "Multiple instances of '${{name}}' extension found in the database. Selecting the last one."
+
+#: ../rubisco/envutils/packages.py:400
+msgid "${{path}} already exists in the filesystem."
+msgstr "${{path}} already exists in the filesystem."
+
+#: ../rubisco/envutils/packages.py:451
+msgid "No extension installed."
+msgstr "No extension installed."
+
+#: ../rubisco/envutils/packages.py:459
+msgid "No extension found matching '${{pattern}}'."
+msgstr "No extension found matching '${{pattern}}'."
+
+#: ../rubisco/envutils/packages.py:470
+msgid "Selected '${{name}}'."
+msgstr "Selected '${{name}}'."
+
+#: ../rubisco/envutils/packages.py:491
+msgid "Extension '${{name}}'(${{path}}) is not found in the filesystem."
+msgstr "Extension '${{name}}'(${{path}}) is not found in the filesystem."
+
+#: ../rubisco/envutils/packages.py:573 ../rubisco/envutils/packages.py:642
+msgid "The same version of '${{name}}' extension is already installed."
+msgstr "The same version of '${{name}}' extension is already installed."
+
+#: ../rubisco/envutils/packages.py:585 ../rubisco/envutils/packages.py:654
+msgid "The higher version of '${{name}}' extension is already installed."
+msgstr "The higher version of '${{name}}' extension is already installed."
+
+#: ../rubisco/envutils/packages.py:624
+msgid "Rubisco Binary Package (RuBP) '${{path}}' must be a zipfile with '.rubp' suffix."
+msgstr "Rubisco Binary Package (RuBP) '${{path}}' must be a zipfile with '.rubp' suffix."
+
+#: ../rubisco/envutils/pip.py:78
+msgid "You are installing a extension to the global environment. Please make sure that you have the right permissions."
+msgstr "You are installing a extension to the global environment. Please make sure that you have the right permissions."
+
+#: ../rubisco/envutils/utils.py:85
 msgid "Failed to add ${{path}} to sys.path: ${{exc}}"
 msgstr "Failed to add ${{path}} to sys.path: ${{exc}}"
 
-#: /workspaces/cppp/rubisco/rubisco/envutils/pip.py:78
-msgid "You are installing a extension to the global environment. Please make sure that you have the right permissions."
-msgstr "You are installing a extension to the global environment. Please make sure that you have the right permissions."
+#: ../rubisco/kernel/command_event/args.py:84
+msgid "Missing required option: ${{name}}."
+msgstr "Missing required option: ${{name}}."
+
+#: ../rubisco/kernel/command_event/args.py:86
+msgid "Missing required argument: ${{name}}."
+msgstr "Missing required argument: ${{name}}."
+
+#: ../rubisco/kernel/command_event/args.py:92
+#: ../rubisco/kernel/command_event/args.py:119
+msgid "The option `${{name}}` is not the type `${{type}}`."
+msgstr "The option `${{name}}` is not the type `${{type}}`."
+
+#: ../rubisco/kernel/command_event/args.py:94
+#: ../rubisco/kernel/command_event/args.py:121
+msgid "The argument `${{name}}` is not the type `${{type}}`."
+msgstr "The argument `${{name}}` is not the type `${{type}}`."
+
+#: ../rubisco/kernel/command_event/args.py:133
+msgid "The option `${{name}}` is readonly now."
+msgstr "The option `${{name}}` is readonly now."
+
+#: ../rubisco/kernel/command_event/args.py:135
+#: ../rubisco/kernel/command_event/args.py:294
+msgid "The argument `${{name}}` is readonly now."
+msgstr "The argument `${{name}}` is readonly now."
+
+#: ../rubisco/kernel/command_event/args.py:260
+msgid "The minimum count of `${{name}}` must be greater than or equal to 0."
+msgstr "The minimum count of `${{name}}` must be greater than or equal to 0."
+
+#: ../rubisco/kernel/command_event/args.py:270
+msgid "The maximum count of `${{name}}` must be greater than the minimum count of `${{name}}`."
+msgstr "The maximum count of `${{name}}` must be greater than the minimum count of `${{name}}`."
+
+#: ../rubisco/kernel/command_event/cefs_fstab.py:79
+msgid "Parsing failed: {{line}}"
+msgstr "Parsing failed: {{line}}"
+
+#: ../rubisco/kernel/command_event/cmd_event.py:223
+#: ../rubisco/kernel/command_event/cmd_event.py:241
+#: ../rubisco/kernel/command_event/cmd_event.py:259
+#: ../rubisco/kernel/command_event/cmd_event.py:277
+#: ../rubisco/kernel/command_event/cmd_event.py:295
+#: ../rubisco/kernel/command_event/cmd_event.py:317
+msgid "The node ${{name}} is not a event directory."
+msgstr "The node ${{name}} is not a event directory."
+
+#: ../rubisco/kernel/command_event/cmd_event.py:379
+msgid "The option ${{name}} does not exist."
+msgstr "The option ${{name}} does not exist."
+
+#: ../rubisco/kernel/command_event/cmd_event.py:393
+msgid "The node ${{name}} is not a file."
+msgstr "The node ${{name}} is not a file."
+
+#: ../rubisco/kernel/command_event/cmd_event.py:411
+msgid "The number of arguments is less than ${{mincount}}."
+msgstr "The number of arguments is less than ${{mincount}}."
+
+#: ../rubisco/kernel/command_event/cmd_event.py:419
+msgid "The number of arguments is more than ${{maxcount}}."
+msgstr "The number of arguments is more than ${{maxcount}}."
+
+#: ../rubisco/kernel/command_event/cmd_event.py:456
+#: ../rubisco/kernel/command_event/event_path.py:120
+#: ../rubisco/kernel/command_event/event_path.py:293
+msgid "Not a directory: ${{path}}."
+msgstr "Not a directory: ${{path}}."
+
+#: ../rubisco/kernel/command_event/cmd_event.py:498
+msgid "The number of arguments is not correct. Expected ${{expected}}, got ${{got}}."
+msgstr "The number of arguments is not correct. Expected ${{expected}}, got ${{got}}."
+
+#: ../rubisco/kernel/command_event/cmd_event.py:533
+msgid "The node ${{path}} is not a file."
+msgstr "The node ${{path}} is not a file."
+
+#: ../rubisco/kernel/command_event/event_file_data.py:84
+msgid "Invalid args count of EventFileData: ${{ data }}"
+msgstr "Invalid args count of EventFileData: ${{ data }}"
+
+#: ../rubisco/kernel/command_event/event_path.py:145
+#: ../rubisco/kernel/command_event/event_path.py:278
+msgid "No such event: ${{path}}."
+msgstr "No such event: ${{path}}."
+
+#: ../rubisco/kernel/command_event/event_path.py:284
+msgid "Rubisco command event filesystem does not support recursive creation of directories. You must create the parent directory first because you must set the description explicitly."
+msgstr "Rubisco command event filesystem does not support recursive creation of directories. You must create the parent directory first because you must set the description explicitly."
+
+#: ../rubisco/kernel/command_event/event_path.py:329
+#: ../rubisco/kernel/command_event/event_path.py:379
+#: ../rubisco/kernel/command_event/event_path.py:455
+#: ../rubisco/kernel/command_event/event_path.py:489
+msgid "File exists: ${{path}}"
+msgstr "File exists: ${{path}}"
+
+#: ../rubisco/kernel/command_event/event_path.py:427
+msgid "Not a file: ${{path}}"
+msgstr "Not a file: ${{path}}"
+
+#: ../rubisco/kernel/command_event/event_path.py:434
+msgid "(${{num}} hooks)"
+msgstr "(${{num}} hooks)"
+
+#: ../rubisco/kernel/command_event/event_types.py:60
+msgid "Directory"
+msgstr "Directory"
+
+#: ../rubisco/kernel/command_event/event_types.py:62
+msgid "File"
+msgstr "File"
+
+#: ../rubisco/kernel/command_event/event_types.py:64
+msgid "Alias"
+msgstr "Alias"
+
+#: ../rubisco/kernel/command_event/event_types.py:66
+msgid "Mount point"
+msgstr "Mount point"
+
+#: ../rubisco/kernel/command_event/register.py:57
+msgid "You can only register callbacks to files."
+msgstr "You can only register callbacks to files."
+
+#: ../rubisco/kernel/command_event/register.py:67
+msgid "You must register callbacks to files."
+msgstr "You must register callbacks to files."
+
+#: ../rubisco/kernel/config_loader.py:89
+msgid "Unknown file type: ${{path}}"
+msgstr "Unknown file type: ${{path}}"
+
+#: ../rubisco/kernel/git.py:53
+msgid "Checking out files"
+msgstr "Checking out files"
+
+#: ../rubisco/kernel/git.py:55
+msgid "Compressing objects"
+msgstr "Compressing objects"
+
+#: ../rubisco/kernel/git.py:57
+msgid "Counting objects"
+msgstr "Counting objects"
+
+#: ../rubisco/kernel/git.py:59
+msgid "Finding sources"
+msgstr "Finding sources"
+
+#: ../rubisco/kernel/git.py:61
+msgid "Receiving objects"
+msgstr "Receiving objects"
+
+#: ../rubisco/kernel/git.py:63
+msgid "Resolving deltas"
+msgstr "Resolving deltas"
+
+#: ../rubisco/kernel/git.py:65
+msgid "Writing objects"
+msgstr "Writing objects"
+
+#: ../rubisco/kernel/git.py:146
+msgid "Repository ${{path}} not found."
+msgstr "Repository ${{path}} not found."
+
+#: ../rubisco/kernel/git.py:158
+msgid "Repository ${{path}} is not a git repository."
+msgstr "Repository ${{path}} is not a git repository."
+
+#: ../rubisco/kernel/git.py:188 ../rubisco/kernel/git.py:256
+msgid "Git operation failed: ${{exc}}"
+msgstr "Git operation failed: ${{exc}}"
+
+#: ../rubisco/kernel/git.py:225
+msgid "Repository ${{path}} already exists."
+msgstr "Repository ${{path}} already exists."
+
+#: ../rubisco/kernel/mirrorlist.py:151
+msgid "Recursion detected in mirrorlist: '${{name}}'"
+msgstr "Recursion detected in mirrorlist: '${{name}}'"
+
+#: ../rubisco/kernel/mirrorlist.py:155
+msgid "Please check your [underline]mirrorlist.json[/underline] file in workspace, user or global config directory."
+msgstr "Please check your [underline]mirrorlist.json[/underline] file in workspace, user or global config directory."
+
+#: ../rubisco/kernel/mirrorlist.py:203
+msgid "All mirrors are unreachable or canceled. Switching to official [underline][blue]${{url}}[/blue][/underline] ..."
+msgstr "All mirrors are unreachable or canceled. Switching to official [underline][blue]${{url}}[/blue][/underline] ..."
+
+#: ../rubisco/kernel/mirrorlist.py:264
+msgid "Mirror '${{p}}/${{site}}/${{mirror}}' not found."
+msgstr "Mirror '${{p}}/${{site}}/${{mirror}}' not found."
+
+#: ../rubisco/kernel/mirrorlist.py:284
+msgid "Source '${{protocol}}/${{website}}/${{name}}' not found."
+msgstr "Source '${{protocol}}/${{website}}/${{name}}' not found."
+
+#: ../rubisco/kernel/project_config/hook.py:202
+msgid "Hook '${{name}}' is invalid."
+msgstr "Hook '${{name}}' is invalid."
+
+#: ../rubisco/kernel/project_config/hook.py:206
+msgid "A workflow [yellow]must[/yellow] contain at least 'exec', 'run' or 'workflow'."
+msgstr "A workflow [yellow]must[/yellow] contain at least 'exec', 'run' or 'workflow'."
+
+#: ../rubisco/kernel/project_config/project_config.py:86
+msgid "Project configuration file '${{path}}' is not found."
+msgstr "Project configuration file '${{path}}' is not found."
+
+#: ../rubisco/kernel/project_config/project_config.py:102
+msgid "The minimum version of rubisco required by the project [underline][link=${{uri}}]${{name}}[/link][/underline]' is '[cyan]${{version}}[/cyan]'."
+msgstr "The minimum version of rubisco required by the project [underline][link=${{uri}}]${{name}}[/link][/underline]' is '[cyan]${{version}}[/cyan]'."
+
+#: ../rubisco/kernel/project_config/project_config.py:108
+#: ../rubisco/kernel/workflow/step.py:116
+#: ../rubisco/kernel/workflow/workflow.py:182
+#: ../rubisco/kernel/workflow/workflow.py:183
+msgid "<Unnamed>"
+msgstr "<Unnamed>"
+
+#: ../rubisco/kernel/project_config/project_config.py:112
+msgid "Please upgrade Rubisco to the required version."
+msgstr "Please upgrade Rubisco to the required version."
+
+#: ../rubisco/kernel/workflow/__init__.py:70
+msgid "Step type '${{name}}' registered multiple times. This may cause unexpected behavior. It's unsafe."
+msgstr "Step type '${{name}}' registered multiple times. This may cause unexpected behavior. It's unsafe."
+
+#: ../rubisco/kernel/workflow/__init__.py:118
+msgid "Workflow running failed: ${{exc}}"
+msgstr "Workflow running failed: ${{exc}}"
+
+#: ../rubisco/kernel/workflow/step.py:114
+msgid "Step '${{step}}' failed: ${{exc}}"
+msgstr "Step '${{step}}' failed: ${{exc}}"
+
+#: ../rubisco/kernel/workflow/steps/copyfile.py:130
+msgid "No file matched the glob pattern: ${{glob}}."
+msgstr "No file matched the glob pattern: ${{glob}}."
+
+#: ../rubisco/kernel/workflow/workflow.py:135
+msgid "Step id '${{step_id}}' is duplicated."
+msgstr "Step id '${{step_id}}' is duplicated."
+
+#: ../rubisco/kernel/workflow/workflow.py:159
+msgid "Unknown step type: '${{step_type}}' of step '${{step_name}}'. Please check the workflow."
+msgstr "Unknown step type: '${{step_type}}' of step '${{step_name}}'. Please check the workflow."
+
+#: ../rubisco/kernel/workflow/workflow.py:168
+msgid "Consider use 'type' attribute manually."
+msgstr "Consider use 'type' attribute manually."
+
+#: ../rubisco/kernel/workflow/workflow.py:176
+msgid "The type of step '${{step}}'[black](${{step_id}})[/black] in workflow '${{workflow}}'[black](${{workflow_id}})[/black] is not provided and could not be inferred."
+msgstr "The type of step '${{step}}'[black](${{step_id}})[/black] in workflow '${{workflow}}'[black](${{workflow_id}})[/black] is not provided and could not be inferred."
+
+#: ../rubisco/lib/archive/__init__.py:108 ../rubisco/lib/archive/tar.py:85
+#: ../rubisco/lib/archive/zip.py:67
+msgid "Extracting ${{file}} to ${{path}} as '${{type}}' ..."
+msgstr "Extracting ${{file}} to ${{path}} as '${{type}}' ..."
+
+#: ../rubisco/lib/archive/__init__.py:116 ../rubisco/lib/archive/tar.py:93
+#: ../rubisco/lib/archive/zip.py:75
+msgid "Extracting"
+msgstr "Extracting"
+
+#: ../rubisco/lib/archive/__init__.py:217
+msgid "Unable to guess compression type of ${{path}}."
+msgstr "Unable to guess compression type of ${{path}}."
+
+#: ../rubisco/lib/archive/__init__.py:222
+#: ../rubisco/lib/archive/__init__.py:493
+msgid "Please specify the compression type explicitly."
+msgstr "Please specify the compression type explicitly."
+
+#: ../rubisco/lib/archive/__init__.py:238
+#: ../rubisco/lib/archive/__init__.py:511
+msgid "Unsupported compression type: ${{type}}"
+msgstr "Unsupported compression type: ${{type}}"
+
+#: ../rubisco/lib/archive/__init__.py:242
+#: ../rubisco/lib/archive/__init__.py:515
+msgid "Supported types are 'gz', 'bz2', 'xz', 'zip', 'tar', 'tar.gz', 'tar.bz2', 'tar.xz'. You can also use the 'tgz', 'txz' and 'tbz2'."
+msgstr "Supported types are 'gz', 'bz2', 'xz', 'zip', 'tar', 'tar.gz', 'tar.bz2', 'tar.xz'. You can also use the 'tgz', 'txz' and 'tbz2'."
+
+#: ../rubisco/lib/archive/__init__.py:261
+msgid "Failed to extract ${{file}} to ${{dest}}: ${{exc}}"
+msgstr "Failed to extract ${{file}} to ${{dest}}: ${{exc}}"
+
+#: ../rubisco/lib/archive/__init__.py:325 ../rubisco/lib/archive/tar.py:176
+#: ../rubisco/lib/archive/zip.py:145
+msgid "Compressing ${{path}} to ${{file}} as '${{type}}' ..."
+msgstr "Compressing ${{path}} to ${{file}} as '${{type}}' ..."
+
+#: ../rubisco/lib/archive/__init__.py:333 ../rubisco/lib/archive/utils.py:77
+msgid "Compressing"
+msgstr "Compressing"
+
+#: ../rubisco/lib/archive/__init__.py:488
+msgid "Unable to determine compression type of ${{path}}."
+msgstr "Unable to determine compression type of ${{path}}."
+
+#: ../rubisco/lib/archive/__init__.py:534
+msgid "Failed to compress ${{src}} to ${{dest}}: ${{exc}}"
+msgstr "Failed to compress ${{src}} to ${{dest}}: ${{exc}}"
+
+#: ../rubisco/lib/archive/utils.py:100
+msgid "${{path}} is not in the subpath of ${{start}}"
+msgstr "${{path}} is not in the subpath of ${{start}}"
+
+#: ../rubisco/lib/convert.py:132
+msgid "Cannot convert value ${{value}} to type ${{type}}"
+msgstr "Cannot convert value ${{value}} to type ${{type}}"
+
+#: ../rubisco/lib/convert.py:169
+msgid "Unknown type name: ${{type}}"
+msgstr "Unknown type name: ${{type}}"
+
+#: ../rubisco/lib/exceptions.py:133
+msgid "Subprocess return code is ${{retcode}}."
+msgstr "Subprocess return code is ${{retcode}}."
+
+#: ../rubisco/lib/exceptions.py:139
+msgid "Subprocess return code is ${{retcode}}. It may be caused by command not found."
+msgstr "Subprocess return code is ${{retcode}}. It may be caused by command not found."
+
+#: ../rubisco/lib/fileutil.py:92
+msgid "Absolute path ${{path}} is not allowed."
+msgstr "Absolute path ${{path}} is not allowed."
+
+#: ../rubisco/lib/fileutil.py:118
+msgid "Cannot remove root directory."
+msgstr "Cannot remove root directory."
+
+#: ../rubisco/lib/fileutil.py:132
+msgid "Error while removing ${{path}}: ${{error}}"
+msgstr "Error while removing ${{path}}: ${{error}}"
+
+#: ../rubisco/lib/fileutil.py:245
+msgid "File ${{path}} already exists."
+msgstr "File ${{path}} already exists."
+
+#: ../rubisco/lib/fileutil.py:563
+msgid "Invalid type: ${{path}}, expected file."
+msgstr "Invalid type: ${{path}}, expected file."
+
+#: ../rubisco/lib/fileutil.py:573
+msgid "Invalid type: ${{path}}, expected directory."
+msgstr "Invalid type: ${{path}}, expected directory."
+
+#: ../rubisco/lib/fileutil.py:680
+msgid "Command '${{cmd}}' not found."
+msgstr "Command '${{cmd}}' not found."
+
+#: ../rubisco/lib/process.py:327 ../rubisco/lib/process.py:454
+msgid "Shell execution error."
+msgstr "Shell execution error."
+
+#: ../rubisco/lib/sqlite_strerror.py:136
+msgid "Success."
+msgstr "Success."
+
+#: ../rubisco/lib/sqlite_strerror.py:138
+msgid "SQL error or missing database."
+msgstr "SQL error or missing database."
+
+#: ../rubisco/lib/sqlite_strerror.py:140
+msgid "Internal logic error in SQLite."
+msgstr "Internal logic error in SQLite."
+
+#: ../rubisco/lib/sqlite_strerror.py:142
+msgid "Access permission denied."
+msgstr "Access permission denied."
+
+#: ../rubisco/lib/sqlite_strerror.py:144
+msgid "Callback routine requested an abort."
+msgstr "Callback routine requested an abort."
+
+#: ../rubisco/lib/sqlite_strerror.py:146
+msgid "The database file is locked."
+msgstr "The database file is locked."
+
+#: ../rubisco/lib/sqlite_strerror.py:148
+msgid "A table in the database is locked."
+msgstr "A table in the database is locked."
+
+#: ../rubisco/lib/sqlite_strerror.py:150
+msgid "Memory allocation/reallocation failed."
+msgstr "Memory allocation/reallocation failed."
+
+#: ../rubisco/lib/sqlite_strerror.py:152
+msgid "Attempt to write a readonly database."
+msgstr "Attempt to write a readonly database."
+
+#: ../rubisco/lib/sqlite_strerror.py:154
+msgid "Operation terminated by sqlite3_interrupt()."
+msgstr "Operation terminated by sqlite3_interrupt()."
+
+#: ../rubisco/lib/sqlite_strerror.py:156
+msgid "I/O error."
+msgstr "I/O error."
+
+#: ../rubisco/lib/sqlite_strerror.py:158
+msgid "The database file has been corrupted."
+msgstr "The database file has been corrupted."
+
+#: ../rubisco/lib/sqlite_strerror.py:160
+msgid "Insertion failed because database is full."
+msgstr "Insertion failed because database is full."
+
+#: ../rubisco/lib/sqlite_strerror.py:162
+msgid "Unable to open the database file."
+msgstr "Unable to open the database file."
+
+#: ../rubisco/lib/sqlite_strerror.py:164
+msgid "Database file is malformed."
+msgstr "Database file is malformed."
+
+#: ../rubisco/lib/sqlite_strerror.py:169
+msgid "The database schema changed."
+msgstr "The database schema changed."
+
+#: ../rubisco/lib/sqlite_strerror.py:171
+msgid "String or BLOB was too large."
+msgstr "String or BLOB was too large."
+
+#: ../rubisco/lib/sqlite_strerror.py:173
+msgid "Abort due to constraint violation."
+msgstr "Abort due to constraint violation."
+
+#: ../rubisco/lib/sqlite_strerror.py:175
+msgid "Data type mismatch."
+msgstr "Data type mismatch."
+
+#: ../rubisco/lib/sqlite_strerror.py:177
+msgid "Library used incorrectly."
+msgstr "Library used incorrectly."
+
+#: ../rubisco/lib/sqlite_strerror.py:179
+msgid "No large file support."
+msgstr "No large file support."
+
+#: ../rubisco/lib/sqlite_strerror.py:181
+msgid "Illegal authorization request."
+msgstr "Illegal authorization request."
+
+#: ../rubisco/lib/sqlite_strerror.py:186
+msgid "2nd parameter to sqlite3_bind out of range."
+msgstr "2nd parameter to sqlite3_bind out of range."
+
+#: ../rubisco/lib/sqlite_strerror.py:188
+msgid "File opened that is not a database file."
+msgstr "File opened that is not a database file."
+
+#: ../rubisco/lib/sqlite_strerror.py:190
+msgid "Another row of output is available."
+msgstr "Another row of output is available."
+
+#: ../rubisco/lib/sqlite_strerror.py:192
+msgid "An operation is completed."
+msgstr "An operation is completed."
+
+#: ../rubisco/lib/sqlite_strerror.py:195
+msgid "An SQL statement could not be prepared because a collating sequence named in that SQL statement could not be located."
+msgstr "An SQL statement could not be prepared because a collating sequence named in that SQL statement could not be located."
+
+#: ../rubisco/lib/sqlite_strerror.py:200
+msgid "Operation could not continue because another process is busy recovering a WAL mode database file following a crash."
+msgstr "Operation could not continue because another process is busy recovering a WAL mode database file following a crash."
+
+#: ../rubisco/lib/sqlite_strerror.py:205
+msgid "Access to an SQLite data record is blocked by another database connection that is using the same record in shared cache mode."
+msgstr "Access to an SQLite data record is blocked by another database connection that is using the same record in shared cache mode."
+
+#: ../rubisco/lib/sqlite_strerror.py:211
+msgid "A WAL mode database cannot be opened because the database file needs to be recovered and recovery requires write access but only read access is available."
+msgstr "A WAL mode database cannot be opened because the database file needs to be recovered and recovery requires write access but only read access is available."
+
+#: ../rubisco/lib/sqlite_strerror.py:217
+msgid "Hardware malfunction or a filesystem came unmounted while the file was open."
+msgstr "Hardware malfunction or a filesystem came unmounted while the file was open."
+
+#: ../rubisco/lib/sqlite_strerror.py:221
+msgid "Content in the virtual table is corrupt."
+msgstr "Content in the virtual table is corrupt."
+
+#: ../rubisco/lib/sqlite_strerror.py:226
+msgid "A CHECK constraint failed."
+msgstr "A CHECK constraint failed."
+
+#: ../rubisco/lib/sqlite_strerror.py:229
+msgid "An operation was attempted on a database for which the logged in user lacks sufficient authorization."
+msgstr "An operation was attempted on a database for which the logged in user lacks sufficient authorization."
+
+#: ../rubisco/lib/sqlite_strerror.py:233
+msgid "A WAL mode database file has been recovered."
+msgstr "A WAL mode database file has been recovered."
+
+#: ../rubisco/lib/sqlite_strerror.py:236
+msgid "An SQL statement aborted because the transaction that was active when the SQL statement first started was rolled back."
+msgstr "An SQL statement aborted because the transaction that was active when the SQL statement first started was rolled back."
+
+#: ../rubisco/lib/sqlite_strerror.py:241
+msgid "A WAL mode database connection tries to promote a read transaction into a write transaction but finds that another database connection has already written to the database and thus invalidated prior reads."
+msgstr "A WAL mode database connection tries to promote a read transaction into a write transaction but finds that another database connection has already written to the database and thus invalidated prior reads."
+
+#: ../rubisco/lib/sqlite_strerror.py:248
+msgid "Virtual table implementations cannot complete the current operation because of locks held by other threads or processes."
+msgstr "Virtual table implementations cannot complete the current operation because of locks held by other threads or processes."
+
+#: ../rubisco/lib/sqlite_strerror.py:253
+msgid "SQLite is unable to obtain a read lock on a WAL mode database because the shared-memory file associated with that database is read-only."
+msgstr "SQLite is unable to obtain a read lock on a WAL mode database because the shared-memory file associated with that database is read-only."
+
+#: ../rubisco/lib/sqlite_strerror.py:259
+msgid "A read attempt in the VFS layer was unable to obtain as many bytes as was requested."
+msgstr "A read attempt in the VFS layer was unable to obtain as many bytes as was requested."
+
+#: ../rubisco/lib/sqlite_strerror.py:263
+msgid "The schema of the sqlite_sequence table is corrupt."
+msgstr "The schema of the sqlite_sequence table is corrupt."
+
+#: ../rubisco/lib/sqlite_strerror.py:266
+msgid "A file failed to open because the file is really a directory."
+msgstr "A file failed to open because the file is really a directory."
+
+#: ../rubisco/lib/sqlite_strerror.py:270
+msgid "A commit hook callback returned non-zero that thus caused the SQL statement to be rolled back."
+msgstr "A commit hook callback returned non-zero that thus caused the SQL statement to be rolled back."
+
+#: ../rubisco/lib/sqlite_strerror.py:274
+msgid "The historical snapshot is no longer available."
+msgstr "The historical snapshot is no longer available."
+
+#: ../rubisco/lib/sqlite_strerror.py:277
+msgid "A blocking POSIX advisory file lock request in the VFS layer failed due to a timeout."
+msgstr "A blocking POSIX advisory file lock request in the VFS layer failed due to a timeout."
+
+#: ../rubisco/lib/sqlite_strerror.py:282
+msgid "A database cannot be opened because it has a hot journal that needs to be rolled back but cannot because the database is readonly."
+msgstr "A database cannot be opened because it has a hot journal that needs to be rolled back but cannot because the database is readonly."
+
+#: ../rubisco/lib/sqlite_strerror.py:288
+msgid "An I/O error occured in the VFS layer while trying to write into a file on disk."
+msgstr "An I/O error occured in the VFS layer while trying to write into a file on disk."
+
+#: ../rubisco/lib/sqlite_strerror.py:292
+msgid "SQLite detected an entry is or was missing from an index."
+msgstr "SQLite detected an entry is or was missing from an index."
+
+#: ../rubisco/lib/sqlite_strerror.py:295
+msgid "A file open operation failed because the operating system was unable to convert the filename into a full pathname."
+msgstr "A file open operation failed because the operating system was unable to convert the filename into a full pathname."
+
+#: ../rubisco/lib/sqlite_strerror.py:299
+msgid "A foreign key constraint failed."
+msgstr "A foreign key constraint failed."
+
+#: ../rubisco/lib/sqlite_strerror.py:302
+msgid "A database cannot be modified because the database file has been moved since it was opened."
+msgstr "A database cannot be modified because the database file has been moved since it was opened."
+
+#: ../rubisco/lib/sqlite_strerror.py:307 ../rubisco/lib/sqlite_strerror.py:315
+msgid "An I/O error occured in the VFS layer while trying to fsync."
+msgstr "An I/O error occured in the VFS layer while trying to fsync."
+
+#: ../rubisco/lib/sqlite_strerror.py:310
+msgid "cygwin_conv_path() failed."
+msgstr "cygwin_conv_path() failed."
+
+#: ../rubisco/lib/sqlite_strerror.py:312
+msgid "A function constraint failed."
+msgstr "A function constraint failed."
+
+#: ../rubisco/lib/sqlite_strerror.py:321
+msgid "A NOT NULL constraint failed."
+msgstr "A NOT NULL constraint failed."
+
+#: ../rubisco/lib/sqlite_strerror.py:324
+msgid "The database is read-only because process does not have permission to create a journal file in the same directory as the database and the creation of a journal file is a prerequisite for writing."
+msgstr "The database is read-only because process does not have permission to create a journal file in the same directory as the database and the creation of a journal file is a prerequisite for writing."
+
+#: ../rubisco/lib/sqlite_strerror.py:331
+msgid "I/O error in the VFS layer while trying to truncate a file to a smaller size."
+msgstr "I/O error in the VFS layer while trying to truncate a file to a smaller size."
+
+#: ../rubisco/lib/sqlite_strerror.py:336
+msgid "SQLITE_OPEN_NOFOLLOW is used but the database file is a symlink."
+msgstr "SQLITE_OPEN_NOFOLLOW is used but the database file is a symlink."
+
+#: ../rubisco/lib/sqlite_strerror.py:339
+msgid "A PRIMARY KEY constraint failed."
+msgstr "A PRIMARY KEY constraint failed."
+
+#: ../rubisco/lib/sqlite_strerror.py:342
+msgid "An I/O error occured in the VFS layer while trying to invoke fstat() (or the equivalent) on a file in order to determine information such as the file size or access permissions."
+msgstr "An I/O error occured in the VFS layer while trying to invoke fstat() (or the equivalent) on a file in order to determine information such as the file size or access permissions."
+
+#: ../rubisco/lib/sqlite_strerror.py:348
+msgid "A RAISE function within a trigger fired, causing the SQL statement to abort."
+msgstr "A RAISE function within a trigger fired, causing the SQL statement to abort."
+
+#: ../rubisco/lib/sqlite_strerror.py:353
+msgid "An I/O error within xUnlock method on the sqlite3_io_methods object."
+msgstr "An I/O error within xUnlock method on the sqlite3_io_methods object."
+
+#: ../rubisco/lib/sqlite_strerror.py:357
+msgid "A UNIQUE constraint failed."
+msgstr "A UNIQUE constraint failed."
+
+#: ../rubisco/lib/sqlite_strerror.py:360
+msgid "I/O error within xLock method on the sqlite3_io_methods object while trying to obtain a read lock."
+msgstr "I/O error within xLock method on the sqlite3_io_methods object while trying to obtain a read lock."
+
+#: ../rubisco/lib/sqlite_strerror.py:364
+msgid "I/O error within xDelete method on the sqlite3_vfs object."
+msgstr "I/O error within xDelete method on the sqlite3_vfs object."
+
+#: ../rubisco/lib/sqlite_strerror.py:366
+msgid "A rowid is not unique."
+msgstr "A rowid is not unique."
+
+#: ../rubisco/lib/sqlite_strerror.py:372
+msgid "An UPDATE trigger attempted do delete the row that was being updated in the middle of the update."
+msgstr "An UPDATE trigger attempted do delete the row that was being updated in the middle of the update."
+
+#: ../rubisco/lib/sqlite_strerror.py:377
+msgid "An operation could not be completed due to the inability to allocate sufficient memory."
+msgstr "An operation could not be completed due to the inability to allocate sufficient memory."
+
+#: ../rubisco/lib/sqlite_strerror.py:382
+msgid "I/O error occured within the xAccess method on the sqlite3_vfs object."
+msgstr "I/O error occured within the xAccess method on the sqlite3_vfs object."
+
+#: ../rubisco/lib/sqlite_strerror.py:387
+msgid "I/O error within the xCheckReservedLock method on the sqlite3_io_methods object."
+msgstr "I/O error within the xCheckReservedLock method on the sqlite3_io_methods object."
+
+#: ../rubisco/lib/sqlite_strerror.py:391
+msgid "I/O error in the advisory file locking logic."
+msgstr "I/O error in the advisory file locking logic."
+
+#: ../rubisco/lib/sqlite_strerror.py:394
+msgid "I/O error within the xClose method on the sqlite3_io_methods object."
+msgstr "I/O error within the xClose method on the sqlite3_io_methods object."
+
+#: ../rubisco/lib/sqlite_strerror.py:402
+msgid "I/O error within the xShmMap method on the sqlite3_io_methods object while trying to open a new shared memory segment."
+msgstr "I/O error within the xShmMap method on the sqlite3_io_methods object while trying to open a new shared memory segment."
+
+#: ../rubisco/lib/sqlite_strerror.py:408
+msgid "I/O error within the xShmMap method on the sqlite3_io_methods object while trying to enlarge a \"shm\" file as part of WAL mode transaction processing. This error may indicate that the underlying filesystem volume is out of space."
+msgstr "I/O error within the xShmMap method on the sqlite3_io_methods object while trying to enlarge a \"shm\" file as part of WAL mode transaction processing. This error may indicate that the underlying filesystem volume is out of space."
+
+#: ../rubisco/lib/sqlite_strerror.py:418
+msgid "I/O error within the xShmMap method on the sqlite3_io_methods object while trying to map a shared memory segment into the process address space."
+msgstr "I/O error within the xShmMap method on the sqlite3_io_methods object while trying to map a shared memory segment into the process address space."
+
+#: ../rubisco/lib/sqlite_strerror.py:424
+msgid "I/O error within the xRead or xWrite methods on the sqlite3_io_methods object while trying to seek a file descriptor to the beginning point of the file where the read or write is to occur."
+msgstr "I/O error within the xRead or xWrite methods on the sqlite3_io_methods object while trying to seek a file descriptor to the beginning point of the file where the read or write is to occur."
+
+#: ../rubisco/lib/sqlite_strerror.py:431
+msgid "The xDelete method on the sqlite3_vfs object failed because the file being deleted does not exist."
+msgstr "The xDelete method on the sqlite3_vfs object failed because the file being deleted does not exist."
+
+#: ../rubisco/lib/sqlite_strerror.py:436
+msgid "I/O error within the xFetch or xUnfetch methods on the sqlite3_io_methods object while trying to map or unmap part of the database file into the process address space."
+msgstr "I/O error within the xFetch or xUnfetch methods on the sqlite3_io_methods object while trying to map or unmap part of the database file into the process address space."
+
+#: ../rubisco/lib/sqlite_strerror.py:442
+msgid "The VFS is unable to determine a suitable directory in which to place temporary files."
+msgstr "The VFS is unable to determine a suitable directory in which to place temporary files."
+
+#: ../rubisco/lib/sqlite_strerror.py:446
+msgid "The cygwin_conv_path() system call failed."
+msgstr "The cygwin_conv_path() system call failed."
+
+#: ../rubisco/lib/sqlite_strerror.py:449
+msgid "The underlying operating system reported and error on the SQLITE_FCNTL_BEGIN_ATOMIC_WRITE file-control."
+msgstr "The underlying operating system reported and error on the SQLITE_FCNTL_BEGIN_ATOMIC_WRITE file-control."
+
+#: ../rubisco/lib/sqlite_strerror.py:454
+msgid "The underlying operating system reported and error on the SQLITE_FCNTL_COMMIT_ATOMIC_WRITE file-control."
+msgstr "The underlying operating system reported and error on the SQLITE_FCNTL_COMMIT_ATOMIC_WRITE file-control."
+
+#: ../rubisco/lib/sqlite_strerror.py:459
+msgid "The underlying operating system reported and error on the SQLITE_FCNTL_ROLLBACK_ATOMIC_WRITE file-control."
+msgstr "The underlying operating system reported and error on the SQLITE_FCNTL_ROLLBACK_ATOMIC_WRITE file-control."
+
+#: ../rubisco/lib/sqlite_strerror.py:463
+msgid "The checksum on a page of the database file is incorrect."
+msgstr "The checksum on a page of the database file is incorrect."
+
+#: ../rubisco/lib/sqlite_strerror.py:466
+msgid "A seek or read failure was due to the request not falling within the file's boundary rather than an ordinary device failure."
+msgstr "A seek or read failure was due to the request not falling within the file's boundary rather than an ordinary device failure."
+
+#: ../rubisco/lib/sqlite_strerror.py:470
+msgid "Unknown error code."
+msgstr "Unknown error code."
+
+#: ../rubisco/lib/typecheck.py:189
+msgid "The value needs to be ${{type}} instead of ${{value_type}}."
+msgstr "The value needs to be ${{type}} instead of ${{value_type}}."
+
+#: ../rubisco/lib/variable/execute.py:47
+msgid "Undefined variable: ${{var}}"
+msgstr "Undefined variable: ${{var}}"
+
+#: ../rubisco/lib/variable/execute.py:80
+msgid "Permission denied to execute Python expression."
+msgstr "Permission denied to execute Python expression."
+
+#: ../rubisco/lib/variable/fast_format_str.py:78
+msgid "fast_format_str() only supports simple variable expressions."
+msgstr "fast_format_str() only supports simple variable expressions."
+
+#: ../rubisco/lib/variable/fast_format_str.py:84
+msgid "fast_format_str() does not support default value."
+msgstr "fast_format_str() does not support default value."
+
+#: ../rubisco/lib/variable/lexer.py:123 ../rubisco/lib/variable/lexer.py:162
+#: ../rubisco/lib/variable/lexer.py:206
+msgid "Invalid variable expression."
+msgstr "Invalid variable expression."
+
+#: ../rubisco/lib/variable/lexer.py:189
+msgid "Invalid variable decorate expression."
+msgstr "Invalid variable decorate expression."
+
+#: ../rubisco/lib/variable/lexer.py:213
+msgid "Invalid variable name."
+msgstr "Invalid variable name."
+
+#: ../rubisco/lib/variable/lexer.py:217
+msgid "Variable name must only contain letters, numbers, and '-', '.', '_'."
+msgstr "Variable name must only contain letters, numbers, and '-', '.', '_'."
+
+#: ../rubisco/lib/variable/pyexpr_sandbox.py:38
+#: ../rubisco/lib/variable/pyexpr_sandbox.py:102
+msgid "<rubisco inline python expression>"
+msgstr "<rubisco inline python expression>"
+
+#: ../rubisco/lib/variable/pyexpr_sandbox.py:60
+msgid "${{func}} is disallowed in Rubisco variable expression."
+msgstr "${{func}} is disallowed in Rubisco variable expression."
+
+#: ../rubisco/lib/variable/pyexpr_sandbox.py:119
+msgid "Eval python expression failed: ${{expr}}: ${{exc}}"
+msgstr "Eval python expression failed: ${{expr}}: ${{exc}}"
+
+#: ../rubisco/lib/wget.py:71
+msgid "Downloading ${{url}} ..."
+msgstr "Downloading ${{url}} ..."
+
+#: ../rubisco/lib/wget.py:74
+msgid "Download"
+msgstr "Download"
+
+#: ../rubisco/lib/pty/unsupported.py:41
+msgid "Pseudo-terminals are not supported on this platform. TTY capture is disabled."
+msgstr "Pseudo-terminals are not supported on this platform. TTY capture is disabled."
+
+#: ../rubisco/ruxr/pool.py:102
+msgid "Failed to parse repository data of '${{source}}': ${{reason}}."
+msgstr "Failed to parse repository data of '${{source}}': ${{reason}}."
+
+#: ../rubisco/ruxr/pool.py:106
+msgid "The repository may be broken or incompatible with this version of Rubisco."
+msgstr "The repository may be broken or incompatible with this version of Rubisco."
+
+#: ../rubisco/ruxr/pool.py:351
+msgid "Package '${{id}}' does not exist in the repository."
+msgstr "Package '${{id}}' does not exist in the repository."
+
+#: ../rubisco/ruxr/pool.py:356
+msgid "Run 'rubisco ext search' to list available packages."
+msgstr "Run 'rubisco ext search' to list available packages."
+
+#: ../rubisco/ruxr/pool.py:387
+msgid "Invalid regular expression '${{pattern}}': ${{error}}."
+msgstr "Invalid regular expression '${{pattern}}': ${{error}}."
+
+#: ../rubisco/ruxr/pool.py:395
+msgid "Escape the pattern if you meant a literal text."
+msgstr "Escape the pattern if you meant a literal text."
+
+#: ../rubisco/ruxr/client.py:167
+msgid "Failed to fetch '${{url}}': ${{error}}."
+msgstr "Failed to fetch '${{url}}': ${{error}}."
+
+#: ../rubisco/ruxr/client.py:172
+msgid "Check your network connection, or check the 'repositories' key of the Rubisco config file. Current repository: ${{url}}."
+msgstr "Check your network connection, or check the 'repositories' key of the Rubisco config file. Current repository: ${{url}}."
+
+#: ../rubisco/ruxr/client.py:185
+msgid "'${{url}}' is not a valid JSON document."
+msgstr "'${{url}}' is not a valid JSON document."
+
+#: ../rubisco/ruxr/client.py:191
+msgid "'${{url}}' must contain a JSON object."
+msgstr "'${{url}}' must contain a JSON object."
+
+#: ../rubisco/ruxr/client.py:301
+msgid "The repository does not provide a download URL for '${{id}}'."
+msgstr "The repository does not provide a download URL for '${{id}}'."
+
+#: ../rubisco/ruxr/client.py:310
+msgid "Ask the repository maintainer to publish a release of this package."
+msgstr "Ask the repository maintainer to publish a release of this package."
+
+#: ../rubisco/ruxr/client.py:345
+msgid "Failed to download '${{url}}': ${{error}}."
+msgstr "Failed to download '${{url}}': ${{error}}."
+
+#: ../rubisco/ruxr/client.py:350
+msgid "The repository may publish a broken download URL: ${{url}}."
+msgstr "The repository may publish a broken download URL: ${{url}}."
+
+#: ../rubisco/ruxr/client.py:371
+msgid "Invalid package id: '${{id}}'."
+msgstr "Invalid package id: '${{id}}'."
+
+#: ../rubisco/ruxr/client.py:375
+msgid "A package id can only contain letters, digits, '_', '.' and '-'."
+msgstr "A package id can only contain letters, digits, '_', '.' and '-'."
+
+#: ../rubisco/ruxr/client.py:424
+msgid "The '${{key}}' configuration must be a URL, a list of URLs, or a mapping of names to URLs."
+msgstr "The '${{key}}' configuration must be a URL, a list of URLs, or a mapping of names to URLs."
+
+#: ../rubisco/ruxr/client.py:432
+msgid "See the value: ${{value}}."
+msgstr "See the value: ${{value}}."
+
+#: ../rubisco/ruxr/client.py:551
+msgid "Repository '${{repo}}' is not configured."
+msgstr "Repository '${{repo}}' is not configured."
+
+#: ../rubisco/ruxr/client.py:558
+msgid "Configured repositories: ${{names}}. Add it to the '${{key}}' key of the Rubisco config file."
+msgstr "Configured repositories: ${{names}}. Add it to the '${{key}}' key of the Rubisco config file."
+
+#: ../rubisco/shared/extension.py:152
+msgid "The extension '${{name}}' does not exist in workspace, user, or global extension directory."
+msgstr "The extension '${{name}}' does not exist in workspace, user, or global extension directory."
+
+#: ../rubisco/shared/extension.py:157
+msgid "Try to load the extension as a path."
+msgstr "Try to load the extension as a path."
+
+#: ../rubisco/shared/extension.py:172
+msgid "The extension path ${{path}} does not exist."
+msgstr "The extension path ${{path}} does not exist."
+
+#: ../rubisco/shared/extension.py:182
+msgid "The extension ${{path}} does not have an instance."
+msgstr "The extension ${{path}} does not have an instance."
+
+#: ../rubisco/shared/extension.py:188
+msgid "Please make sure this extension is valid."
+msgstr "Please make sure this extension is valid."
+
+#: ../rubisco/shared/extension.py:284
+msgid "Extension name '${{name}}' invalid."
+msgstr "Extension name '${{name}}' invalid."
+
+#: ../rubisco/shared/extension.py:289
+msgid "Extension name must be lowercase and only contain 0-9, a-z, A-Z, '_', '.' and '-'."
+msgstr "Extension name must be lowercase and only contain 0-9, a-z, A-Z, '_', '.' and '-'."
+
+#: ../rubisco/shared/extension.py:349
+msgid "Failed to load extension '${{env}}/${{name}}': ${{exc}}"
+msgstr "Failed to load extension '${{env}}/${{name}}': ${{exc}}"
+
+#: ../rubisco/shared/ktrigger.py:831
+msgid "Kernel trigger id '${{name}}' is already exists."
+msgstr "Kernel trigger id '${{name}}' is already exists."
+
+#: /usr/lib/python3.14/argparse.py:246
+#, python-format
+msgid "%(heading)s:"
+msgstr "%(heading)s:"
+
+#: /usr/lib/python3.14/argparse.py:325
+msgid "usage: "
+msgstr "usage: "
+
+#: /usr/lib/python3.14/argparse.py:753
+#, python-format
+msgid " (default: %(default)s)"
+msgstr " (default: %(default)s)"
+
+#: /usr/lib/python3.14/argparse.py:815
+#, python-format
+msgid "argument %(argument_name)s: %(message)s"
+msgstr "argument %(argument_name)s: %(message)s"
+
+#: /usr/lib/python3.14/argparse.py:1190
+msgid "show program's version number and exit"
+msgstr "show program's version number and exit"
+
+#: /usr/lib/python3.14/argparse.py:1304
+#, python-format
+msgid "unknown parser %(parser_name)r (choices: %(choices)s)"
+msgstr "unknown parser %(parser_name)r (choices: %(choices)s)"
+
+#: /usr/lib/python3.14/argparse.py:1308
+#, python-format
+msgid "command '%(parser_name)s' is deprecated"
+msgstr "command '%(parser_name)s' is deprecated"
+
+#: /usr/lib/python3.14/argparse.py:1375
+#, python-format
+msgid "argument \"-\" with mode %r"
+msgstr "argument \"-\" with mode %r"
+
+#: /usr/lib/python3.14/argparse.py:1384
+#, python-format
+msgid "can't open '%(filename)s': %(error)s"
+msgstr "can't open '%(filename)s': %(error)s"
+
+#: /usr/lib/python3.14/argparse.py:1722
+#, python-format
+msgid "conflicting option string: %s"
+msgid_plural "conflicting option strings: %s"
+msgstr[0] "conflicting option string: %s"
+msgstr[1] "conflicting option strings: %s"
+
+#: /usr/lib/python3.14/argparse.py:1908
+msgid "positional arguments"
+msgstr "positional arguments"
+
+#: /usr/lib/python3.14/argparse.py:1909
+msgid "options"
+msgstr "options"
+
+#: /usr/lib/python3.14/argparse.py:1922
+msgid "show this help message and exit"
+msgstr "show this help message and exit"
+
+#: /usr/lib/python3.14/argparse.py:1959
+msgid "subcommands"
+msgstr "subcommands"
+
+#: /usr/lib/python3.14/argparse.py:2010 /usr/lib/python3.14/argparse.py:2573
+#, python-format
+msgid "unrecognized arguments: %s"
+msgstr "unrecognized arguments: %s"
+
+#: /usr/lib/python3.14/argparse.py:2116
+#, python-format
+msgid "not allowed with argument %s"
+msgstr "not allowed with argument %s"
+
+#: /usr/lib/python3.14/argparse.py:2135
+#, python-format
+msgid "ambiguous option: %(option)s could match %(matches)s"
+msgstr "ambiguous option: %(option)s could match %(matches)s"
+
+#: /usr/lib/python3.14/argparse.py:2167 /usr/lib/python3.14/argparse.py:2199
+#, python-format
+msgid "ignored explicit argument %r"
+msgstr "ignored explicit argument %r"
+
+#: /usr/lib/python3.14/argparse.py:2219
+#, python-format
+msgid "option '%(option)s' is deprecated"
+msgstr "option '%(option)s' is deprecated"
+
+#: /usr/lib/python3.14/argparse.py:2251
+#, python-format
+msgid "argument '%(argument_name)s' is deprecated"
+msgstr "argument '%(argument_name)s' is deprecated"
+
+#: /usr/lib/python3.14/argparse.py:2344
+#, python-format
+msgid "the following arguments are required: %s"
+msgstr "the following arguments are required: %s"
+
+#: /usr/lib/python3.14/argparse.py:2359
+#, python-format
+msgid "one of the arguments %s is required"
+msgstr "one of the arguments %s is required"
+
+#: /usr/lib/python3.14/argparse.py:2403
+msgid "expected one argument"
+msgstr "expected one argument"
+
+#: /usr/lib/python3.14/argparse.py:2404
+msgid "expected at most one argument"
+msgstr "expected at most one argument"
+
+#: /usr/lib/python3.14/argparse.py:2405
+msgid "expected at least one argument"
+msgstr "expected at least one argument"
+
+#: /usr/lib/python3.14/argparse.py:2409
+#, python-format
+msgid "expected %s argument"
+msgid_plural "expected %s arguments"
+msgstr[0] "expected %s argument"
+msgstr[1] "expected %s arguments"
+
+#: /usr/lib/python3.14/argparse.py:2519
+#, python-format
+msgid "unexpected option string: %s"
+msgstr "unexpected option string: %s"
+
+#: /usr/lib/python3.14/argparse.py:2667
+#, python-format
+msgid "invalid %(type)s value: %(value)r"
+msgstr "invalid %(type)s value: %(value)r"
+
+#: /usr/lib/python3.14/argparse.py:2685
+#, python-format
+msgid "invalid choice: %(value)r (choose from %(choices)s)"
+msgstr "invalid choice: %(value)r (choose from %(choices)s)"
+
+#: /usr/lib/python3.14/argparse.py:2693
+#, python-format
+msgid "invalid choice: %(value)r, maybe you meant %(closest)r? (choose from %(choices)s)"
+msgstr "invalid choice: %(value)r, maybe you meant %(closest)r? (choose from %(choices)s)"
+
+#: /usr/lib/python3.14/argparse.py:2785
+#, python-format
+msgid "%(prog)s: error: %(message)s\n"
+msgstr "%(prog)s: error: %(message)s\n"
+
+#: /usr/lib/python3.14/argparse.py:2789
+#, python-format
+msgid "%(prog)s: warning: %(message)s\n"
+msgstr "%(prog)s: warning: %(message)s\n"
