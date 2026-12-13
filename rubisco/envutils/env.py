@@ -75,7 +75,7 @@ CREATE TABLE extensions (
 """
 
 
-def _python_env_name() -> str:
+def _pyenv_name() -> str:
     """Get the venv directory name of the running Python interpreter.
 
     A venv is only reusable by the same interpreter implementation, the same
@@ -105,6 +105,7 @@ def _check_vaild_db(db_file: Path) -> bool:
         return False
 
 
+# pylint: disable=too-many-instance-attributes
 class RUEnvironment:
     """Extension environment manager.
 
@@ -124,6 +125,7 @@ class RUEnvironment:
     _venv_path: Path
     _type: EnvType
     _lockfile: Path
+    _gitignore_path: Path
     modules_path: Path
     db_file: Path
     db_handle: RUEnvDB
@@ -132,20 +134,64 @@ class RUEnvironment:
         """Initialize the environment manager."""
         self._path = path
         self._type = env_type
-        self._venv_path = (
-            self.path / EXTENSIONS_ENV_DIR_NAME / _python_env_name()
-        )
+        self._venv_path = self.path / EXTENSIONS_ENV_DIR_NAME / _pyenv_name()
         self.modules_path = self.path / EXTENSIONS_MODULES_DIR_NAME
         self._lockfile = self.path / VENV_LOCK_FILENAME
         self.db_file = self.path / DB_FILENAME
+        self._gitignore_path = self.path / ".gitignore"
         self.db_handle = RUEnvDB(self.db_file, env_type)
 
     def __str__(self) -> str:
         """Get the string representation of the environment."""
         return f"RUEnvironment({self.path}, {self.env_type})"
 
-    def _reinstall_requirements(self) -> None:
-        """Reinstall installed extensions' requirements into the new venv."""
+    def _check_db_is_valid(self) -> None:
+        if self.db_file.exists() and not self.db_is_valid():
+            call_ktrigger(
+                IKernelTrigger.on_warning,
+                message=fast_format_str(
+                    _("The database ${{path}} is broken."),
+                    fmt={"path": make_pretty(self.db_file)},
+                ),
+            )
+
+    def _check_venv_is_valid(self) -> None:
+        if self.venv_path.exists() and not is_venv(self.venv_path):
+            logger.error("The environment '%s' is broken.", self.venv_path)
+            raise RUError(
+                _("Failed to check the environment."),
+                hint=fast_format_str(
+                    _(
+                        "The ${{path}} is not a valid venv but exists."
+                        "Please remove it and try again.",
+                    ),
+                    fmt={"path": make_pretty(self.venv_path)},
+                ),
+            )
+
+    def _create_db(self) -> None:
+        if not self.db_file.exists():
+            logger.debug("Creating database %s", self.db_file)
+            try:
+                with sqlite3.connect(self.db_file) as db_connection:
+                    db_connection.execute(_CREATE_DB_SQL)
+                    db_connection.commit()
+            except sqlite3.Error as exc:
+                raise RUError(
+                    exc,
+                    hint=fast_format_str(
+                        _(
+                            "Failed to create the database for the "
+                            "environment: ${{path}} (${{db}})",
+                        ),
+                        fmt={
+                            "path": make_pretty(self.path),
+                            "db": make_pretty(self.db_file),
+                        },
+                    ),
+                ) from exc
+
+    def _install_requirements(self) -> None:
         try:
             packages = self.db_handle.get_all_packages()
         except Exception as exc:  # pylint: disable=broad-except # noqa: BLE001
@@ -169,7 +215,7 @@ class RUEnvironment:
             return
 
         logger.info(
-            "Reinstalling extension requirements in '%s'.",
+            "Installing extension requirements in '%s'.",
             self.venv_path,
         )
         try:
@@ -182,7 +228,7 @@ class RUEnvironment:
                 install_requirements(self, req_file)
         except Exception as exc:  # pylint: disable=broad-except # noqa: BLE001
             logger.warning(
-                "Failed to reinstall extension requirements in '%s': %s",
+                "Failed to install extension requirements in '%s': %s",
                 self.venv_path,
                 exc,
             )
@@ -190,7 +236,7 @@ class RUEnvironment:
                 IKernelTrigger.on_warning,
                 message=fast_format_str(
                     _(
-                        "Failed to reinstall extension requirements in "
+                        "Failed to install extension requirements in "
                         "${{path}}: ${{exc}}",
                     ),
                     fmt={
@@ -200,6 +246,31 @@ class RUEnvironment:
                 ),
             )
 
+    def _new_venv(self) -> bool:
+        if self.venv_path.exists():
+            return False
+        new_venv_created = False
+        logger.info("Setting up a new venv: '%s'", self.venv_path)
+        call_ktrigger(IKernelTrigger.on_create_venv, path=self.path)
+        try:
+            self.venv_path.parent.mkdir(parents=True, exist_ok=True)
+            venv.create(self.venv_path, with_pip=True, upgrade_deps=True)
+            new_venv_created = True
+        except OSError as exc:
+            raise RUOSError(
+                exc,
+                hint=_(
+                    "Failed to create venv. Consider to check the"
+                    "permissions of the path.",
+                ),
+            ) from exc
+        return new_venv_created
+
+    def _create_gitignore(self) -> None:
+        if not self._gitignore_path.exists():
+            text = "# Rubisco extension environment\n*\n"
+            self._gitignore_path.write_text(text, encoding=DEFAULT_CHARSET)
+
     def create(self) -> None:
         """Create the environment if not exists. Check it if exists.
 
@@ -208,77 +279,16 @@ class RUEnvironment:
             RUOSError: If OS error occurred.
 
         """
-        if self.db_file.exists() and not self.db_is_valid():
-            call_ktrigger(
-                IKernelTrigger.on_warning,
-                message=fast_format_str(
-                    _("The database ${{path}} is broken."),
-                    fmt={"path": make_pretty(self.db_file)},
-                ),
-            )
-
-        if self.venv_path.exists() and not is_venv(self.venv_path):
-            logger.error("The environment '%s' is broken.", self.venv_path)
-            raise RUError(
-                _("Failed to check the environment."),
-                hint=fast_format_str(
-                    _(
-                        "The ${{path}} is not a valid venv but exists."
-                        "Please remove it and try again.",
-                    ),
-                    fmt={"path": make_pretty(self.venv_path)},
-                ),
-            )
-
-        new_venv_created = False
-        if not self.venv_path.exists():
-            logger.info("Setting up a new venv: '%s'", self.venv_path)
-            call_ktrigger(IKernelTrigger.on_create_venv, path=self.venv_path)
-            try:
-                self.venv_path.parent.mkdir(parents=True, exist_ok=True)
-                venv.create(self.venv_path, with_pip=True, upgrade_deps=True)
-                new_venv_created = True
-            except OSError as exc:
-                raise RUOSError(
-                    exc,
-                    hint=_(
-                        "Failed to create venv. Consider to check the"
-                        "permissions of the path.",
-                    ),
-                ) from exc
-
-        try:
-            self.modules_path.mkdir(exist_ok=True, parents=True)
-        except OSError as exc:
-            raise RUOSError(
-                exc,
-                hint=_(
-                    "Failed to create the extension modules directory."
-                    " Consider to check the permissions of the path.",
-                ),
-            ) from exc
-
-        if not self.db_file.exists():
-            logger.debug("Creating database %s", self.db_file)
-            try:
-                with sqlite3.connect(self.db_file) as db_connection:
-                    db_connection.execute(_CREATE_DB_SQL)
-                    db_connection.commit()
-            except sqlite3.Error as exc:
-                raise RUError(
-                    exc,
-                    hint=_(
-                        "Failed to create the database for the environment.",
-                    ),
-                ) from exc
-
-        self.add_to_path()
-
-        # The venv of a new Python version is empty. Reinstall the
-        # requirements recorded in the database so the existing extension
-        # modules keep working after a Python upgrade.
+        self.path.mkdir(parents=True, exist_ok=True)
+        self._check_db_is_valid()
+        self._check_venv_is_valid()
+        self._create_db()
+        new_venv_created = self._new_venv()
         if new_venv_created:
-            self._reinstall_requirements()
+            self._install_requirements()
+        self._create_gitignore()
+        self.modules_path.mkdir(exist_ok=True, parents=True)
+        self.add_to_path()
 
     @property
     def path(self) -> Path:

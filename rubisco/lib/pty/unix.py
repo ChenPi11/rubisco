@@ -45,6 +45,41 @@ class UnixPty(BasePty):
         """Open a new pseudo-terminal pair."""
         self._master_fd, self._slave_fd = pty.openpty()
 
+    def spawn(self, cmd: str, *, cwd: str) -> None:
+        """Reject process ownership; the caller starts the child process.
+
+        Args:
+            cmd (str): The shell command to execute.
+            cwd (str): The working directory of the child process.
+
+        Raises:
+            NotImplementedError: Always, because Unix PTYs only provide
+                file descriptors.
+
+        """
+        _ = (cmd, cwd)
+        raise NotImplementedError
+
+    def wait(self) -> int:
+        """Reject waiting; the caller owns the child process.
+
+        Raises:
+            NotImplementedError: Always, because Unix PTYs only provide
+                file descriptors.
+
+        """
+        raise NotImplementedError
+
+    def terminate(self) -> None:
+        """Reject terminating; the caller owns the child process.
+
+        Raises:
+            NotImplementedError: Always, because Unix PTYs only provide
+                file descriptors.
+
+        """
+        raise NotImplementedError
+
     @property
     def master_fd(self) -> int:
         """Get the master file descriptor."""

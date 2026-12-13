@@ -43,6 +43,41 @@ class UnsupportedPty(BasePty):
             ),
         )
 
+    def spawn(self, cmd: str, *, cwd: str) -> None:
+        """Reject process ownership on unsupported platforms.
+
+        Args:
+            cmd (str): The shell command to execute.
+            cwd (str): The working directory of the child process.
+
+        Raises:
+            NotImplementedError: Always, because pseudo-terminals are not
+                supported.
+
+        """
+        _ = (cmd, cwd)
+        raise NotImplementedError
+
+    def wait(self) -> int:
+        """Reject waiting on unsupported platforms.
+
+        Raises:
+            NotImplementedError: Always, because pseudo-terminals are not
+                supported.
+
+        """
+        raise NotImplementedError
+
+    def terminate(self) -> None:
+        """Reject terminating on unsupported platforms.
+
+        Raises:
+            NotImplementedError: Always, because pseudo-terminals are not
+                supported.
+
+        """
+        raise NotImplementedError
+
     @property
     def master_fd(self) -> int:
         """Get the disabled master file descriptor."""

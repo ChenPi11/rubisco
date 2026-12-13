@@ -34,6 +34,7 @@ class BasePty(abc.ABC):
         """Whether spawn() starts the child process itself."""
         return False
 
+    @abc.abstractmethod
     def spawn(self, cmd: str, *, cwd: str) -> None:
         """Start a child process attached to the pseudo-terminal.
 
@@ -41,36 +42,20 @@ class BasePty(abc.ABC):
             cmd (str): The shell command to execute.
             cwd (str): The working directory of the child process.
 
-        Raises:
-            NotImplementedError: If the pseudo-terminal does not manage its
-                own process.
-
         """
-        _ = (cmd, cwd)
-        raise NotImplementedError
 
+    @abc.abstractmethod
     def wait(self) -> int:
         """Wait for the spawned child process.
 
         Returns:
             int: The exit status of the child process.
 
-        Raises:
-            NotImplementedError: If the pseudo-terminal does not manage its
-                own process.
-
         """
-        raise NotImplementedError
 
+    @abc.abstractmethod
     def terminate(self) -> None:
-        """Terminate the spawned child process.
-
-        Raises:
-            NotImplementedError: If the pseudo-terminal does not manage its
-                own process.
-
-        """
-        raise NotImplementedError
+        """Terminate the spawned child process."""
 
     @property
     @abc.abstractmethod

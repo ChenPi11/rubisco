@@ -79,7 +79,7 @@ LOCALE_NAMES = {
     "ca_AD": "Català (Andorra)",  # Catalan (Andorra)
     "ca_ES": "Català (Espanya)",  # Catalan (Spain)
     "ca_ES@euro": "Català (Espanya, euro)",  # Catalan (Spain, Euro)
-    "ca_ES@valencia": "Català (Espanya, valencia)",  # Catalan (Spain, Valencia) # noqa: E501
+    "ca_ES@valencia": "Català (Espanya, valencia)",  # Catalan (Spain, Valencia)
     "ca_FR": "Català (França)",  # Catalan (France)
     "ca_IT": "Català (Itàlia)",  # Catalan (Italy)
     "ce_RU": "Нохчийн (Росси)",  # Chechen (Russia)

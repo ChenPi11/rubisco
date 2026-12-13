@@ -23,6 +23,8 @@ from __future__ import annotations
 
 import os
 
+# winpty is only installed on Windows.
+# pylint: disable=import-error
 from winpty import PtyProcess  # pyright: ignore[reportMissingImports]
 
 from rubisco.config import DEFAULT_CHARSET
